@@ -25,6 +25,14 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
   `https://basoftworks-demo.netlify.app/api/content` adresinden okunur.
 - Panel şifresi Netlify ortam değişkeni `ADMIN_PASS` ile belirlenir.
 
+## Güvenlik (2026-12-02)
+- `ADMIN_PASS` 12 karakterden kısaysa panel girişi tamamen kapalı (403).
+- Aynı IP'den 15 dk içinde 5 hatalı giriş → 30 dk engel (Blobs store `giris-korumasi`).
+- Oturum imzası SESSION_SECRET + ADMIN_PASS'ten türetilir: şifre değişince tüm açık oturumlar düşer.
+- Panel kaydında telefon/WhatsApp/e-posta/harita linki biçim kontrolü (javascript: bağlantısı girilemez).
+- netlify.toml: CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS. Admin sayfası çerçevelenemez.
+  Yeni bir dış kaynak (ör. Google Analytics) eklenirse CSP'ye o alan adı eklenmeli, yoksa tarayıcı engeller.
+
 ## Alan adı: tygotokurtarma.com.tr (Metunic)
 - 2026-12-02'de alındı. Metunic DNS: `A @ 75.2.60.5`, `CNAME www → basoftworks-demo.netlify.app`.
 - Netlify'da `tygotokurtarma.com.tr` ve `www` alias olarak eklendi. `seo.json > siteUrl` zaten bu adreste,
