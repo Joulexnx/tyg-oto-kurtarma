@@ -140,17 +140,38 @@ const linkCloud = (items) => `<ul class="link-cloud">${items.map(([href, text]) 
 /* ---------- Yapılandırılmış veri ---------- */
 const businessId = `${SITE}/#isletme`;
 const business = () => {
+  // "Ankara, Türkiye" gibi genel değerler sokak adresi sayılmaz
+  const street = A.adres && !/^\s*ankara\s*(,\s*türkiye)?\s*$/i.test(A.adres) ? A.adres : "";
   const b = {
-    "@type": "AutomotiveBusiness",
+    "@type": ["AutomotiveBusiness", "EmergencyService"],
     "@id": businessId,
     name: FIRMA,
+    description: C.hero?.aciklama || `${CITY} genelinde 7/24 oto kurtarma, çekici ve yol yardım hizmeti.`,
     url: `${SITE}/`,
     telephone: A.telefon,
     ...(A.eposta ? { email: A.eposta } : {}),
     image: `${SITE}/assets/og-image.jpg`,
     logo: `${SITE}/assets/logo.webp`,
     priceRange: "₺₺",
-    address: { "@type": "PostalAddress", streetAddress: A.adres, addressLocality: CITY, addressRegion: CITY, addressCountry: "TR" },
+    currenciesAccepted: "TRY",
+    paymentAccepted: "Nakit, Kredi Kartı, Havale/EFT",
+    knowsAbout: services.map((h) => h.baslik),
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: A.telefon,
+      contactType: "emergency",
+      areaServed: "TR-06",
+      availableLanguage: "Turkish",
+      hoursAvailable: { "@type": "OpeningHoursSpecification", opens: "00:00", closes: "23:59", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] },
+    },
+    address: {
+      "@type": "PostalAddress",
+      ...(street ? { streetAddress: street } : {}),
+      addressLocality: A.ilce || CITY,
+      addressRegion: CITY,
+      ...(A.postaKodu ? { postalCode: A.postaKodu } : {}),
+      addressCountry: "TR",
+    },
     areaServed: [{ "@type": "City", name: CITY }, ...districts.map((x) => ({ "@type": "AdministrativeArea", name: `${x.name}, ${CITY}` }))],
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
@@ -683,6 +704,30 @@ ${ctaBand(`${CITY}'da yolda mı kaldınız?`)}`;
   });
 }
 
+/* ---------- Yorum sayfası (/yorum/) ----------
+   Panelde Google yorum linki varsa /yorum adresi doğrudan oraya yönlenir (_redirects).
+   Yoksa sade bir teşekkür sayfası gösterilir; QR kart / WhatsApp mesajı her durumda çalışır. */
+const YORUM_PATH = "/yorum/";
+const yorumLink = /^https:\/\/\S+$/.test(A.yorumLinki || "") ? A.yorumLinki : "";
+if (!yorumLink) {
+  pages.push({
+    path: YORUM_PATH,
+    noindex: true,
+    html: page({
+      path: YORUM_PATH,
+      title: `Bizi Değerlendirin | ${FIRMA}`,
+      description: `${FIRMA} hizmetini değerlendirin.`,
+      body: `${pageHero({
+          crumbs: [["Ana Sayfa", "/"], ["Bizi Değerlendirin", YORUM_PATH]],
+          badge: "Teşekkürler",
+          h1: `Bizi tercih ettiğiniz için <span class="text-accent">teşekkürler</span>`,
+          lead: "Görüşleriniz bizim için çok değerli. Deneyiminizi WhatsApp'tan bize yazabilirsiniz.",
+        })}`,
+      schema: [],
+    }).replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"'),
+  });
+}
+
 /* ---------- Yaz ---------- */
 const STATIC = ["404.html", "admin.html", "style.css", "script.js", "admin.css", "admin.js", "content.json", "assets"];
 rmSync("dist", { recursive: true, force: true });
@@ -695,7 +740,8 @@ for (const p of pages) {
   writeFileSync(`dist${p.path}index.html`, stripMarkers(p.html));
 }
 
-const urls = [["/", "1.0"], ...pages.map((p) => [p.path, p.path.startsWith("/blog/") ? "0.6" : "0.8"])];
+const urls = [["/", "1.0"], ...pages.filter((p) => !p.noindex).map((p) => [p.path, p.path.startsWith("/blog/") ? "0.6" : "0.8"])];
+writeFileSync("dist/_redirects", yorumLink ? `/yorum  ${yorumLink}  302\n/yorum/  ${yorumLink}  302\n` : "");
 writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([p, pr]) => `  <url><loc>${SITE}${p}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority></url>`).join("\n")}

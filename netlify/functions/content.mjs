@@ -12,6 +12,8 @@ function invalid(a) {
   if (a.whatsapp && !/^[0-9]{10,15}$/.test(a.whatsapp)) return "WhatsApp numarası yalnızca rakam olmalı. Örn: 905xxxxxxxxx";
   if (a.eposta && !/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(a.eposta)) return "E-posta biçimi geçersiz.";
   if (a.haritaLinki && !/^https:\/\/[^\s"'<>]+$/.test(a.haritaLinki)) return "Harita bağlantısı https:// ile başlamalı.";
+  if (a.yorumLinki && !/^https:\/\/[^\s"'<>]+$/.test(a.yorumLinki)) return "Yorum bağlantısı https:// ile başlamalı.";
+  if (a.postaKodu && !/^[0-9]{5}$/.test(a.postaKodu)) return "Posta kodu 5 haneli olmalı.";
   return "";
 }
 

@@ -7,8 +7,11 @@
     "whatsappMesaji": "Merhaba, yol yardım hizmeti almak istiyorum.",
     "eposta": "tygotokurtarma@gmail.com",
     "sehir": "Ankara",
-    "adres": "Ankara, Türkiye",
-    "haritaLinki": ""
+    "adres": "",
+    "ilce": "",
+    "postaKodu": "",
+    "haritaLinki": "",
+    "yorumLinki": ""
   },
   "hero": {
     "rozet": "Ankara · 7/24 Acil Yol Yardım",

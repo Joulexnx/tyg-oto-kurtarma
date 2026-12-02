@@ -47,8 +47,11 @@ const SECTIONS = [
       { path: "ayarlar.whatsappMesaji", label: "WhatsApp hazır mesajı", wide: true },
       { path: "ayarlar.eposta", label: "E-posta adresi", hint: "Örn: firma@gmail.com", pattern: /^$|^[^\s@]+@[^\s@]+\.[^\s@]+$/ },
       { path: "ayarlar.sehir", label: "Şehir" },
-      { path: "ayarlar.adres", label: "Adres" },
-      { path: "ayarlar.haritaLinki", label: "Google İşletme Profili / Haritalar linki", hint: "İsteğe bağlı. Google Haritalar'daki işletme sayfanızın linki.", wide: true },
+      { path: "ayarlar.adres", label: "Açık adres (sokak, no)", hint: "Google İşletme Profili'ndeki adresle birebir aynı yazın.", wide: true },
+      { path: "ayarlar.ilce", label: "İlçe", hint: "Örn: Yenimahalle" },
+      { path: "ayarlar.postaKodu", label: "Posta kodu", hint: "Örn: 06370", pattern: /^$|^[0-9]{5}$/ },
+      { path: "ayarlar.haritaLinki", label: "Google İşletme Profili / Haritalar linki", hint: "İsteğe bağlı. Google Haritalar'daki işletme sayfanızın linki.", wide: true, pattern: /^$|^https:\/\/\S+$/ },
+      { path: "ayarlar.yorumLinki", label: "Google yorum yazma linki", hint: "İşletme Profili › 'Yorum iste' bağlantısı. sitenizin /yorum adresi buraya yönlenir (QR kart, WhatsApp mesajı için).", wide: true, pattern: /^$|^https:\/\/\S+$/ },
     ],
   },
   {
