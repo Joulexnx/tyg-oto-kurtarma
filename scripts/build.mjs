@@ -134,6 +134,7 @@ const business = () => {
     name: FIRMA,
     url: `${SITE}/`,
     telephone: A.telefon,
+    ...(A.eposta ? { email: A.eposta } : {}),
     image: `${SITE}/assets/og-image.jpg`,
     logo: `${SITE}/assets/logo.webp`,
     priceRange: "₺₺",
@@ -183,6 +184,7 @@ function applyContent(html) {
   return html
     .replace(/href="#"(?=[^>]*data-phone-link)/g, `href="tel:${esc(A.telefon)}"`)
     .replace(/href="#"(?=[^>]*data-wa-link)/g, `href="${esc(waUrl(A.whatsappMesaji))}"`)
+    .replace(/href="[^"]*"(?=[^>]*data-email-link)/g, `href="mailto:${esc(A.eposta || "")}"`)
     .replace(/(<span data-phone-text>)[^<]*(<\/span>)/g, `$1${esc(A.telefonGorunen)}$2`)
     .replace(/(<[^>]+data-c="([^"]+)"[^>]*>)[^<]*(<\/)/g, (m, open, path, close) => {
       const v = getPath(path);

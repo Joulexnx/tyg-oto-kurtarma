@@ -45,6 +45,7 @@ const SECTIONS = [
       { path: "ayarlar.telefon", label: "Arama numarası", hint: "Ülke koduyla, boşluksuz: +905555555555", pattern: /^\+\d{10,15}$/ },
       { path: "ayarlar.whatsapp", label: "WhatsApp numarası", hint: "Sadece rakam, + olmadan: 905555555555", pattern: /^\d{10,15}$/ },
       { path: "ayarlar.whatsappMesaji", label: "WhatsApp hazır mesajı", wide: true },
+      { path: "ayarlar.eposta", label: "E-posta adresi", hint: "Örn: firma@gmail.com", pattern: /^$|^[^\s@]+@[^\s@]+\.[^\s@]+$/ },
       { path: "ayarlar.sehir", label: "Şehir" },
       { path: "ayarlar.adres", label: "Adres" },
       { path: "ayarlar.haritaLinki", label: "Google İşletme Profili / Haritalar linki", hint: "İsteğe bağlı. Google Haritalar'daki işletme sayfanızın linki.", wide: true },

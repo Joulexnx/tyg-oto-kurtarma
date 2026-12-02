@@ -18,10 +18,11 @@ const store = {
 let C = {
   ayarlar: {
     firmaAdi: "TYG Oto Kurtarma",
-    telefonGorunen: "0555 555 55 55",
-    telefon: "+905555555555",
-    whatsapp: "905555555555",
+    telefonGorunen: "05465120614",
+    telefon: "+905465120614",
+    whatsapp: "905465120614",
     whatsappMesaji: "Merhaba, yol yardım hizmeti almak istiyorum.",
+    eposta: "tygotokurtarma@gmail.com",
     sehir: "Ankara",
     adres: "Ankara, Türkiye",
     haritaLinki: "",
@@ -156,6 +157,7 @@ function applyContact() {
   $$("[data-phone-link]").forEach((el) => (el.href = `tel:${a.telefon}`));
   $$("[data-phone-text]").forEach((el) => (el.textContent = a.telefonGorunen));
   $$("[data-wa-link]").forEach((el) => (el.href = waUrl(a.whatsappMesaji)));
+  if (a.eposta) $$("[data-email-link]").forEach((el) => (el.href = `mailto:${a.eposta}`));
   $("#year").textContent = new Date().getFullYear();
 }
 
