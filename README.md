@@ -60,6 +60,8 @@ Anahtarı müşteriyle paylaşacaksanız yalnızca bu depoya erişimli ayrı bir
 
 - `index.html`: tüm içerik doğrudan HTML'e yazılır, schema.org verisi (işletme, SSS) eklenir.
 - Her ilçe için `/<ilce>-oto-kurtarma/` (25 ilçe), her hizmet için `/hizmetler/<hizmet>/` sayfası.
+- Semt sayfaları `/<semt>-cekici/` (`seo.json > semtler`), fiyat sayfası `/ankara-cekici-fiyatlari/` (`seo.json > fiyat`),
+  blog `/blog/` ve `/blog/<slug>/` (`seo.json > blog`; yeni yazı = diziye yeni kayıt).
 - `sitemap.xml` ve `robots.txt` otomatik üretilir.
 
 İçerik kaynağı: panel kaydı (build sırasında `https://<site>.netlify.app/api/content` adresinden okunur), yoksa `content.json`. İlçe/hizmet SEO metinleri `seo.json` içindedir.

@@ -79,6 +79,13 @@ const districts = (C.bolgeler?.ilceler || []).map((name) => ({
   path: `/${slugify(name)}-oto-kurtarma/`,
 }));
 const districtByName = Object.fromEntries(districts.map((x) => [x.name, x]));
+// Semt sayfaları yalnızca bağlı oldukları ilçe sitede varsa üretilir
+const semts = Object.entries(seo.semtler || {})
+  .filter(([, s]) => districtByName[s.ilce])
+  .map(([name, s]) => ({ name, s, path: `/${slugify(name)}-cekici/`, parent: districtByName[s.ilce] }));
+const semtByName = Object.fromEntries(semts.map((x) => [x.name, x]));
+const FIYAT_PATH = "/ankara-cekici-fiyatlari/";
+const posts = (seo.blog || []).map((b) => ({ ...b, path: `/blog/${b.slug}/` }));
 
 /* ---------- Ortak parçalar ---------- */
 const ICONS = {
@@ -235,6 +242,7 @@ home = fill(home, "districtList",
   `<button type="button" class="district" data-all="1">Tüm ${esc(CITY)}</button>` +
   districts.map((x) => `<button type="button" class="district">${esc(x.name)}</button>`).join(""));
 home = fill(home, "districtPages", districts.map((x) => `<a href="${x.path}">${esc(x.name)}</a>`).join(", "));
+home = fill(home, "semtPages", semts.map((x) => `<a href="${x.path}">${esc(x.name)} çekici</a>`).join(", "));
 
 const pageMap = { hizmet: Object.fromEntries(services.map((h) => [h.baslik, h.path])), ilceler: districts.map((x) => x.name) };
 home = fill(home, "schema",
@@ -349,7 +357,8 @@ districts.forEach(({ name, d, path }, i) => {
 
   const neighbors = (d.komsular || []).map((n) => districtByName[n]).filter(Boolean);
   const others = neighbors.length ? neighbors : districts.filter((x) => x.name !== name).slice(0, 6);
-  const title = `${name} Oto Kurtarma & Çekici 7/24 | ${FIRMA}`;
+  const title = `${name} Oto Kurtarma & Çekici 7/24 – En Yakın Çekici | TYG`;
+  const childSemts = semts.filter((x) => x.parent.name === name);
   const description = `${name} oto kurtarma ve çekici: ${mahalleler.length ? `${mahalleler.slice(0, 3).join(", ")} ve ` : ""}tüm ${name} genelinde 7/24 yol yardım, akü takviyesi, lastik değişimi. Fiyat yola çıkmadan bildirilir.`;
   const crumbs = [["Ana Sayfa", "/"], ["Hizmet Bölgeleri", "/#bolgeler"], [`${name} Oto Kurtarma`, path]];
 
@@ -357,7 +366,7 @@ districts.forEach(({ name, d, path }, i) => {
       crumbs,
       badge: `${name} · 7/24 Acil Yol Yardım`,
       h1: `${esc(name)} <span class="text-accent">Oto Kurtarma</span> ve Çekici`,
-      lead: `${loc} 7/24 çekici, oto kurtarma ve yol yardım. Size en yakın ekibimizi yönlendiriyor, varış süresini ve fiyatı yola çıkmadan bildiriyoruz.`,
+      lead: `${loc} en yakın çekici bir telefon uzağınızda: 7/24 oto kurtarma ve yol yardım. Size en yakın ekibimizi yönlendiriyor, varış süresini ve fiyatı yola çıkmadan bildiriyoruz.`,
     })}
     <section class="section">
       <div class="container page-grid">
@@ -366,6 +375,9 @@ districts.forEach(({ name, d, path }, i) => {
           ${paras.map((p) => `<p>${esc(p)}</p>`).join("\n          ")}
           <h3>${esc(loc)} verdiğimiz hizmetler</h3>
           <ul class="check-list">${services.map((h) => `<li><a href="${h.path}">${esc(name)} ${esc(lower(h.baslik))}</a></li>`).join("")}</ul>
+          ${childSemts.length ? `<h3>${esc(name)} semtlerinde çekici</h3>
+          ${linkCloud(childSemts.map((x) => [x.path, `${x.name} çekici`]))}` : ""}
+          <p>Ücretin nasıl belirlendiğini <a href="${FIYAT_PATH}">Ankara çekici fiyatları</a> sayfamızda anlattık.</p>
         </article>
 ${asideCard(`${name}, ${CITY}`)}
       </div>
@@ -477,6 +489,200 @@ ${ctaBand(`${h.baslik} için hemen arayın`)}`;
   });
 });
 
+/* ---------- Semt sayfaları ---------- */
+semts.forEach(({ name, s, path, parent }, i) => {
+  const loc = locative(name, s);
+  const abl = ablative(name, s);
+  const pLoc = locative(parent.name, parent.d);
+  const yollar = s.yollar || [];
+  const intros = [
+    `${loc} aracınız arızalandıysa, aküsü bittiyse ya da kaza yaptıysanız ${FIRMA} 7/24 yanınızda. Aradığınızda konumunuzu alıyor, ${name} çevresindeki en yakın çekicimizi yönlendiriyoruz.`,
+    `${name} ve çevresinde yolda kalan sürücülere gece gündüz çekici ve yol yardım hizmeti veriyoruz. Tek bir telefonla en yakın ekibimiz yola çıkar, varış süresini ve fiyatı baştan söyleriz.`,
+  ];
+  const yakinlar = (s.yakin || []).map((n) => semtByName[n]).filter(Boolean);
+  const faq = [
+    { soru: `${loc} en yakın çekici ne kadar sürede gelir?`, cevap: `Varış süresi trafiğe ve tam konumunuza göre değişir. Aradığınızda ${name} için net bir süre söylüyor, en yakın ekibimizi yönlendiriyoruz.` },
+    { soru: `${loc} gece çekici bulabilir miyim?`, cevap: `Evet. ${loc} gece, hafta sonu ve bayramlar dahil 7/24 çekici ve yol yardım hizmeti veriyoruz.` },
+    { soru: `${loc} çekici ücreti ne kadar?`, cevap: "Ücret mesafe, araç tipi ve aracın durumuna göre değişir. Fiyatı yola çıkmadan önce net olarak bildiriyoruz, sonradan ek ücret çıkmaz." },
+  ];
+  const title = `${name} Çekici 7/24 – En Yakın Oto Kurtarma | TYG`;
+  const description = `${name} çekici ve oto kurtarma: ${loc} 7/24 en yakın çekici, akü takviyesi, lastik değişimi ve yol yardım. ${parent.name} genelinde hızlı hizmet, fiyat yola çıkmadan bildirilir.`;
+  const crumbs = [["Ana Sayfa", "/"], [`${parent.name} Oto Kurtarma`, parent.path], [`${name} Çekici`, path]];
+
+  const body = `${pageHero({
+      crumbs,
+      badge: `${name} · ${parent.name} · 7/24`,
+      h1: `${esc(name)} <span class="text-accent">Çekici</span> ve Oto Kurtarma`,
+      lead: `${loc} en yakın çekici: 7/24 oto kurtarma, akü takviyesi ve lastik yardımı. Varış süresini ve fiyatı yola çıkmadan bildiriyoruz.`,
+    })}
+    <section class="section">
+      <div class="container page-grid">
+        <article class="prose">
+          <h2>${esc(loc)} 7/24 çekici hizmeti</h2>
+          <p>${esc(intros[i % intros.length])}</p>
+          ${s.not ? `<p>${esc(s.not)}</p>` : ""}
+          ${yollar.length ? `<p>${esc(listTr(yollar))} çevresinde kalan araçlara da müdahale ediyoruz. Ekibimizi beklerken dörtlüleri yakın ve mümkünse aracı yolun dışına, güvenli bir yere çekin.</p>` : ""}
+          <p>${esc(name)}, <a href="${parent.path}">${esc(parent.name)} oto kurtarma</a> hizmet bölgemizin bir parçası; ${esc(pLoc)} her mahalleye hizmet veriyoruz. Aracınızı ${esc(abl)} istediğiniz servise, evinize ya da ${esc(CITY)} dışına taşıyabiliriz.</p>
+          <h3>${esc(loc)} verdiğimiz hizmetler</h3>
+          <ul class="check-list">${services.map((h) => `<li><a href="${h.path}">${esc(h.baslik)}</a></li>`).join("")}</ul>
+          <p>Ücretin nasıl belirlendiğini <a href="${FIYAT_PATH}">Ankara çekici fiyatları</a> sayfamızda anlattık.</p>
+        </article>
+${asideCard(`${name}, ${parent.name}, ${CITY}`)}
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container narrow">
+        <div class="section-head reveal"><span class="eyebrow">Sıkça Sorulan Sorular</span><h2>${esc(name)} çekici <span class="text-accent">soruları</span></h2></div>
+        <div class="faq">${faqItems(faq)}
+        </div>
+        <div class="nearby">
+          <h3>Yakın semtler ve ilçe</h3>
+          ${linkCloud([[parent.path, `${parent.name} Oto Kurtarma`], ...yakinlar.map((x) => [x.path, `${x.name} çekici`])])}
+        </div>
+      </div>
+    </section>
+${ctaBand(`${loc} yolda mı kaldınız?`)}`;
+
+  pages.push({
+    path,
+    html: page({
+      path, title, description, body,
+      schema: [
+        breadcrumb(crumbs),
+        {
+          "@type": "Service",
+          name: `${name} Çekici ve Oto Kurtarma`,
+          serviceType: "Oto kurtarma ve çekici",
+          url: `${SITE}${path}`,
+          provider: { "@id": businessId },
+          areaServed: { "@type": "Place", name: `${name}, ${parent.name}, ${CITY}` },
+        },
+        faqSchema(faq),
+      ],
+    }),
+  });
+});
+
+/* ---------- Fiyat sayfası ---------- */
+if (seo.fiyat) {
+  const f = seo.fiyat;
+  const path = FIYAT_PATH;
+  const crumbs = [["Ana Sayfa", "/"], [f.h1, path]];
+  const body = `${pageHero({
+      crumbs,
+      badge: `${CITY} · Şeffaf Fiyat`,
+      h1: `${esc(CITY)} <span class="text-accent">Çekici Fiyatları</span>`,
+      lead: f.giris,
+    })}
+    <section class="section">
+      <div class="container page-grid">
+        <article class="prose">
+          <h2>Çekici ücretini neler belirler?</h2>
+          ${(f.etkenler || []).map((e) => `<h3>${esc(e.baslik)}</h3>
+          <p>${esc(e.metin)}</p>`).join("\n          ")}
+          <h2>Fiyatı nasıl öğrenirsiniz?</h2>
+          ${(f.metin || []).map((p) => `<p>${esc(p)}</p>`).join("\n          ")}
+          <h3>Hizmetlerimiz</h3>
+          ${linkCloud(services.map((h) => [h.path, h.baslik]))}
+          <h3>İlçelere göre çekici</h3>
+          ${linkCloud(districts.map((x) => [x.path, `${x.name} çekici`]))}
+        </article>
+${asideCard("")}
+      </div>
+    </section>
+    ${f.sss?.length ? `<section class="section section-alt">
+      <div class="container narrow">
+        <div class="section-head reveal"><span class="eyebrow">Sıkça Sorulan Sorular</span><h2>Çekici fiyatı <span class="text-accent">soruları</span></h2></div>
+        <div class="faq">${faqItems(f.sss)}
+        </div>
+      </div>
+    </section>` : ""}
+${ctaBand("Net fiyat için hemen arayın")}`;
+  pages.push({
+    path,
+    html: page({
+      path, title: `${f.title} | TYG`, description: f.description, body,
+      schema: [breadcrumb(crumbs), faqSchema(f.sss)],
+    }),
+  });
+}
+
+/* ---------- Blog ---------- */
+const fmtDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+if (posts.length) {
+  const path = "/blog/";
+  const crumbs = [["Ana Sayfa", "/"], ["Blog", path]];
+  const body = `${pageHero({
+      crumbs,
+      badge: "Yol Yardım Rehberi",
+      h1: `Yol Yardım <span class="text-accent">Blog</span>`,
+      lead: "Yolda kaldığınızda, aküniz bittiğinde ya da çekici çağırmanız gerektiğinde işinize yarayacak pratik bilgiler.",
+    })}
+    <section class="section">
+      <div class="container">
+        <div class="services">${posts.map((p, i) => `
+          <article class="service-card reveal" style="--d:${(i % 3) * 0.08}s">
+            <small>${esc(fmtDate(p.date))}</small>
+            <h3><a href="${p.path}">${esc(p.title)}</a></h3>
+            <p>${esc(p.ozet || p.description)}</p>
+            <a href="${p.path}" class="service-more">Yazıyı oku →</a>
+          </article>`).join("")}
+        </div>
+      </div>
+    </section>
+${ctaBand("Yolda mı kaldınız? Hemen arayın")}`;
+  pages.push({
+    path,
+    html: page({
+      path, title: `Yol Yardım Blog – Çekici ve Akü Rehberi | TYG`,
+      description: "Yolda kalınca ne yapılır, akü bitince ne yapılır, çekici çağırırken nelere dikkat edilir? TYG Oto Kurtarma yol yardım rehberi.",
+      body,
+      schema: [breadcrumb(crumbs), { "@type": "Blog", name: `${FIRMA} Blog`, url: `${SITE}${path}`, publisher: { "@id": businessId } }],
+    }),
+  });
+
+  posts.forEach((p) => {
+    const crumbs = [["Ana Sayfa", "/"], ["Blog", "/blog/"], [p.title, p.path]];
+    const others = posts.filter((x) => x !== p);
+    const body = `${pageHero({ crumbs, badge: fmtDate(p.date), h1: esc(p.title), lead: p.description })}
+    <section class="section">
+      <div class="container page-grid">
+        <article class="prose">
+          ${(p.bolumler || []).map((b) => `<h2>${esc(b.baslik)}</h2>
+          ${(b.paragraflar || []).map((t) => `<p>${esc(t)}</p>`).join("\n          ")}`).join("\n          ")}
+          <h3>İlgili hizmetler</h3>
+          ${linkCloud(services.map((h) => [h.path, h.baslik]))}
+          ${others.length ? `<h3>Diğer yazılar</h3>
+          ${linkCloud(others.map((x) => [x.path, x.title]))}` : ""}
+        </article>
+${asideCard("")}
+      </div>
+    </section>
+${ctaBand(`${CITY}'da yolda mı kaldınız?`)}`;
+    pages.push({
+      path: p.path,
+      html: page({
+        path: p.path, title: `${p.title} | TYG`, description: p.description, body,
+        schema: [
+          breadcrumb(crumbs),
+          {
+            "@type": "BlogPosting",
+            headline: p.title,
+            description: p.description,
+            datePublished: p.date,
+            dateModified: p.guncelleme || p.date,
+            inLanguage: "tr-TR",
+            image: `${SITE}/assets/og-image.jpg`,
+            mainEntityOfPage: `${SITE}${p.path}`,
+            author: { "@id": businessId },
+            publisher: { "@id": businessId },
+          },
+        ],
+      }),
+    });
+  });
+}
+
 /* ---------- Yaz ---------- */
 const STATIC = ["404.html", "admin.html", "style.css", "script.js", "admin.css", "admin.js", "content.json", "assets"];
 rmSync("dist", { recursive: true, force: true });
@@ -489,7 +695,7 @@ for (const p of pages) {
   writeFileSync(`dist${p.path}index.html`, stripMarkers(p.html));
 }
 
-const urls = [["/", "1.0"], ...services.map((h) => [h.path, "0.8"]), ...districts.map((x) => [x.path, "0.8"])];
+const urls = [["/", "1.0"], ...pages.map((p) => [p.path, p.path.startsWith("/blog/") ? "0.6" : "0.8"])];
 writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([p, pr]) => `  <url><loc>${SITE}${p}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority></url>`).join("\n")}
@@ -502,4 +708,4 @@ Disallow: /admin.html
 Sitemap: ${SITE}/sitemap.xml
 `);
 
-console.log(`dist hazır → ${SITE}: ana sayfa + ${districts.length} ilçe + ${services.length} hizmet sayfası`);
+console.log(`dist hazır → ${SITE}: ana sayfa + ${districts.length} ilçe + ${semts.length} semt + ${services.length} hizmet + fiyat + ${posts.length} blog yazısı (${urls.length} URL)`);
