@@ -1,0 +1,524 @@
+/* =========================================================
+   TYG Oto Kurtarma — Site betiği
+   Tüm içerik (telefon, hizmetler, ilçeler, yorumlar, SSS, Analytics)
+   content.json dosyasından gelir. Bu dosyayı admin.html paneli düzenler.
+   ========================================================= */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = (s) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* yoksay */ } },
+};
+
+// content.json okunamazsa (ör. dosya doğrudan açıldığında) kullanılacak temel ayarlar
+let C = {
+  ayarlar: {
+    firmaAdi: "TYG Oto Kurtarma",
+    telefonGorunen: "0555 555 55 55",
+    telefon: "+905555555555",
+    whatsapp: "905555555555",
+    whatsappMesaji: "Merhaba, yol yardım hizmeti almak istiyorum.",
+    sehir: "Ankara",
+    adres: "Ankara, Türkiye",
+    haritaLinki: "",
+    gaId: "",
+  },
+};
+
+const ICONS = {
+  cekici: '<path d="M4 32V22l6-8h14v18M24 20h10l6 6v6M4 32h40"/><circle cx="12" cy="34" r="4"/><circle cx="36" cy="34" r="4"/>',
+  aku: '<rect x="6" y="14" width="36" height="24" rx="3"/><path d="M14 14v-4h6v4M28 14v-4h6v4M14 26h8M18 22v8M28 26h8"/>',
+  lastik: '<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="6"/><path d="M24 7v11M24 30v11M7 24h11M30 24h11"/>',
+  kaza: '<path d="M24 4 6 12v12c0 10 8 18 18 20 10-2 18-10 18-20V12z"/><path d="m16 24 6 6 10-12"/>',
+  transfer: '<path d="M10 40V18M10 18l8-10h12l8 10M38 18v22M4 40h40M18 40V28h12v12"/>',
+  yakit: '<path d="M8 8h20v32H8zM28 16h8l6 8v16H28"/><path d="M14 16h8M14 22h8"/>',
+  anahtar: '<circle cx="16" cy="24" r="9"/><path d="M25 24h18M37 24v7M43 24v5"/>',
+  vinc: '<path d="M6 40h36M12 40V12l24 6M12 12l10 28M36 18v10"/><circle cx="36" cy="31" r="3"/>',
+  motosiklet: '<circle cx="11" cy="32" r="7"/><circle cx="37" cy="32" r="7"/><path d="M11 32l9-12h8l9 12M24 20l-3-6h-5"/>',
+  servis: '<path d="M30 6a8 8 0 0 0-7 11L7 33a4 4 0 0 0 6 6l16-16a8 8 0 0 0 11-7l-5 3-4-1-1-4z"/>',
+};
+
+const get = (path) => path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), C);
+const A = () => C.ayarlar || {};
+const waUrl = (text) => `https://wa.me/${A().whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
+/* ---------- İçeriği yükle ---------- */
+async function loadContent() {
+  if (new URLSearchParams(location.search).has("onizleme")) {
+    const draft = store.get("tyg_onizleme");
+    if (draft) {
+      try { return JSON.parse(draft); } catch { /* yoksay */ }
+    }
+  }
+  try {
+    const r = await fetch("content.json", { cache: "no-cache" });
+    if (r.ok) return await r.json();
+  } catch { /* dosyadan açıldıysa fetch çalışmaz */ }
+  return null;
+}
+
+/* ---------- İçeriği sayfaya yerleştir ---------- */
+function render() {
+  $$("[data-c]").forEach((el) => {
+    const v = get(el.dataset.c);
+    if (v != null && v !== "") el.textContent = v;
+  });
+
+  const hero = C.hero || {};
+  if (hero.maddeler?.length) {
+    $("#heroPoints").innerHTML = hero.maddeler.map((m) => `<li><span class="check">✓</span> ${esc(m)}</li>`).join("");
+  }
+  if (hero.kelimeler?.length) $("#typewriter").textContent = hero.kelimeler[0];
+
+  if (C.istatistikler?.length) {
+    $("#statsGrid").innerHTML = C.istatistikler
+      .map((s, i) => `<div class="stat reveal" style="--d:${i * 0.1}s"><strong data-count="${Number(s.sayi) || 0}">0</strong><span class="plus">${esc(s.ek)}</span><p>${esc(s.etiket)}</p></div>`)
+      .join("");
+  }
+
+  if (C.hizmetler?.length) {
+    $("#servicesGrid").innerHTML = C.hizmetler
+      .map((h, i) => `
+        <article class="service-card reveal" style="--d:${(i % 3) * 0.08}s">
+          <div class="service-icon"><svg viewBox="0 0 48 48">${ICONS[h.ikon] || ICONS.cekici}</svg></div>
+          <h3>${esc(h.baslik)}</h3>
+          <p>${esc(h.aciklama)}</p>
+          <a href="#" class="service-more" data-phone-link data-track="hizmet_karti">Hemen arayın →</a>
+        </article>`)
+      .join("");
+    $("#footerServices").innerHTML = C.hizmetler.slice(0, 5).map((h) => `<li><a href="#hizmetler">${esc(h.baslik)}</a></li>`).join("");
+    $("#fService").innerHTML = [...C.hizmetler.map((h) => h.baslik), "Diğer"]
+      .map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+  }
+
+  if (C.yorumlar?.length) {
+    $("#slides").innerHTML = C.yorumlar
+      .map((y) => {
+        const initials = String(y.isim || "?").split(/\s+/).map((p) => p[0] || "").join("").slice(0, 2).toUpperCase();
+        const stars = "★".repeat(Math.max(1, Math.min(5, Number(y.puan) || 5)));
+        return `
+          <figure class="testimonial">
+            <div class="stars" aria-label="${stars.length} yıldız">${stars}</div>
+            <blockquote>${esc(y.metin)}</blockquote>
+            <figcaption><span class="avatar">${esc(initials)}</span><div><strong>${esc(y.isim)}</strong><small>${esc(y.hizmet)}</small></div></figcaption>
+          </figure>`;
+      })
+      .join("");
+  }
+
+  if (C.sss?.length) {
+    $("#faqList").innerHTML = C.sss
+      .map((s) => `
+        <details class="faq-item reveal">
+          <summary>${esc(s.soru)}<span class="faq-icon"></span></summary>
+          <div class="faq-body"><p>${esc(s.cevap)}</p></div>
+        </details>`)
+      .join("");
+  }
+
+  const ilceler = C.bolgeler?.ilceler;
+  if (ilceler?.length) {
+    $("#districtList").innerHTML = ilceler.map((d) => `<button type="button" class="district">${esc(d)}</button>`).join("");
+  }
+  // Şehrin tamamı için ilk seçenek
+  const all = document.createElement("button");
+  all.type = "button";
+  all.className = "district";
+  all.dataset.all = "1";
+  all.textContent = `Tüm ${A().sehir || "Ankara"}`;
+  $("#districtList").prepend(all);
+}
+
+/* ---------- Telefon / WhatsApp linkleri ---------- */
+function applyContact() {
+  const a = A();
+  $$("[data-phone-link]").forEach((el) => (el.href = `tel:${a.telefon}`));
+  $$("[data-phone-text]").forEach((el) => (el.textContent = a.telefonGorunen));
+  $$("[data-wa-link]").forEach((el) => (el.href = waUrl(a.whatsappMesaji)));
+  $("#year").textContent = new Date().getFullYear();
+}
+
+/* ---------- Google yapılandırılmış veri (LocalBusiness) ---------- */
+function injectSchema() {
+  const a = A();
+  const url = `${location.origin}/`;
+  const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "AutomotiveBusiness",
+    "@id": `${url}#isletme`,
+    name: a.firmaAdi,
+    description: document.querySelector('meta[name="description"]')?.content,
+    url,
+    telephone: a.telefon,
+    image: `${url}assets/og-image.jpg`,
+    logo: `${url}assets/logo.webp`,
+    priceRange: "₺₺",
+    address: { "@type": "PostalAddress", streetAddress: a.adres, addressLocality: a.sehir, addressRegion: a.sehir, addressCountry: "TR" },
+    areaServed: [
+      { "@type": "City", name: a.sehir },
+      ...(C.bolgeler?.ilceler || []).map((n) => ({ "@type": "AdministrativeArea", name: `${n}, ${a.sehir}` })),
+    ],
+    openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: days, opens: "00:00", closes: "23:59" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Oto kurtarma hizmetleri",
+      itemListElement: (C.hizmetler || []).map((h) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: h.baslik, description: h.aciklama } })),
+    },
+  };
+  if (a.haritaLinki) data.hasMap = a.haritaLinki;
+  const s = document.createElement("script");
+  s.type = "application/ld+json";
+  s.textContent = JSON.stringify(data);
+  document.head.appendChild(s);
+}
+
+/* ---------- Google Analytics (çerez onayı ile) ---------- */
+window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+let gaLoaded = false;
+
+function loadGA(id) {
+  if (gaLoaded) return;
+  gaLoaded = true;
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+  document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", id);
+}
+
+function initAnalytics() {
+  const id = (A().gaId || "").trim();
+  if (!/^G-[A-Z0-9]+$/i.test(id)) return;
+  const choice = store.get("tyg_cerez");
+  if (choice === "evet") return loadGA(id);
+  if (choice === "hayir") return;
+  const box = $("#consent");
+  box.hidden = false;
+  $("#consentYes").onclick = () => { store.set("tyg_cerez", "evet"); box.hidden = true; loadGA(id); };
+  $("#consentNo").onclick = () => { store.set("tyg_cerez", "hayir"); box.hidden = true; };
+}
+
+function track(event, params = {}) {
+  if (gaLoaded) gtag("event", event, params);
+}
+
+// Tıklamanın sayfanın neresinden geldiği (Analytics'te "link_location")
+function whereOf(el) {
+  if (el.dataset.track) return el.dataset.track;
+  if (el.closest(".floating")) return "sabit_buton";
+  if (el.closest(".topbar")) return "ust_serit";
+  if (el.closest(".nav")) return "menu";
+  if (el.closest(".footer")) return "alt_bilgi";
+  if (el.closest(".cta-band")) return "acil_bant";
+  return el.closest("section[id]")?.id || "diger";
+}
+
+document.addEventListener("click", (e) => {
+  const phone = e.target.closest("[data-phone-link]");
+  if (phone) track("phone_click", { link_location: whereOf(phone), phone_number: A().telefonGorunen });
+  const wa = e.target.closest("[data-wa-link]");
+  if (wa) track("whatsapp_click", { link_location: whereOf(wa) });
+});
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function showToast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 3500);
+}
+
+/* ---------- Tek dokunuşla WhatsApp'tan konum gönder ---------- */
+function sendLocation(btn) {
+  const where = whereOf(btn);
+  const fallback = () => window.open(waUrl("Merhaba, yolda kaldım. Yardım istiyorum."), "_blank");
+  if (!navigator.geolocation) {
+    track("location_share", { result: "desteklenmiyor", link_location: where });
+    return fallback();
+  }
+  // Pop-up engelini aşmak için pencereyi tıklama anında açıp sonra yönlendiriyoruz
+  const win = window.open("about:blank", "_blank");
+  showToast("Konumunuz alınıyor…");
+  navigator.geolocation.getCurrentPosition(
+    ({ coords }) => {
+      const link = `https://maps.google.com/?q=${coords.latitude.toFixed(6)},${coords.longitude.toFixed(6)}`;
+      const url = waUrl(`Merhaba, yolda kaldım. Konumum: ${link}`);
+      track("location_share", { result: "gonderildi", link_location: where });
+      if (win) win.location.href = url; else window.open(url, "_blank");
+    },
+    () => {
+      track("location_share", { result: "izin_yok", link_location: where });
+      showToast("Konum alınamadı, WhatsApp açılıyor.");
+      const url = waUrl("Merhaba, yolda kaldım. Yardım istiyorum.");
+      if (win) win.location.href = url; else window.open(url, "_blank");
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+  );
+}
+
+/* ---------- Hizmet bölgeleri + Google Haritalar ---------- */
+function initRegions() {
+  const list = $("#districtList");
+  const frame = $("#regionMap");
+  const nameEl = $("#regionName");
+  const link = $("#regionMapLink");
+  const city = A().sehir || "Ankara";
+  let mapReady = false;
+  let pending = null;
+
+  const select = (btn, user) => {
+    $$(".district", list).forEach((b) => b.classList.toggle("active", b === btn));
+    const isAll = btn.dataset.all === "1";
+    const query = isAll ? `${city}, Türkiye` : `${btn.textContent}, ${city}`;
+    nameEl.textContent = isAll ? city : btn.textContent;
+    link.href = isAll && A().haritaLinki
+      ? A().haritaLinki
+      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    const src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=${isAll ? 10 : 13}&hl=tr&output=embed`;
+    if (mapReady) frame.src = src; else pending = src;
+    if (user) track("district_select", { district: nameEl.textContent });
+  };
+
+  list.addEventListener("click", (e) => {
+    const btn = e.target.closest(".district");
+    if (btn) select(btn, true);
+  });
+  link.addEventListener("click", () => track("map_open", { district: nameEl.textContent }));
+
+  // Haritayı yalnızca bölüm ekrana yaklaşınca yükle (hız + gizlilik)
+  new IntersectionObserver((entries, obs) => {
+    if (!entries[0].isIntersecting) return;
+    mapReady = true;
+    if (pending) frame.src = pending;
+    obs.disconnect();
+  }, { rootMargin: "400px 0px" }).observe(frame);
+
+  select($(".district", list), false);
+}
+
+/* ---------- Navigasyon ---------- */
+function initNav() {
+  const nav = $("#nav");
+  const burger = $("#burger");
+  const navLinks = $("#navLinks");
+
+  const toggleMenu = (force) => {
+    const open = force ?? !navLinks.classList.contains("open");
+    navLinks.classList.toggle("open", open);
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open);
+    document.body.classList.toggle("no-scroll", open);
+  };
+  burger.addEventListener("click", () => toggleMenu());
+  $$("a", navLinks).forEach((a) => a.addEventListener("click", () => toggleMenu(false)));
+
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        $$("a", navLinks).forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${e.target.id}`));
+      });
+    },
+    { rootMargin: "-45% 0px -50% 0px" }
+  );
+  $$("main section[id]").forEach((s) => sectionObserver.observe(s));
+
+  const stepsEl = $(".steps");
+  const stepsProgress = $("#stepsProgress");
+  const onScroll = () => {
+    nav.classList.toggle("scrolled", window.scrollY > 30);
+    if (stepsEl) {
+      const r = stepsEl.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.min(Math.max((vh * 0.8 - r.top) / (r.height + vh * 0.3), 0), 1);
+      stepsProgress.style.width = `${p * 100}%`;
+    }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
+
+/* ---------- Animasyonlar ---------- */
+function initAnimations() {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          revealObserver.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+  );
+  $$(".reveal").forEach((el) => revealObserver.observe(el));
+
+  const counterObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = +el.dataset.count;
+        const dur = reduceMotion ? 0 : 2000;
+        const start = performance.now();
+        const tick = (now) => {
+          const p = dur ? Math.min((now - start) / dur, 1) : 1;
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 4))).toLocaleString("tr-TR");
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        counterObserver.unobserve(el);
+      });
+    },
+    { threshold: 0.6 }
+  );
+  $$("[data-count]").forEach((el) => counterObserver.observe(el));
+
+  // Daktilo efekti
+  const words = C.hero?.kelimeler?.length ? C.hero.kelimeler : ["Dakikalar içinde", "Gece gündüz", "7/24 hızla", "Güvenle"];
+  const tw = $("#typewriter");
+  if (tw && !reduceMotion && words.length > 1) {
+    let wi = 0, ci = words[0].length, deleting = true;
+    const type = () => {
+      const word = words[wi];
+      ci += deleting ? -1 : 1;
+      tw.textContent = word.slice(0, ci) || " ";
+      let delay = deleting ? 45 : 90;
+      if (!deleting && ci === word.length) { deleting = true; delay = 2200; }
+      else if (deleting && ci === 0) { deleting = false; wi = (wi + 1) % words.length; delay = 300; }
+      setTimeout(type, delay);
+    };
+    setTimeout(type, 3000);
+  }
+
+  const eta = $("#etaMin");
+  if (eta && !reduceMotion) setInterval(() => (eta.textContent = 18 + Math.floor(Math.random() * 15)), 4000);
+
+  $$(".service-card").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+}
+
+/* ---------- Yorum slider ---------- */
+function initSlider() {
+  const slides = $("#slides");
+  const dotsWrap = $("#dots");
+  const total = slides.children.length;
+  let current = 0;
+  let autoTimer;
+  dotsWrap.innerHTML = "";
+
+  const goTo = (i, user) => {
+    current = (i + total) % total;
+    slides.style.transform = `translateX(-${current * 100}%)`;
+    $$("button", dotsWrap).forEach((d, di) => d.classList.toggle("active", di === current));
+    if (user) restartAuto();
+  };
+  const restartAuto = () => {
+    clearInterval(autoTimer);
+    if (!reduceMotion && total > 1) autoTimer = setInterval(() => goTo(current + 1), 5500);
+  };
+  for (let i = 0; i < total; i++) {
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", `${i + 1}. yorum`);
+    b.addEventListener("click", () => goTo(i, true));
+    dotsWrap.appendChild(b);
+  }
+  $("#prevSlide").addEventListener("click", () => goTo(current - 1, true));
+  $("#nextSlide").addEventListener("click", () => goTo(current + 1, true));
+
+  let touchX = null;
+  slides.addEventListener("touchstart", (e) => (touchX = e.touches[0].clientX), { passive: true });
+  slides.addEventListener("touchend", (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1), true);
+    touchX = null;
+  });
+  goTo(0);
+  restartAuto();
+}
+
+/* ---------- SSS: aynı anda tek açık ---------- */
+function initFaq() {
+  $$(".faq-item").forEach((item) => {
+    item.addEventListener("toggle", () => {
+      if (item.open) $$(".faq-item").forEach((o) => o !== item && (o.open = false));
+    });
+  });
+}
+
+/* ---------- İletişim formu → WhatsApp ---------- */
+function initForm() {
+  $("#contactForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const f = form.elements;
+    const name = f.name.value.trim();
+    const phone = f.phone.value.trim();
+    let ok = true;
+
+    [["name", name.length >= 2], ["phone", phone.replace(/\D/g, "").length >= 10]].forEach(([key, valid]) => {
+      const field = f[key].closest(".field");
+      field.classList.remove("invalid");
+      if (!valid) {
+        void field.offsetWidth;
+        field.classList.add("invalid");
+        ok = false;
+      }
+    });
+
+    if (!ok) {
+      $("#formNote").textContent = "Lütfen adınızı ve geçerli bir telefon numarası girin.";
+      return;
+    }
+
+    const msg =
+      `Merhaba ${A().firmaAdi},\n` +
+      `Ad Soyad: ${name}\n` +
+      `Telefon: ${phone}\n` +
+      `Hizmet: ${f.service.value}\n` +
+      (f.message.value.trim() ? `Mesaj: ${f.message.value.trim()}` : "");
+
+    track("generate_lead", { method: "whatsapp_form", service: f.service.value });
+    window.open(waUrl(msg), "_blank");
+    $("#formNote").textContent = "Teşekkürler! Talebiniz WhatsApp üzerinden iletiliyor.";
+    form.reset();
+  });
+}
+
+/* ---------- Başlat ---------- */
+(async function start() {
+  const loaded = await loadContent();
+  if (loaded) {
+    C = { ...loaded, ayarlar: { ...C.ayarlar, ...(loaded.ayarlar || {}) } };
+  }
+  render();
+  applyContact();
+  injectSchema();
+  initNav();
+  initAnimations();
+  initSlider();
+  initFaq();
+  initRegions();
+  initForm();
+  $$("[data-send-location]").forEach((b) => b.addEventListener("click", () => sendLocation(b)));
+  initAnalytics();
+
+  const hideLoader = () => setTimeout(() => $("#loader").classList.add("hide"), reduceMotion ? 0 : 500);
+  if (document.readyState === "complete") hideLoader();
+  else window.addEventListener("load", hideLoader);
+})();
