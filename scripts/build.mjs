@@ -1,8 +1,498 @@
-// Yayına yalnızca sitenin dosyalarını kopyalar (README, netlify/, scripts/ vb. hariç).
-import { cpSync, rmSync, mkdirSync } from "node:fs";
-const FILES = ["index.html", "404.html", "admin.html", "style.css", "script.js", "admin.css", "admin.js",
-  "content.json", "robots.txt", "sitemap.xml", "assets"];
+// Siteyi dist/ klasörüne üretir:
+//  - index.html: içerik (hizmetler, SSS, yorumlar, ilçeler, telefon) doğrudan HTML'e yazılır + yapılandırılmış veri
+//  - her ilçe için /<ilce>-oto-kurtarma/ ve her hizmet için /hizmetler/<hizmet>/ sayfası
+//  - sitemap.xml ve robots.txt
+// İçerik: önce panelden kaydedilen (Netlify Blobs), yoksa content.json. SEO metinleri: seo.json.
+// Alan adı: SITE_URL ortam değişkeni ya da seo.json > siteUrl.
+import { readFileSync, writeFileSync, cpSync, rmSync, mkdirSync } from "node:fs";
+
+const read = (f) => readFileSync(f, "utf8");
+const esc = (s) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+// script.js içindeki slugify ile aynı kalmalı
+const slugify = (s) =>
+  String(s).toLocaleLowerCase("tr")
+    .replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/* ---------- Veriler ---------- */
+const seo = JSON.parse(read("seo.json"));
+const SITE = (process.env.SITE_URL || seo.siteUrl).replace(/\/+$/, "");
+const DEFAULT_SITE = "https://demo.basoftworks.com.tr"; // index.html içinde yazılı olan adres
+
+async function loadContent() {
+  const base = JSON.parse(read("content.json"));
+  try {
+    const { getStore } = await import("@netlify/blobs");
+    const saved = await getStore({ name: "site-icerik", consistency: "strong" }).get("content", { type: "json" });
+    if (saved) {
+      console.log("İçerik kaynağı: panel kaydı (Netlify Blobs)");
+      // Panelde olmayan ama content.json'a eklenen ilçeler de korunur (ör. sonradan eklenen ilçe sayfaları)
+      const ilceler = [...new Set([...(saved.bolgeler?.ilceler || []), ...(base.bolgeler?.ilceler || [])])];
+      return {
+        ...base, ...saved,
+        ayarlar: { ...base.ayarlar, ...(saved.ayarlar || {}) },
+        bolgeler: { ...base.bolgeler, ...(saved.bolgeler || {}), ilceler },
+      };
+    }
+  } catch (e) {
+    console.log("Panel kaydı okunamadı, content.json kullanılıyor:", e.message.split("\n")[0]);
+  }
+  return base;
+}
+
+const C = await loadContent();
+const A = C.ayarlar;
+const CITY = A.sehir || "Ankara";
+const FIRMA = A.firmaAdi || "TYG Oto Kurtarma";
+const TODAY = new Date().toISOString().slice(0, 10);
+const waUrl = (text) => `https://wa.me/${A.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
+/* ---------- Türkçe ekler ---------- */
+const lower = (s) => s.toLocaleLowerCase("tr");
+const lastVowel = (s) => (lower(s).match(/[aeıioöuü](?=[^aeıioöuü]*$)/) || ["e"])[0];
+const locative = (name, d = {}) =>
+  d.de || `${name}'${/[fstkçşhp]$/.test(lower(name)) ? "t" : "d"}${"aıou".includes(lastVowel(name)) ? "a" : "e"}`;
+const ablative = (name, d = {}) => d.den || `${locative(name, d)}n`;
+const listTr = (arr) => (arr.length < 2 ? arr.join("") : `${arr.slice(0, -1).join(", ")} ve ${arr.at(-1)}`);
+
+/* ---------- Sayfa adresleri ---------- */
+const services = (C.hizmetler || []).map((h) => {
+  const s = seo.hizmetler?.[h.ikon] || {};
+  return { ...h, seo: s, path: `/hizmetler/${s.slug || slugify(h.baslik)}/` };
+});
+// Aynı ikonlu iki hizmet aynı adrese düşmesin
+const seenPaths = new Set();
+for (const s of services) {
+  if (seenPaths.has(s.path)) { s.path = `/hizmetler/${slugify(s.baslik)}/`; s.seo = {}; }
+  seenPaths.add(s.path);
+}
+const districts = (C.bolgeler?.ilceler || []).map((name) => ({
+  name,
+  d: seo.ilceler?.[name] || {},
+  path: `/${slugify(name)}-oto-kurtarma/`,
+}));
+const districtByName = Object.fromEntries(districts.map((x) => [x.name, x]));
+
+/* ---------- Ortak parçalar ---------- */
+const ICONS = {
+  cekici: '<path d="M4 32V22l6-8h14v18M24 20h10l6 6v6M4 32h40"/><circle cx="12" cy="34" r="4"/><circle cx="36" cy="34" r="4"/>',
+  aku: '<rect x="6" y="14" width="36" height="24" rx="3"/><path d="M14 14v-4h6v4M28 14v-4h6v4M14 26h8M18 22v8M28 26h8"/>',
+  lastik: '<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="6"/><path d="M24 7v11M24 30v11M7 24h11M30 24h11"/>',
+  kaza: '<path d="M24 4 6 12v12c0 10 8 18 18 20 10-2 18-10 18-20V12z"/><path d="m16 24 6 6 10-12"/>',
+  transfer: '<path d="M10 40V18M10 18l8-10h12l8 10M38 18v22M4 40h40M18 40V28h12v12"/>',
+  yakit: '<path d="M8 8h20v32H8zM28 16h8l6 8v16H28"/><path d="M14 16h8M14 22h8"/>',
+  anahtar: '<circle cx="16" cy="24" r="9"/><path d="M25 24h18M37 24v7M43 24v5"/>',
+  vinc: '<path d="M6 40h36M12 40V12l24 6M12 12l10 28M36 18v10"/><circle cx="36" cy="31" r="3"/>',
+  motosiklet: '<circle cx="11" cy="32" r="7"/><circle cx="37" cy="32" r="7"/><path d="M11 32l9-12h8l9 12M24 20l-3-6h-5"/>',
+  servis: '<path d="M30 6a8 8 0 0 0-7 11L7 33a4 4 0 0 0 6 6l16-16a8 8 0 0 0 11-7l-5 3-4-1-1-4z"/>',
+};
+const PHONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
+const PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+
+const serviceCards = (list) => list.map((h, i) => `
+          <article class="service-card reveal" style="--d:${(i % 3) * 0.08}s">
+            <div class="service-icon"><svg viewBox="0 0 48 48">${ICONS[h.ikon] || ICONS.cekici}</svg></div>
+            <h3><a href="${h.path}">${esc(h.baslik)}</a></h3>
+            <p>${esc(h.aciklama)}</p>
+            <a href="${h.path}" class="service-more">Detaylı bilgi →</a>
+          </article>`).join("");
+
+const faqItems = (list) => list.map((s) => `
+          <details class="faq-item reveal">
+            <summary>${esc(s.soru)}<span class="faq-icon"></span></summary>
+            <div class="faq-body"><p>${esc(s.cevap)}</p></div>
+          </details>`).join("");
+
+const actions = () => `
+          <div class="hero-actions">
+            <a href="tel:${esc(A.telefon)}" class="btn btn-primary btn-lg btn-shine" data-phone-link>${PHONE_SVG} Hemen Ara: <span data-phone-text>${esc(A.telefonGorunen)}</span></a>
+            <button type="button" class="btn btn-ghost btn-lg" data-send-location>${PIN_SVG}<span>Konumumu Gönder</span></button>
+          </div>`;
+
+const ctaBand = (title) => `
+    <section class="cta-band">
+      <div class="cta-stripes" aria-hidden="true"></div>
+      <div class="container cta-inner">
+        <div>
+          <h2>${esc(title)}</h2>
+          <p>Gece gündüz, bayram tatil demeden 7/24 bir telefon uzağınızdayız.</p>
+        </div>
+        <a href="tel:${esc(A.telefon)}" class="btn btn-dark btn-lg" data-phone-link>${PHONE_SVG}<span data-phone-text>${esc(A.telefonGorunen)}</span></a>
+      </div>
+    </section>`;
+
+const linkCloud = (items) => `<ul class="link-cloud">${items.map(([href, text]) => `<li><a href="${href}">${esc(text)}</a></li>`).join("")}</ul>`;
+
+/* ---------- Yapılandırılmış veri ---------- */
+const businessId = `${SITE}/#isletme`;
+const business = () => {
+  const b = {
+    "@type": "AutomotiveBusiness",
+    "@id": businessId,
+    name: FIRMA,
+    url: `${SITE}/`,
+    telephone: A.telefon,
+    image: `${SITE}/assets/og-image.jpg`,
+    logo: `${SITE}/assets/logo.webp`,
+    priceRange: "₺₺",
+    address: { "@type": "PostalAddress", streetAddress: A.adres, addressLocality: CITY, addressRegion: CITY, addressCountry: "TR" },
+    areaServed: [{ "@type": "City", name: CITY }, ...districts.map((x) => ({ "@type": "AdministrativeArea", name: `${x.name}, ${CITY}` }))],
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "00:00", closes: "23:59",
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Oto kurtarma ve yol yardım hizmetleri",
+      itemListElement: services.map((h) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: h.baslik, url: `${SITE}${h.path}` } })),
+    },
+  };
+  if (A.haritaLinki) { b.hasMap = A.haritaLinki; b.sameAs = [A.haritaLinki]; }
+  return b;
+};
+const faqSchema = (list) => list?.length ? {
+  "@type": "FAQPage",
+  mainEntity: list.map((s) => ({ "@type": "Question", name: s.soru, acceptedAnswer: { "@type": "Answer", text: s.cevap } })),
+} : null;
+const breadcrumb = (items) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE}${path}` })),
+});
+const schemaTag = (nodes) =>
+  `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": nodes.filter(Boolean) }).replace(/</g, "\\u003c")}</script>`;
+
+/* ---------- Şablon yardımcıları ---------- */
+let home = read("index.html");
+const block = (name) => {
+  const m = home.match(new RegExp(`<!--@${name}-->([\\s\\S]*?)<!--/@${name}-->`));
+  if (!m) throw new Error(`index.html içinde @${name} bloğu yok`);
+  return m[1];
+};
+const fill = (html, id, inner) => {
+  const re = new RegExp(`(<!--#${id}-->)[\\s\\S]*?(<!--/#${id}-->)`);
+  if (!re.test(html)) throw new Error(`#${id} işareti bulunamadı`);
+  return html.replace(re, (_, a, b) => `${a}${inner}${b}`);
+};
+const getPath = (p) => p.split(".").reduce((o, k) => (o == null ? undefined : o[k]), C);
+
+// Telefon, WhatsApp ve data-c alanlarını doldurur
+function applyContent(html) {
+  return html
+    .replace(/href="#"(?=[^>]*data-phone-link)/g, `href="tel:${esc(A.telefon)}"`)
+    .replace(/href="#"(?=[^>]*data-wa-link)/g, `href="${esc(waUrl(A.whatsappMesaji))}"`)
+    .replace(/(<span data-phone-text>)[^<]*(<\/span>)/g, `$1${esc(A.telefonGorunen)}$2`)
+    .replace(/(<[^>]+data-c="([^"]+)"[^>]*>)[^<]*(<\/)/g, (m, open, path, close) => {
+      const v = getPath(path);
+      return typeof v === "string" && v ? `${open}${esc(v)}${close}` : m;
+    });
+}
+// Alt sayfalarda #bolum bağlantıları ana sayfaya, göreli dosya yolları köke gider
+const absolutize = (html) =>
+  html.replace(/href="#([A-Za-z])/g, 'href="/#$1').replace(/(src|href)="assets\//g, '$1="/assets/');
+const stripMarkers = (html) => html.replace(/<!--\/?[#@]\w+-->/g, "");
+
+/* ---------- Ana sayfa ---------- */
+home = fill(home, "footerServices", services.map((h) => `<li><a href="${h.path}">${esc(h.baslik)}</a></li>`).join(""));
+home = fill(home, "footerDistricts", districts.map((x) => `<a href="${x.path}">${esc(x.name)} Oto Kurtarma</a>`).join(" · "));
+home = applyContent(home);
+
+const HEADER = absolutize(block("header"));
+const FOOTER = absolutize(block("footer"));
+
+const hero = C.hero || {};
+if (hero.maddeler?.length) home = fill(home, "heroPoints", hero.maddeler.map((m) => `<li><span class="check">✓</span> ${esc(m)}</li>`).join(""));
+if (hero.kelimeler?.length) home = home.replace(/(id="typewriter">)[^<]*/, `$1${esc(hero.kelimeler[0])}`);
+if (C.istatistikler?.length) {
+  home = fill(home, "statsGrid", C.istatistikler.map((s, i) =>
+    `<div class="stat reveal" style="--d:${i * 0.1}s"><strong data-count="${Number(s.sayi) || 0}">0</strong><span class="plus">${esc(s.ek)}</span><p>${esc(s.etiket)}</p></div>`).join(""));
+}
+home = fill(home, "servicesGrid", serviceCards(services));
+home = fill(home, "fService", [...services.map((h) => h.baslik), "Diğer"].map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join(""));
+if (C.yorumlar?.length) {
+  home = fill(home, "slides", C.yorumlar.map((y) => {
+    const initials = String(y.isim || "?").split(/\s+/).map((p) => p[0] || "").join("").slice(0, 2).toLocaleUpperCase("tr");
+    const stars = "★".repeat(Math.max(1, Math.min(5, Number(y.puan) || 5)));
+    return `
+            <figure class="testimonial">
+              <div class="stars" aria-label="${stars.length} yıldız">${stars}</div>
+              <blockquote>${esc(y.metin)}</blockquote>
+              <figcaption><span class="avatar">${esc(initials)}</span><div><strong>${esc(y.isim)}</strong><small>${esc(y.hizmet)}</small></div></figcaption>
+            </figure>`;
+  }).join(""));
+}
+if (C.sss?.length) home = fill(home, "faqList", faqItems(C.sss));
+home = fill(home, "districtList",
+  `<button type="button" class="district" data-all="1">Tüm ${esc(CITY)}</button>` +
+  districts.map((x) => `<button type="button" class="district">${esc(x.name)}</button>`).join(""));
+home = fill(home, "districtPages", districts.map((x) => `<a href="${x.path}">${esc(x.name)}</a>`).join(", "));
+
+const pageMap = { hizmet: Object.fromEntries(services.map((h) => [h.baslik, h.path])), ilceler: districts.map((x) => x.name) };
+home = fill(home, "schema",
+  schemaTag([
+    { "@type": "WebSite", "@id": `${SITE}/#site`, url: `${SITE}/`, name: FIRMA, inLanguage: "tr-TR", publisher: { "@id": businessId } },
+    business(),
+    faqSchema(C.sss),
+  ]) + `\n  <script id="pageMap" type="application/json">${JSON.stringify(pageMap).replace(/</g, "\\u003c")}</script>`);
+home = home.split(DEFAULT_SITE).join(SITE);
+
+/* ---------- Alt sayfa kabuğu ---------- */
+function page({ path, title, description, body, schema }) {
+  const url = `${SITE}${path}`;
+  return `<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="${url}" />
+  <meta name="geo.region" content="TR-06" />
+  <meta name="geo.placename" content="${esc(CITY)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="${esc(FIRMA)}" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(description)}" />
+  <meta property="og:url" content="${url}" />
+  <meta property="og:image" content="${SITE}/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#070b18" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+  ${schemaTag([business(), ...schema])}
+</head>
+<body class="subpage">
+${HEADER}
+  <main>
+${body}
+  </main>
+${FOOTER}
+  <script src="/script.js"></script>
+</body>
+</html>
+`;
+}
+
+const pageHero = ({ crumbs, badge, h1, lead }) => `
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Sayfa konumu">${crumbs.map(([name, href], i) =>
+          i === crumbs.length - 1 ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${href}">${esc(name)}</a>`).join(" <span aria-hidden=\"true\">›</span> ")}</nav>
+        <span class="badge"><span class="pulse-dot"></span> ${esc(badge)}</span>
+        <h1>${h1}</h1>
+        <p class="hero-lead">${esc(lead)}</p>
+${actions()}
+      </div>
+    </section>`;
+
+const asideCard = (mapQuery) => `
+        <aside class="page-aside">
+          <div class="aside-card">
+            <small>7/24 Acil Hat</small>
+            <a href="tel:${esc(A.telefon)}" class="aside-phone" data-phone-link><span data-phone-text>${esc(A.telefonGorunen)}</span></a>
+            <p>Arayın ya da konumunuzu WhatsApp'tan gönderin, en yakın ekibimiz yola çıksın.</p>
+            <a href="${esc(waUrl(A.whatsappMesaji))}" class="btn btn-ghost btn-block" data-wa-link target="_blank" rel="noopener">WhatsApp'tan yazın</a>
+          </div>
+          ${mapQuery ? `<div class="aside-map"><iframe title="${esc(mapQuery)} haritası" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&amp;z=12&amp;hl=tr&amp;output=embed"></iframe></div>` : ""}
+        </aside>`;
+
+const pages = [];
+
+/* ---------- İlçe sayfaları ---------- */
+districts.forEach(({ name, d, path }, i) => {
+  const loc = locative(name, d);
+  const abl = ablative(name, d);
+  const mahalleler = (d.mahalleler || []).filter((m) => !/merkez$/i.test(m));
+  const yollar = d.yollar?.length ? d.yollar : [];
+  const intros = [
+    `${FIRMA} olarak ${loc} aracı arızalanan, kaza yapan ya da yolda kalan sürücülere 7 gün 24 saat çekici ve yol yardım hizmeti veriyoruz. Aradığınızda konumunuzu alıyor, size en yakın ekibimizi yönlendiriyoruz.`,
+    `${name} içinde ya da ${name} çıkışında yolda kaldıysanız tek bir telefonla çekici çağırabilirsiniz. Gece, hafta sonu ve bayram demeden ${loc} 7/24 oto kurtarma hizmeti sunuyoruz.`,
+    `Aracınız ${loc} çalışmıyor, lastiğiniz patladı ya da kaza mı yaptınız? ${FIRMA}, ${name} genelinde çekici, akü takviyesi ve lastik yardımında hızlı ve şeffaf fiyatlı hizmet verir.`,
+  ];
+  const paras = [
+    intros[i % intros.length],
+    mahalleler.length
+      ? `${loc} ${listTr(mahalleler)} başta olmak üzere tüm mahallelere hizmet veriyoruz.`
+      : `${name} merkez ve çevresindeki tüm mahallelere hizmet veriyoruz.`,
+    yollar.length
+      ? `${listTr(yollar)} üzerinde kalan araçlara da müdahale ediyoruz. Hızlı akan yollarda emniyet şeridine çekip dörtlüleri yakın ve ekibimizi bariyerin arkasında, güvenli bir yerde bekleyin.`
+      : "",
+    d.not || "",
+    `Fiyatı yola çıkmadan önce söylüyoruz, sonradan ek ücret çıkmaz. Aracınızı ${abl} istediğiniz servise, evinize ya da ${CITY} dışına taşıyabiliriz.`,
+  ].filter(Boolean);
+
+  const faq = [
+    { soru: `${loc} çekici ne kadar sürede gelir?`, cevap: `Varış süresi bulunduğunuz mahalleye ve trafiğe göre değişir. Aradığınızda ${name} için net bir süre söylüyoruz.` },
+    { soru: `${loc} gece de çekici hizmeti var mı?`, cevap: `Evet. ${loc} gece, hafta sonu ve resmi tatiller dahil 7/24 hizmet veriyoruz.` },
+    { soru: `${loc} çekici ücreti ne kadar?`, cevap: "Ücret; aracın bulunduğu yer, götürüleceği adres ve araç tipine göre değişir. Fiyatı yola çıkmadan önce net olarak bildiriyoruz." },
+    { soru: `Aracımı ${abl} başka bir şehre taşıyabilir misiniz?`, cevap: `Evet. ${abl} Türkiye'nin her yerine şehirlerarası araç taşıma yapıyoruz.` },
+  ];
+
+  const neighbors = (d.komsular || []).map((n) => districtByName[n]).filter(Boolean);
+  const others = neighbors.length ? neighbors : districts.filter((x) => x.name !== name).slice(0, 6);
+  const title = `${name} Oto Kurtarma & Çekici 7/24 | ${FIRMA}`;
+  const description = `${name} oto kurtarma ve çekici: ${mahalleler.length ? `${mahalleler.slice(0, 3).join(", ")} ve ` : ""}tüm ${name} genelinde 7/24 yol yardım, akü takviyesi, lastik değişimi. Fiyat yola çıkmadan bildirilir.`;
+  const crumbs = [["Ana Sayfa", "/"], ["Hizmet Bölgeleri", "/#bolgeler"], [`${name} Oto Kurtarma`, path]];
+
+  const body = `${pageHero({
+      crumbs,
+      badge: `${name} · 7/24 Acil Yol Yardım`,
+      h1: `${esc(name)} <span class="text-accent">Oto Kurtarma</span> ve Çekici`,
+      lead: `${loc} 7/24 çekici, oto kurtarma ve yol yardım. Size en yakın ekibimizi yönlendiriyor, varış süresini ve fiyatı yola çıkmadan bildiriyoruz.`,
+    })}
+    <section class="section">
+      <div class="container page-grid">
+        <article class="prose">
+          <h2>${esc(loc)} 7/24 çekici ve yol yardım</h2>
+          ${paras.map((p) => `<p>${esc(p)}</p>`).join("\n          ")}
+          <h3>${esc(loc)} verdiğimiz hizmetler</h3>
+          <ul class="check-list">${services.map((h) => `<li><a href="${h.path}">${esc(name)} ${esc(lower(h.baslik))}</a></li>`).join("")}</ul>
+        </article>
+${asideCard(`${name}, ${CITY}`)}
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">Hizmetlerimiz</span><h2>${esc(name)} için <span class="text-accent">hizmetlerimiz</span></h2></div>
+        <div class="services">${serviceCards(services)}
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container narrow">
+        <div class="section-head reveal"><span class="eyebrow">Sıkça Sorulan Sorular</span><h2>${esc(name)} çekici <span class="text-accent">soruları</span></h2></div>
+        <div class="faq">${faqItems(faq)}
+        </div>
+        <div class="nearby">
+          <h3>Yakın bölgeler</h3>
+          ${linkCloud(others.map((x) => [x.path, `${x.name} Oto Kurtarma`]))}
+        </div>
+      </div>
+    </section>
+${ctaBand(`${loc} yolda mı kaldınız?`)}`;
+
+  pages.push({
+    path,
+    html: page({
+      path, title, description, body,
+      schema: [
+        breadcrumb(crumbs.filter(([, p]) => !p.includes("#"))),
+        {
+          "@type": "Service",
+          name: `${name} Oto Kurtarma ve Çekici Hizmeti`,
+          serviceType: "Oto kurtarma ve çekici",
+          url: `${SITE}${path}`,
+          provider: { "@id": businessId },
+          areaServed: { "@type": "AdministrativeArea", name: `${name}, ${CITY}` },
+        },
+        faqSchema(faq),
+      ],
+    }),
+  });
+});
+
+/* ---------- Hizmet sayfaları ---------- */
+services.forEach((h) => {
+  const s = h.seo;
+  const h1Text = s.h1 || `${CITY} ${h.baslik}`;
+  const title = `${s.title || `${CITY} ${h.baslik} 7/24`} | ${FIRMA}`;
+  const description = s.description || `${CITY} ${lower(h.baslik)}: ${h.aciklama}`;
+  const crumbs = [["Ana Sayfa", "/"], ["Hizmetler", "/#hizmetler"], [h.baslik, h.path]];
+  const faq = s.sss || [];
+  const others = services.filter((x) => x !== h);
+
+  const body = `${pageHero({
+      crumbs,
+      badge: `${CITY} · 7/24 ${h.baslik}`,
+      h1: esc(h1Text).replace(new RegExp(`^(${esc(CITY)}) `), `$1 <span class="text-accent">`) + (h1Text.startsWith(`${CITY} `) ? "</span>" : ""),
+      lead: s.giris || h.aciklama,
+    })}
+    <section class="section">
+      <div class="container page-grid">
+        <article class="prose">
+          <h2>${esc(h.baslik)} nasıl yapılır?</h2>
+          ${(s.metin || [h.aciklama]).map((p) => `<p>${esc(p)}</p>`).join("\n          ")}
+          ${s.maddeler?.length ? `<h3>Neler yapıyoruz?</h3>
+          <ul class="check-list">${s.maddeler.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
+          <h3>Hizmet verdiğimiz ilçeler</h3>
+          <p>${esc(CITY)}'nın tüm ilçelerinde ${esc(lower(h.baslik))} veriyoruz:</p>
+          ${linkCloud(districts.map((x) => [x.path, x.name]))}
+        </article>
+${asideCard("")}
+      </div>
+    </section>
+    ${faq.length ? `<section class="section section-alt">
+      <div class="container narrow">
+        <div class="section-head reveal"><span class="eyebrow">Sıkça Sorulan Sorular</span><h2>${esc(h.baslik)} <span class="text-accent">soruları</span></h2></div>
+        <div class="faq">${faqItems(faq)}
+        </div>
+      </div>
+    </section>` : ""}
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">Diğer Hizmetler</span><h2>Diğer <span class="text-accent">hizmetlerimiz</span></h2></div>
+        <div class="services">${serviceCards(others)}
+        </div>
+      </div>
+    </section>
+${ctaBand(`${h.baslik} için hemen arayın`)}`;
+
+  pages.push({
+    path: h.path,
+    html: page({
+      path: h.path, title, description, body,
+      schema: [
+        breadcrumb(crumbs.filter(([, p]) => !p.includes("#"))),
+        {
+          "@type": "Service",
+          name: h.baslik,
+          serviceType: h.baslik,
+          description,
+          url: `${SITE}${h.path}`,
+          provider: { "@id": businessId },
+          areaServed: { "@type": "City", name: CITY },
+        },
+        faqSchema(faq),
+      ],
+    }),
+  });
+});
+
+/* ---------- Yaz ---------- */
+const STATIC = ["404.html", "admin.html", "style.css", "script.js", "admin.css", "admin.js", "content.json", "assets"];
 rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist");
-for (const f of FILES) cpSync(f, `dist/${f}`, { recursive: true });
-console.log("dist hazır:", FILES.join(", "));
+for (const f of STATIC) cpSync(f, `dist/${f}`, { recursive: true });
+
+writeFileSync("dist/index.html", stripMarkers(home));
+for (const p of pages) {
+  mkdirSync(`dist${p.path}`, { recursive: true });
+  writeFileSync(`dist${p.path}index.html`, stripMarkers(p.html));
+}
+
+const urls = [["/", "1.0"], ...services.map((h) => [h.path, "0.8"]), ...districts.map((x) => [x.path, "0.8"])];
+writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(([p, pr]) => `  <url><loc>${SITE}${p}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority></url>`).join("\n")}
+</urlset>
+`);
+writeFileSync("dist/robots.txt", `User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: ${SITE}/sitemap.xml
+`);
+
+console.log(`dist hazır → ${SITE}: ana sayfa + ${districts.length} ilçe + ${services.length} hizmet sayfası`);

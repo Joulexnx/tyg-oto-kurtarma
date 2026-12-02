@@ -1,9 +1,9 @@
 {
   "ayarlar": {
     "firmaAdi": "TYG Oto Kurtarma",
-    "telefonGorunen": "0555 555 55 55",
-    "telefon": "+905555555555",
-    "whatsapp": "905555555555",
+    "telefonGorunen": "05465120614",
+    "telefon": "+905465120614",
+    "whatsapp": "905465120614",
     "whatsappMesaji": "Merhaba, yol yardım hizmeti almak istiyorum.",
     "sehir": "Ankara",
     "adres": "Ankara, Türkiye",
@@ -11,39 +11,148 @@
   },
   "hero": {
     "rozet": "Ankara · 7/24 Acil Yol Yardım",
-    "kelimeler": ["Dakikalar içinde", "Gece gündüz", "7/24 hızla", "Güvenle"],
+    "kelimeler": [
+      "Dakikalar içinde",
+      "Gece gündüz",
+      "7/24 hızla",
+      "Güvenle"
+    ],
     "aciklama": "TYG Oto Kurtarma; Ankara'nın tüm ilçelerinde çekici, yol yardım, akü takviyesi ve kaza sonrası araç kurtarmada hızlı, güvenli ve şeffaf fiyatlı hizmet sunar.",
-    "maddeler": ["Ortalama 30 dk varış", "Sigortalı taşıma", "Gizli ücret yok"]
+    "maddeler": [
+      "Ortalama 30 dk varış",
+      "Gizli ücret yok"
+    ]
   },
   "istatistikler": [
-    { "sayi": 12, "ek": "+", "etiket": "Yıllık tecrübe" },
-    { "sayi": 15000, "ek": "+", "etiket": "Kurtarılan araç" },
-    { "sayi": 30, "ek": "dk", "etiket": "Ortalama varış" },
-    { "sayi": 98, "ek": "%", "etiket": "Müşteri memnuniyeti" }
+    {
+      "sayi": 12,
+      "ek": "+",
+      "etiket": "Yıllık tecrübe"
+    },
+    {
+      "sayi": 15000,
+      "ek": "+",
+      "etiket": "Kurtarılan araç"
+    },
+    {
+      "sayi": 30,
+      "ek": "dk",
+      "etiket": "Ortalama varış"
+    },
+    {
+      "sayi": 98,
+      "ek": "%",
+      "etiket": "Müşteri memnuniyeti"
+    }
   ],
   "hizmetler": [
-    { "ikon": "cekici", "baslik": "Çekici Hizmeti", "aciklama": "Arızalı veya hasarlı aracınızı kayar kasa çekicilerimizle güvenle istediğiniz noktaya taşıyoruz." },
-    { "ikon": "aku", "baslik": "Akü Takviyesi", "aciklama": "Aracınız çalışmıyor mu? Olay yerinde akü takviyesi yapıyor, gerekirse yeni akü değişimini sağlıyoruz." },
-    { "ikon": "lastik", "baslik": "Lastik Değişimi", "aciklama": "Patlayan lastiğinizi yerinde değiştiriyor ya da aracınızı en yakın lastikçiye ulaştırıyoruz." },
-    { "ikon": "kaza", "baslik": "Kaza Sonrası Kurtarma", "aciklama": "Kaza sonrası aracınızı özenle kaldırıyor, sigorta süreçleriniz için servise teslim ediyoruz." },
-    { "ikon": "transfer", "baslik": "Şehirlerarası Transfer", "aciklama": "Ankara'dan Türkiye'nin dört bir yanına sigortalı ve güvenli şehirlerarası araç taşımacılığı." },
-    { "ikon": "yakit", "baslik": "Yakıt & Anahtar Desteği", "aciklama": "Yakıtınız mı bitti, anahtarınız içeride mi kaldı? Olay yerine gelip hızla çözüyoruz." }
+    {
+      "ikon": "cekici",
+      "baslik": "Çekici Hizmeti",
+      "aciklama": "Arızalı veya hasarlı aracınızı kayar kasa çekicilerimizle güvenle istediğiniz noktaya taşıyoruz."
+    },
+    {
+      "ikon": "aku",
+      "baslik": "Akü Takviyesi",
+      "aciklama": "Aracınız çalışmıyor mu? Olay yerinde akü takviyesi yapıyor, gerekirse yeni akü değişimini sağlıyoruz."
+    },
+    {
+      "ikon": "lastik",
+      "baslik": "Lastik Değişimi",
+      "aciklama": "Patlayan lastiğinizi yerinde değiştiriyor ya da aracınızı en yakın lastikçiye ulaştırıyoruz."
+    },
+    {
+      "ikon": "kaza",
+      "baslik": "Kaza Sonrası Kurtarma",
+      "aciklama": "Kaza sonrası aracınızı özenle kaldırıyor, sigorta süreçleriniz için servise teslim ediyoruz."
+    },
+    {
+      "ikon": "transfer",
+      "baslik": "Şehirlerarası Transfer",
+      "aciklama": "Ankara'dan Türkiye'nin dört bir yanına sigortalı ve güvenli şehirlerarası araç taşımacılığı."
+    },
+    {
+      "ikon": "yakit",
+      "baslik": "Yakıt & Anahtar Desteği",
+      "aciklama": "Yakıtınız mı bitti, anahtarınız içeride mi kaldı? Olay yerine gelip hızla çözüyoruz."
+    }
   ],
   "bolgeler": {
-    "ilceler": ["Çankaya", "Keçiören", "Yenimahalle", "Mamak", "Etimesgut", "Sincan", "Altındağ", "Pursaklar", "Gölbaşı", "Polatlı", "Kahramankazan", "Elmadağ", "Akyurt", "Çubuk", "Beypazarı"],
+    "ilceler": [
+      "Çankaya",
+      "Keçiören",
+      "Yenimahalle",
+      "Mamak",
+      "Etimesgut",
+      "Sincan",
+      "Altındağ",
+      "Pursaklar",
+      "Gölbaşı",
+      "Polatlı",
+      "Kahramankazan",
+      "Elmadağ",
+      "Akyurt",
+      "Çubuk",
+      "Beypazarı",
+      "Ayaş",
+      "Bala",
+      "Çamlıdere",
+      "Evren",
+      "Güdül",
+      "Haymana",
+      "Kalecik",
+      "Kızılcahamam",
+      "Nallıhan",
+      "Şereflikoçhisar"
+    ],
     "yollar": "Ankara Çevre Yolu, Eskişehir Yolu, Konya Yolu, İstanbul Yolu, Esenboğa Havalimanı Yolu, Samsun Yolu ve Ankara–İstanbul Otoyolu (O-4)."
   },
   "yorumlar": [
-    { "isim": "Mehmet K.", "hizmet": "Çekici Hizmeti", "puan": 5, "metin": "Gece saat 2'de çevre yolunda kaldım. Aradıktan 25 dakika sonra yanımdaydılar. Çok ilgili ve kibar bir ekip, kesinlikle tavsiye ederim." },
-    { "isim": "Ayşe Y.", "hizmet": "Akü Takviyesi", "puan": 5, "metin": "Akü bitmişti, sabah işe yetişmem gerekiyordu. Hızlıca gelip takviye yaptılar, fiyat da söyledikleri gibiydi. Teşekkürler TYG!" },
-    { "isim": "Emre B.", "hizmet": "Kaza Sonrası Kurtarma", "puan": 5, "metin": "Kaza sonrası çok panik olmuştum. Hem aracımı servise götürdüler hem de sigorta sürecinde yol gösterdiler. Çok profesyoneller." },
-    { "isim": "Selin D.", "hizmet": "Şehirlerarası Transfer", "puan": 5, "metin": "Aracımı Ankara'dan İzmir'e taşıttım. Süreç boyunca bilgilendirdiler, araç tertemiz ve zamanında teslim edildi." }
+    {
+      "isim": "Mehmet K.",
+      "hizmet": "Çekici Hizmeti",
+      "puan": 5,
+      "metin": "Gece saat 2'de çevre yolunda kaldım. Aradıktan 25 dakika sonra yanımdaydılar. Çok ilgili ve kibar bir ekip, kesinlikle tavsiye ederim."
+    },
+    {
+      "isim": "Ayşe Y.",
+      "hizmet": "Akü Takviyesi",
+      "puan": 5,
+      "metin": "Akü bitmişti, sabah işe yetişmem gerekiyordu. Hızlıca gelip takviye yaptılar, fiyat da söyledikleri gibiydi. Teşekkürler TYG!"
+    },
+    {
+      "isim": "Emre B.",
+      "hizmet": "Kaza Sonrası Kurtarma",
+      "puan": 5,
+      "metin": "Kaza sonrası çok panik olmuştum. Hem aracımı servise götürdüler hem de sigorta sürecinde yol gösterdiler. Çok profesyoneller."
+    },
+    {
+      "isim": "Selin D.",
+      "hizmet": "Şehirlerarası Transfer",
+      "puan": 5,
+      "metin": "Aracımı Ankara'dan İzmir'e taşıttım. Süreç boyunca bilgilendirdiler, araç tertemiz ve zamanında teslim edildi."
+    }
   ],
   "sss": [
-    { "soru": "Ne kadar sürede gelirsiniz?", "cevap": "Ankara şehir içinde ortalama varış süremiz 30 dakikadır. Trafik ve mesafeye göre değişebilir; aradığınızda size net bir süre bildiriyoruz." },
-    { "soru": "Fiyatı önceden öğrenebilir miyim?", "cevap": "Elbette. Konum ve araç bilgisini aldıktan sonra yola çıkmadan önce net fiyatı söylüyoruz. Gizli ücret yoktur." },
-    { "soru": "Gece ve hafta sonu da hizmet veriyor musunuz?", "cevap": "Evet, 7 gün 24 saat, resmi tatil ve bayramlar dahil kesintisiz hizmet veriyoruz." },
-    { "soru": "Hangi araçları taşıyabiliyorsunuz?", "cevap": "Otomobil, SUV, hafif ticari araç, motosiklet ve klasik araçlar dahil birçok aracı kayar kasa çekicilerimizle güvenle taşıyoruz." },
-    { "soru": "Ödemeyi nasıl yapabilirim?", "cevap": "Nakit, kredi kartı veya havale/EFT ile ödeme yapabilirsiniz." }
+    {
+      "soru": "Ne kadar sürede gelirsiniz?",
+      "cevap": "Ankara şehir içinde ortalama varış süremiz 30 dakikadır. Trafik ve mesafeye göre değişebilir; aradığınızda size net bir süre bildiriyoruz."
+    },
+    {
+      "soru": "Fiyatı önceden öğrenebilir miyim?",
+      "cevap": "Elbette. Konum ve araç bilgisini aldıktan sonra yola çıkmadan önce net fiyatı söylüyoruz. Gizli ücret yoktur."
+    },
+    {
+      "soru": "Gece ve hafta sonu da hizmet veriyor musunuz?",
+      "cevap": "Evet, 7 gün 24 saat, resmi tatil ve bayramlar dahil kesintisiz hizmet veriyoruz."
+    },
+    {
+      "soru": "Hangi araçları taşıyabiliyorsunuz?",
+      "cevap": "Otomobil, SUV, hafif ticari araç, motosiklet ve klasik araçlar dahil birçok aracı kayar kasa çekicilerimizle güvenle taşıyoruz."
+    },
+    {
+      "soru": "Ödemeyi nasıl yapabilirim?",
+      "cevap": "Nakit, kredi kartı veya havale/EFT ile ödeme yapabilirsiniz."
+    }
   ]
 }

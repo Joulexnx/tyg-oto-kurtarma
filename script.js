@@ -41,6 +41,19 @@ const ICONS = {
   servis: '<path d="M30 6a8 8 0 0 0-7 11L7 33a4 4 0 0 0 6 6l16-16a8 8 0 0 0 11-7l-5 3-4-1-1-4z"/>',
 };
 
+// Ana sayfa mı, ilçe/hizmet alt sayfası mı?
+const isHome = !!document.getElementById("servicesGrid");
+// Build sırasında üretilen hizmet sayfası adresleri (scripts/build.mjs)
+let PAGES = { hizmet: {} };
+try { PAGES = JSON.parse(document.getElementById("pageMap")?.textContent || "null") || PAGES; } catch { /* yoksay */ }
+// scripts/build.mjs içindeki slugify ile aynı kalmalı
+const slugify = (s) =>
+  String(s).toLocaleLowerCase("tr")
+    .replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u")
+    .normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const servicePath = (h) => PAGES.hizmet?.[h.baslik] || `/hizmetler/${slugify(h.baslik)}/`;
+
 const get = (path) => path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), C);
 const A = () => C.ayarlar || {};
 const waUrl = (text) => `https://wa.me/${A().whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
@@ -87,12 +100,12 @@ function render() {
       .map((h, i) => `
         <article class="service-card reveal" style="--d:${(i % 3) * 0.08}s">
           <div class="service-icon"><svg viewBox="0 0 48 48">${ICONS[h.ikon] || ICONS.cekici}</svg></div>
-          <h3>${esc(h.baslik)}</h3>
+          <h3><a href="${servicePath(h)}">${esc(h.baslik)}</a></h3>
           <p>${esc(h.aciklama)}</p>
-          <a href="#" class="service-more" data-phone-link>Hemen arayın →</a>
+          <a href="${servicePath(h)}" class="service-more">Detaylı bilgi →</a>
         </article>`)
       .join("");
-    $("#footerServices").innerHTML = C.hizmetler.slice(0, 5).map((h) => `<li><a href="#hizmetler">${esc(h.baslik)}</a></li>`).join("");
+    $("#footerServices").innerHTML = C.hizmetler.map((h) => `<li><a href="${servicePath(h)}">${esc(h.baslik)}</a></li>`).join("");
     $("#fService").innerHTML = [...C.hizmetler.map((h) => h.baslik), "Diğer"]
       .map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
   }
@@ -122,11 +135,13 @@ function render() {
       .join("");
   }
 
-  const ilceler = C.bolgeler?.ilceler;
+  // Panel listesi + sayfası üretilmiş tüm ilçeler
+  const ilceler = [...new Set([...(C.bolgeler?.ilceler || []), ...(PAGES.ilceler || [])])];
   if (ilceler?.length) {
     $("#districtList").innerHTML = ilceler.map((d) => `<button type="button" class="district">${esc(d)}</button>`).join("");
   }
   // Şehrin tamamı için ilk seçenek
+  $$("[data-all]", $("#districtList")).forEach((b) => b.remove());
   const all = document.createElement("button");
   all.type = "button";
   all.className = "district";
@@ -144,40 +159,7 @@ function applyContact() {
   $("#year").textContent = new Date().getFullYear();
 }
 
-/* ---------- Google yapılandırılmış veri (LocalBusiness) ---------- */
-function injectSchema() {
-  const a = A();
-  const url = `${location.origin}/`;
-  const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "AutomotiveBusiness",
-    "@id": `${url}#isletme`,
-    name: a.firmaAdi,
-    description: document.querySelector('meta[name="description"]')?.content,
-    url,
-    telephone: a.telefon,
-    image: `${url}assets/og-image.jpg`,
-    logo: `${url}assets/logo.webp`,
-    priceRange: "₺₺",
-    address: { "@type": "PostalAddress", streetAddress: a.adres, addressLocality: a.sehir, addressRegion: a.sehir, addressCountry: "TR" },
-    areaServed: [
-      { "@type": "City", name: a.sehir },
-      ...(C.bolgeler?.ilceler || []).map((n) => ({ "@type": "AdministrativeArea", name: `${n}, ${a.sehir}` })),
-    ],
-    openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: days, opens: "00:00", closes: "23:59" },
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Oto kurtarma hizmetleri",
-      itemListElement: (C.hizmetler || []).map((h) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: h.baslik, description: h.aciklama } })),
-    },
-  };
-  if (a.haritaLinki) data.hasMap = a.haritaLinki;
-  const s = document.createElement("script");
-  s.type = "application/ld+json";
-  s.textContent = JSON.stringify(data);
-  document.head.appendChild(s);
-}
+/* Google yapılandırılmış verisi (schema.org) artık build sırasında HTML'e yazılır: scripts/build.mjs */
 
 /* ---------- Toast ---------- */
 let toastTimer;
@@ -479,34 +461,40 @@ function initForm() {
 
 /* ---------- Başlat ---------- */
 (async function start() {
-  const loaded = await loadContent();
-  if (loaded) {
-    C = { ...loaded, ayarlar: { ...C.ayarlar, ...(loaded.ayarlar || {}) } };
+  // Alt sayfalarda içerik build sırasında HTML'e yazıldı; yalnızca menü, SSS ve iletişim davranışları kurulur.
+  if (isHome) {
+    const loaded = await loadContent();
+    if (loaded) {
+      C = { ...loaded, ayarlar: { ...C.ayarlar, ...(loaded.ayarlar || {}) } };
+      render();
+    }
+    applyContact();
   }
-  render();
-  applyContact();
-  injectSchema();
+  $("#year").textContent = new Date().getFullYear();
   initNav();
-  initSlider();
   initFaq();
-  initRegions();
-  initForm();
+  if (isHome) {
+    initSlider();
+    initRegions();
+    initForm();
+  }
   $$("[data-send-location]").forEach((b) => b.addEventListener("click", () => sendLocation(b)));
 
-  // Yükleme ekranı: logo yüklenince (en geç 2,5 sn) kalkar; giriş animasyonları ondan sonra başlar.
-  // Yavaş mobil bağlantıda tüm sayfanın ("load") yüklenmesini beklemez.
+  // Yükleme ekranı (yalnızca ana sayfa): logo yüklenince (en geç 1,5 sn) kalkar; giriş animasyonları ondan sonra başlar.
+  // Google'ın hız ölçümünü (LCP) olumsuz etkilememesi için kısa tutulur.
   let hidden = false;
   const hideLoader = () => {
     if (hidden) return;
     hidden = true;
-    $("#loader").classList.add("hide");
+    $("#loader")?.classList.add("hide");
     document.documentElement.classList.add("ready");
     initAnimations();
   };
   const logo = $(".loader-logo");
-  const minShow = reduceMotion ? 0 : 900;
+  if (!logo) return hideLoader();
+  const minShow = reduceMotion ? 0 : 300;
   const t0 = performance.now();
   const whenLogo = logo.complete ? Promise.resolve() : new Promise((r) => { logo.onload = logo.onerror = r; });
   whenLogo.then(() => setTimeout(hideLoader, Math.max(0, minShow - (performance.now() - t0))));
-  setTimeout(hideLoader, 2500);
+  setTimeout(hideLoader, 1500);
 })();

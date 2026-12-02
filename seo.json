@@ -1,0 +1,257 @@
+{
+  "_not": "SEO içerikleri. Bu dosyayı müşteri paneli değil, SEO bakımı düzenler. siteUrl alan adı değişince güncellenir (ya da Netlify'da SITE_URL ortam değişkeni verilir).",
+  "siteUrl": "https://demo.basoftworks.com.tr",
+
+  "hizmetler": {
+    "cekici": {
+      "slug": "cekici-hizmeti",
+      "title": "Ankara Çekici Hizmeti 7/24 – Kayar Kasa Çekici",
+      "description": "Ankara'da 7/24 çekici hizmeti. Arızalı veya kazalı aracınızı kayar kasa çekiciyle güvenle servise, eve ya da istediğiniz adrese taşıyoruz. Fiyat yola çıkmadan bildirilir.",
+      "h1": "Ankara Çekici Hizmeti",
+      "giris": "Aracınız yolda kaldıysa bulunduğunuz yere en yakın kayar kasa çekicimizi yönlendiriyor, aracınızı istediğiniz servise, eve ya da otoparka güvenle taşıyoruz.",
+      "metin": [
+        "Çekici çağırırken en çok merak edilen iki şey ne kadar sürede geleceği ve ne kadar tutacağıdır. Aradığınızda konumunuzu ve aracınızın durumunu alıyor, size hem tahmini varış süresini hem de net fiyatı yola çıkmadan önce söylüyoruz. Yolda ek ücret çıkmaz.",
+        "Taşımalarda kayar kasa (platformlu) çekiciler kullanıyoruz. Araç tekerlekleri yere değmeden platforma alındığı için şanzıman, aks ve tampona zarar gelmez. Otomatik vites, dört çeker, alçak gövdeli ve hasarlı araçlar için de güvenli yöntem budur.",
+        "Aracınızı yetkili servise, özel servise, sigorta şirketinin anlaşmalı servisine ya da evinize bırakabiliriz. Teslim sırasında aracın durumunu sizinle birlikte kontrol ediyoruz."
+      ],
+      "maddeler": ["Kayar kasa (platformlu) çekiciler", "Otomobil, SUV, hafif ticari ve motosiklet taşıma", "Servise, eve ya da otoparka teslim", "Yola çıkmadan net fiyat"],
+      "sss": [
+        { "soru": "Ankara'da çekici ne kadar sürede gelir?", "cevap": "Şehir içinde ortalama varış süremiz 30 dakika civarındadır. Trafik ve mesafeye göre değişir; aradığınızda size net bir süre söylüyoruz." },
+        { "soru": "Çekici ücreti nasıl belirlenir?", "cevap": "Ücret; aracınızın bulunduğu yer, götürüleceği adres, araç tipi ve aracın durumuna (ör. kazalı, yokuşta, otoparkta) göre belirlenir. Fiyatı yola çıkmadan önce bildiriyoruz." },
+        { "soru": "Aracımın yanında olmam gerekiyor mu?", "cevap": "Mümkünse evet. Olamıyorsanız anahtar teslimi ve aracın teslim alınacağı adres için önceden bizimle konuşun, birlikte çözüm bulalım." }
+      ]
+    },
+    "aku": {
+      "slug": "aku-takviyesi",
+      "title": "Ankara Akü Takviyesi – Yerinde 7/24 Yol Yardım",
+      "description": "Aracınız çalışmıyor mu? Ankara'da bulunduğunuz yere gelip akü takviyesi yapıyoruz. Gerekirse akü değişimi, gece gündüz 7/24 hizmet.",
+      "h1": "Ankara Akü Takviyesi",
+      "giris": "Marş basmıyor, kontak açılınca göstergeler sönük kalıyorsa sorun büyük ihtimalle aküdedir. Bulunduğunuz yere gelip aracınızı yerinde çalıştırıyoruz.",
+      "metin": [
+        "Akü sorunları özellikle soğuk kış sabahlarında, uzun süre çalıştırılmayan araçlarda ve farları açık unutulan araçlarda sık görülür. Ekibimiz takviye cihazıyla gelir, aracınızı çalıştırır ve akünün durumunu kontrol eder.",
+        "Akü artık şarj tutmuyorsa bunu açıkça söylüyoruz. İsterseniz aracınıza uygun yeni aküyü getirip yerinde takabiliriz; istemezseniz aracınızı en yakın servise ya da akücüye ulaştırırız.",
+        "Takviye sonrası aracı hemen kapatmamanızı, en az 20–30 dakika sürmenizi öneririz. Böylece alternatör aküyü bir miktar şarj eder."
+      ],
+      "maddeler": ["Olay yerinde takviye", "Akü durum kontrolü", "Gerekirse yeni akü değişimi", "Gece ve hafta sonu dahil 7/24"],
+      "sss": [
+        { "soru": "Akü takviyesi ne kadar sürer?", "cevap": "Ekip yanınıza ulaştıktan sonra takviye genellikle birkaç dakika içinde tamamlanır." },
+        { "soru": "Akü takviyesi aracıma zarar verir mi?", "cevap": "Doğru kutup bağlantısı ve uygun cihazla yapıldığında zarar vermez. Ekibimiz takviyeyi araç elektroniğine uygun şekilde yapar." },
+        { "soru": "Akünün değişmesi gerektiğini nasıl anlarım?", "cevap": "Sık sık takviye gerekiyorsa, akü 4–5 yaşını geçtiyse ya da sabahları marş zor basıyorsa akü ömrünü tamamlamış olabilir. Yerinde kontrol edip söylüyoruz." }
+      ]
+    },
+    "lastik": {
+      "slug": "lastik-degisimi",
+      "title": "Ankara Yolda Lastik Değişimi – 7/24 Lastik Yardımı",
+      "description": "Lastiğiniz mi patladı? Ankara'da yolda lastik değişimi yapıyoruz. Stepne takma ya da aracı en yakın lastikçiye taşıma, 7/24.",
+      "h1": "Ankara Yolda Lastik Değişimi",
+      "giris": "Patlak ya da inik lastikle yola devam etmek jantınıza ve güvenliğinize zarar verir. Bulunduğunuz yere gelip lastiğinizi değiştiriyoruz.",
+      "metin": [
+        "Aracınızda stepne varsa yerinde takıyor, bijon sıkılığını ve lastik basıncını kontrol ediyoruz. Stepne yoksa ya da o da kullanılamaz durumdaysa aracınızı en yakın lastikçiye çekiciyle ulaştırıyoruz.",
+        "Otoyol ve çevre yolu gibi hızlı akan yollarda emniyet şeridine çekip dörtlüleri yakın, mümkünse araçtan inip bariyerin arkasında bekleyin. Ekibimiz geldiğinde gerekli güvenlik önlemlerini alarak değişimi yapar.",
+        "Kilitli bijon kullanıyorsanız anahtarını hazır bulundurun; yoksa bize söyleyin, buna göre hazırlıklı gelelim."
+      ],
+      "maddeler": ["Yerinde stepne takma", "Bijon ve basınç kontrolü", "Gerekirse lastikçiye taşıma", "Otoyolda güvenli müdahale"],
+      "sss": [
+        { "soru": "Stepnem yoksa ne olur?", "cevap": "Aracınızı çekiciyle en yakın açık lastikçiye ya da istediğiniz adrese taşıyoruz." },
+        { "soru": "Gece lastik değişimi yapıyor musunuz?", "cevap": "Evet, 7 gün 24 saat lastik yardımı veriyoruz." }
+      ]
+    },
+    "kaza": {
+      "slug": "kaza-sonrasi-arac-kurtarma",
+      "title": "Ankara Kaza Sonrası Araç Kurtarma – 7/24 Oto Kurtarma",
+      "description": "Kaza sonrası aracınızı Ankara'da güvenle kurtarıyor, sigorta süreci için servise teslim ediyoruz. Şarampole düşen, devrilen araçlar için 7/24 oto kurtarma.",
+      "h1": "Ankara Kaza Sonrası Araç Kurtarma",
+      "giris": "Kaza sonrası en önemli şey sizin ve yolcularınızın güvenliğidir. Aracınızı olay yerinden güvenle kaldırıp istediğiniz servise teslim ediyoruz.",
+      "metin": [
+        "Yaralanma varsa önce 112'yi arayın. Kaza tutanağı tutulduktan ve gerekirse trafik polisi ya da jandarma işlemleri tamamlandıktan sonra aracı olay yerinden kaldırıyoruz.",
+        "Hareket edemeyen, tekerleği kırılmış, şarampole düşmüş ya da yan yatmış araçlarda vinç ve uygun ekipmanla aracı ek hasar vermeden kurtarıyoruz.",
+        "Aracınızı sigorta şirketinizin anlaşmalı servisine, yetkili servise ya da eksper incelemesi için belirlediğiniz yere götürebiliriz. Kasko ve trafik sigortası süreçlerinde hangi belgelere ihtiyaç duyacağınız konusunda yol gösteriyoruz."
+      ],
+      "maddeler": ["Kazalı ve hareket edemeyen araç kurtarma", "Şarampol ve devrilme durumlarında müdahale", "Anlaşmalı servise teslim", "Sigorta süreci için yönlendirme"],
+      "sss": [
+        { "soru": "Kaza sonrası çekiciyi sigorta karşılar mı?", "cevap": "Birçok kasko poliçesinde çekici ve yol yardım teminatı bulunur. Poliçenizi ya da sigorta şirketinizi kontrol etmenizi öneririz; fatura ve belge konusunda yardımcı oluyoruz." },
+        { "soru": "Kaza tutanağı tutulmadan aracı kaldırabilir misiniz?", "cevap": "Tutanak ya da resmi işlemler gerekiyorsa önce onların tamamlanması gerekir. Aracı, işlemler bittikten sonra kaldırıyoruz." }
+      ]
+    },
+    "transfer": {
+      "slug": "sehirlerarasi-arac-tasima",
+      "title": "Ankara Şehirlerarası Araç Taşıma – Kapıdan Kapıya Oto Transfer",
+      "description": "Ankara'dan Türkiye'nin her yerine şehirlerarası araç taşıma. Arızalı, kazalı ya da sıfır aracınızı kayar kasa çekiciyle kapıdan kapıya taşıyoruz.",
+      "h1": "Ankara Şehirlerarası Araç Taşıma",
+      "giris": "Aracınızı Ankara'dan başka bir şehre ya da başka bir şehirden Ankara'ya kapıdan kapıya, güvenle taşıyoruz.",
+      "metin": [
+        "Taşınma, yolda arızalanan araç, başka şehirde alınan ikinci el araç ya da servis ihtiyacı gibi durumlarda aracınızı kendiniz sürmeden hedefe ulaştırıyoruz.",
+        "Fiyat; mesafe, araç tipi ve aracın çalışır durumda olup olmadığına göre belirlenir. Teklifi önceden veriyor, alış ve teslim saatini sizinle birlikte planlıyoruz.",
+        "Taşıma süresince sizi bilgilendiriyor, teslimde aracın durumunu birlikte kontrol ediyoruz."
+      ],
+      "maddeler": ["Kapıdan kapıya taşıma", "Kayar kasa çekiciyle taşıma", "Önceden net fiyat", "Çalışmayan ve kazalı araçlar dahil"],
+      "sss": [
+        { "soru": "Şehirlerarası araç taşıma ne kadar sürer?", "cevap": "Mesafeye göre değişir. Alış ve teslim zamanını teklif verirken sizinle birlikte planlıyoruz." },
+        { "soru": "Aracın içinde eşya bırakabilir miyim?", "cevap": "Değerli eşyaları araçta bırakmamanızı öneririz. Özel bir durum varsa önceden bizimle konuşun." }
+      ]
+    },
+    "yakit": {
+      "slug": "yakit-ve-anahtar-destegi",
+      "title": "Ankara Yolda Yakıt ve Anahtar Desteği – 7/24 Yol Yardım",
+      "description": "Yakıtınız mı bitti, anahtarınız araçta mı kaldı? Ankara'da bulunduğunuz yere gelip yakıt getiriyor ve kapı açma desteği sağlıyoruz. 7/24 yol yardım.",
+      "h1": "Ankara Yakıt ve Anahtar Desteği",
+      "giris": "Yakıtınız yolda bittiyse ya da anahtarınızı aracın içinde unuttuysanız çekiciye gerek kalmadan sorunu yerinde çözmeye çalışıyoruz.",
+      "metin": [
+        "Yakıtı biten araca bulunduğunuz yere yetecek kadar yakıt getiriyoruz; böylece en yakın istasyona kendiniz ulaşabilirsiniz. Benzinli ve dizel araçlar için doğru yakıtı getirmemiz adına aracınızın yakıt tipini bize söyleyin.",
+        "Anahtar araçta kaldığında kapıyı araca zarar vermeden açmak için gerekli ekipmanla geliyoruz. Güvenlik gereği, aracın size ait olduğunu gösteren ruhsat ya da kimlik bilgisi isteyebiliriz.",
+        "Sorun yerinde çözülemiyorsa aracınızı istediğiniz adrese taşıyoruz."
+      ],
+      "maddeler": ["Yerinde yakıt getirme", "Hasarsız kapı açma desteği", "Benzinli ve dizel araçlar", "Gerekirse çekiciyle taşıma"],
+      "sss": [
+        { "soru": "Yakıt ücretini ayrıca mı ödüyorum?", "cevap": "Getirilen yakıtın bedeli ve hizmet ücreti size önceden bildirilir." },
+        { "soru": "Kapı açarken araca zarar gelir mi?", "cevap": "Kapı açma işlemi araca zarar vermeyecek ekipmanla yapılır. Bazı yeni model araçlarda yetkili servis gerekebilir; bunu önceden söylüyoruz." }
+      ]
+    }
+  },
+
+  "ilceler": {
+    "Çankaya": {
+      "mahalleler": ["Kızılay", "Bahçelievler", "Çayyolu", "Ümitköy", "Balgat", "Dikmen", "Oran", "Ayrancı"],
+      "yollar": ["Eskişehir Yolu", "Konya Yolu", "Atatürk Bulvarı", "Ankara Çevre Yolu"],
+      "komsular": ["Gölbaşı", "Mamak", "Yenimahalle", "Etimesgut"],
+      "not": "Şehrin merkezi olan Çankaya'da yoğun trafik ve kapalı otoparklar en sık karşılaştığımız durumlardır; alçak tavanlı otoparklar için de çözüm sunuyoruz."
+    },
+    "Keçiören": {
+      "mahalleler": ["Etlik", "Kalaba", "Ovacık", "Bağlum", "Aktepe", "Subayevleri", "İncirli"],
+      "yollar": ["Fatih Sultan Mehmet Bulvarı", "Etlik Caddesi", "Ankara Çevre Yolu"],
+      "komsular": ["Altındağ", "Yenimahalle", "Pursaklar", "Kahramankazan"],
+      "not": "Keçiören'in yokuşlu ve dar sokaklarında kayar kasa çekicilerimizle aracınızı güvenle alıyoruz."
+    },
+    "Yenimahalle": {
+      "mahalleler": ["Batıkent", "Demetevler", "Şentepe", "Karşıyaka", "Ostim", "İvedik OSB"],
+      "yollar": ["İstanbul Yolu", "Ankara Çevre Yolu", "İvedik Caddesi"],
+      "komsular": ["Çankaya", "Keçiören", "Etimesgut", "Altındağ"],
+      "not": "Ostim ve İvedik sanayi bölgelerine yakınlığımız sayesinde aracınızı tamir için sanayiye de hızlıca ulaştırabiliyoruz."
+    },
+    "Mamak": {
+      "mahalleler": ["Abidinpaşa", "Tuzluçayır", "Kayaş", "Akdere", "Boğaziçi", "Natoyolu"],
+      "yollar": ["Samsun Yolu", "Natoyolu Caddesi", "Ankara Çevre Yolu"],
+      "komsular": ["Çankaya", "Altındağ", "Elmadağ"]
+    },
+    "Etimesgut": {
+      "mahalleler": ["Eryaman", "Elvankent", "Bağlıca", "Yapracık", "Piyade", "Süvari"],
+      "yollar": ["Eskişehir Yolu bağlantıları", "Ankara Çevre Yolu", "İstanbul Yolu"],
+      "komsular": ["Yenimahalle", "Sincan", "Çankaya"]
+    },
+    "Sincan": {
+      "mahalleler": ["Yenikent", "Temelli", "Saraycık", "Pınarbaşı", "Sincan OSB"],
+      "yollar": ["Ankara–Ayaş Yolu", "Eskişehir Yolu (Temelli)", "Ankara Çevre Yolu"],
+      "komsular": ["Etimesgut", "Yenimahalle", "Kahramankazan", "Polatlı"],
+      "not": "Sincan OSB ve Temelli tarafındaki iş araçları ve hafif ticari araçlar için de çekici hizmeti veriyoruz."
+    },
+    "Altındağ": {
+      "mahalleler": ["Ulus", "Siteler", "Aydınlıkevler", "Karapürçek", "Hacı Bayram"],
+      "yollar": ["Samsun Yolu", "Ankara Çevre Yolu"],
+      "komsular": ["Keçiören", "Mamak", "Çankaya", "Yenimahalle"]
+    },
+    "Pursaklar": {
+      "mahalleler": ["Pursaklar merkez"],
+      "yollar": ["Esenboğa Havalimanı Yolu", "Ankara Çevre Yolu"],
+      "komsular": ["Keçiören", "Altındağ", "Çubuk", "Akyurt"],
+      "not": "Esenboğa Havalimanı yolunda kalan araçlar için Pursaklar tarafından hızlı müdahale ediyoruz."
+    },
+    "Gölbaşı": {
+      "de": "Gölbaşı'nda", "den": "Gölbaşı'ndan",
+      "mahalleler": ["İncek", "Mogan Gölü çevresi", "Bahçelievler", "Karşıyaka"],
+      "yollar": ["Konya Yolu", "Ankara Çevre Yolu"],
+      "komsular": ["Çankaya", "Mamak"]
+    },
+    "Polatlı": {
+      "mahalleler": ["Polatlı merkez"],
+      "yollar": ["Ankara–Eskişehir Yolu (D200)"],
+      "komsular": ["Sincan", "Beypazarı"],
+      "not": "Ankara–Eskişehir yolunda Polatlı civarında kalan araçları şehir içine ya da istediğiniz şehre taşıyoruz."
+    },
+    "Kahramankazan": {
+      "mahalleler": ["Kahramankazan merkez"],
+      "yollar": ["Ankara–Kahramankazan Yolu"],
+      "komsular": ["Keçiören", "Yenimahalle", "Sincan"]
+    },
+    "Elmadağ": {
+      "mahalleler": ["Elmadağ merkez", "Hasanoğlan"],
+      "yollar": ["Ankara–Kırıkkale Yolu", "Samsun Yolu"],
+      "komsular": ["Mamak"]
+    },
+    "Akyurt": {
+      "mahalleler": ["Akyurt merkez"],
+      "yollar": ["Esenboğa Havalimanı Yolu"],
+      "komsular": ["Pursaklar", "Çubuk"]
+    },
+    "Çubuk": {
+      "mahalleler": ["Çubuk merkez"],
+      "yollar": ["Ankara–Çubuk Yolu"],
+      "komsular": ["Pursaklar", "Akyurt"]
+    },
+    "Beypazarı": {
+      "de": "Beypazarı'nda", "den": "Beypazarı'ndan",
+      "mahalleler": ["Beypazarı merkez"],
+      "yollar": ["Ankara–Beypazarı Yolu"],
+      "komsular": ["Sincan", "Polatlı"],
+      "not": "Şehir merkezine uzak olduğu için Beypazarı'nda varış süresi daha uzun olabilir; aradığınızda net süreyi söylüyoruz."
+    },
+    "Ayaş": {
+      "mahalleler": ["Ayaş merkez"],
+      "yollar": ["Ankara–Ayaş Yolu"],
+      "komsular": ["Sincan", "Beypazarı", "Güdül", "Polatlı"]
+    },
+    "Bala": {
+      "mahalleler": ["Bala merkez"],
+      "yollar": ["Gölbaşı–Bala Yolu"],
+      "komsular": ["Gölbaşı", "Elmadağ", "Haymana", "Şereflikoçhisar"],
+      "not": "Şehir merkezine uzak olduğu için Bala'da varış süresi daha uzun olabilir; aradığınızda net süreyi söylüyoruz."
+    },
+    "Çamlıdere": {
+      "mahalleler": ["Çamlıdere merkez"],
+      "yollar": ["Ankara–Çamlıdere Yolu"],
+      "komsular": ["Kızılcahamam", "Güdül"],
+      "not": "Şehir merkezine uzak olduğu için Çamlıdere'de varış süresi daha uzun olabilir; aradığınızda net süreyi söylüyoruz."
+    },
+    "Evren": {
+      "mahalleler": ["Evren merkez"],
+      "yollar": [],
+      "komsular": ["Şereflikoçhisar", "Bala"],
+      "not": "Ankara'nın en uzak ilçelerinden biri olduğu için Evren'de varış süresi daha uzun olabilir; aradığınızda net süreyi ve fiyatı söylüyoruz."
+    },
+    "Güdül": {
+      "mahalleler": ["Güdül merkez"],
+      "yollar": ["Ankara–Güdül Yolu"],
+      "komsular": ["Ayaş", "Beypazarı", "Kızılcahamam", "Çamlıdere"],
+      "not": "Şehir merkezine uzak olduğu için Güdül'de varış süresi daha uzun olabilir; aradığınızda net süreyi söylüyoruz."
+    },
+    "Haymana": {
+      "mahalleler": ["Haymana merkez"],
+      "yollar": ["Ankara–Haymana Yolu"],
+      "komsular": ["Gölbaşı", "Polatlı", "Bala"],
+      "not": "Şehir merkezine uzak olduğu için Haymana'da varış süresi daha uzun olabilir; aradığınızda net süreyi söylüyoruz."
+    },
+    "Kalecik": {
+      "mahalleler": ["Kalecik merkez"],
+      "yollar": ["Ankara–Kalecik Yolu"],
+      "komsular": ["Çubuk", "Akyurt", "Elmadağ"],
+      "not": "Şehir merkezine uzak olduğu için Kalecik'te varış süresi daha uzun olabilir; aradığınızda net süreyi söylüyoruz."
+    },
+    "Kızılcahamam": {
+      "mahalleler": ["Kızılcahamam merkez"],
+      "yollar": ["Ankara–İstanbul Yolu (D750)"],
+      "komsular": ["Kahramankazan", "Çubuk", "Çamlıdere", "Güdül"],
+      "not": "Ankara–İstanbul yolunda Kızılcahamam civarında kalan araçları şehir içine ya da istediğiniz şehre taşıyoruz."
+    },
+    "Nallıhan": {
+      "mahalleler": ["Nallıhan merkez"],
+      "yollar": ["Ankara–Nallıhan Yolu"],
+      "komsular": ["Beypazarı"],
+      "not": "Ankara'nın en uzak ilçelerinden biri olduğu için Nallıhan'da varış süresi daha uzun olabilir; aradığınızda net süreyi ve fiyatı söylüyoruz."
+    },
+    "Şereflikoçhisar": {
+      "mahalleler": ["Şereflikoçhisar merkez"],
+      "yollar": ["Ankara–Aksaray Yolu"],
+      "komsular": ["Bala", "Evren"],
+      "not": "Ankara'nın en uzak ilçelerinden biri olduğu için Şereflikoçhisar'da varış süresi daha uzun olabilir; aradığınızda net süreyi ve fiyatı söylüyoruz."
+    }
+  }
+}

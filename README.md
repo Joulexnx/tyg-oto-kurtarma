@@ -54,6 +54,21 @@ Veritabanı veya sunucu gerekmez.
 
 Anahtarı müşteriyle paylaşacaksanız yalnızca bu depoya erişimli ayrı bir anahtar oluşturun; gerekirse GitHub'dan tek tıkla iptal edebilirsiniz.
 
+## SEO sayfaları (build)
+
+`npm run build` (Netlify bunu otomatik çalıştırır) `dist/` klasörünü üretir:
+
+- `index.html`: tüm içerik doğrudan HTML'e yazılır, schema.org verisi (işletme, SSS) eklenir.
+- Her ilçe için `/<ilce>-oto-kurtarma/` (25 ilçe), her hizmet için `/hizmetler/<hizmet>/` sayfası.
+- `sitemap.xml` ve `robots.txt` otomatik üretilir.
+
+İçerik kaynağı: panel kaydı (Netlify Blobs), yoksa `content.json`. İlçe/hizmet SEO metinleri `seo.json` içindedir.
+Panelden kayıt sonrası sayfaların da güncellenmesi için Netlify'da bir **Build hook** oluşturup adresini
+`BUILD_HOOK_URL` ortam değişkenine yazın.
+
+**Alan adı değişince:** Netlify'da `SITE_URL` ortam değişkenini (ör. `https://www.firma.com.tr`) verin ya da
+`seo.json > siteUrl` alanını değiştirin; canonical, sitemap ve schema adresleri buna göre üretilir.
+
 ## Google SEO
 
 - **Search Console:** `https://tyg.basoftworks.com.tr` mülkünü ekleyip `sitemap.xml` gönderin.

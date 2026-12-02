@@ -29,6 +29,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <noscript><style>.reveal{opacity:1;transform:none}.loader{display:none}</style></noscript>
+  <!--#schema--><!--/#schema-->
 </head>
 <body>
 
@@ -39,6 +41,7 @@
   </div>
 
   <!-- Navigasyon -->
+  <!--@header-->
   <header class="nav" id="nav">
     <div class="container nav-inner">
       <a href="#anasayfa" class="logo" aria-label="TYG Oto Kurtarma ana sayfa">
@@ -62,6 +65,7 @@
       </button>
     </div>
   </header>
+  <!--/@header-->
 
   <main>
     <!-- HERO -->
@@ -98,11 +102,11 @@
               <span>Konumumu Gönder</span>
             </button>
           </div>
-          <ul class="hero-points reveal" style="--d: .4s" id="heroPoints">
+          <ul class="hero-points reveal" style="--d: .4s" id="heroPoints"><!--#heroPoints-->
             <li><span class="check">✓</span> Ortalama 30 dk varış</li>
             <li><span class="check">✓</span> Sigortalı taşıma</li>
             <li><span class="check">✓</span> Gizli ücret yok</li>
-          </ul>
+          <!--/#heroPoints--></ul>
         </div>
 
         <!-- Animasyonlu çekici -->
@@ -211,12 +215,12 @@
 
     <!-- İSTATİSTİKLER -->
     <section class="stats" id="istatistik">
-      <div class="container stats-grid" id="statsGrid">
+      <div class="container stats-grid" id="statsGrid"><!--#statsGrid-->
         <div class="stat reveal"><strong data-count="12">0</strong><span class="plus">+</span><p>Yıllık tecrübe</p></div>
         <div class="stat reveal" style="--d:.1s"><strong data-count="15000">0</strong><span class="plus">+</span><p>Kurtarılan araç</p></div>
         <div class="stat reveal" style="--d:.2s"><strong data-count="30">0</strong><span class="plus">dk</span><p>Ortalama varış</p></div>
         <div class="stat reveal" style="--d:.3s"><strong data-count="98">0</strong><span class="plus">%</span><p>Müşteri memnuniyeti</p></div>
-      </div>
+      <!--/#statsGrid--></div>
     </section>
 
     <!-- HİZMETLER -->
@@ -228,7 +232,7 @@
           <p>Arıza, kaza ya da basit bir patlak lastik… Ne olursa olsun profesyonel ekibimiz ve donanımlı araçlarımızla hızla çözüm üretiyoruz.</p>
         </div>
 
-        <div class="services" id="servicesGrid">
+        <div class="services" id="servicesGrid"><!--#servicesGrid-->
           <article class="service-card reveal">
             <div class="service-icon">
               <svg viewBox="0 0 48 48"><path d="M4 32V22l6-8h14v18M24 20h10l6 6v6M4 32h40"/><circle cx="12" cy="34" r="4"/><circle cx="36" cy="34" r="4"/></svg>
@@ -277,7 +281,7 @@
             <p>Yakıtınız mı bitti, anahtarınız içeride mi kaldı? Olay yerine gelip hızla çözüyoruz.</p>
             <span class="service-more">Detaylı bilgi →</span>
           </article>
-        </div>
+        <!--/#servicesGrid--></div>
       </div>
     </section>
 
@@ -358,7 +362,7 @@
           <h2 class="reveal"><span data-c="ayarlar.sehir">Ankara</span>'nın <span class="text-accent">her yerindeyiz</span></h2>
           <p class="regions-lead reveal">Merkez ilçelerden çevre yollarına kadar 7/24 çekici ve yol yardım hizmeti veriyoruz. Bir ilçe seçin, haritada görün.</p>
 
-          <div class="district-list reveal" id="districtList">
+          <div class="district-list reveal" id="districtList"><!--#districtList-->
             <button type="button" class="district active">Çankaya</button>
             <button type="button" class="district">Keçiören</button>
             <button type="button" class="district">Yenimahalle</button>
@@ -367,7 +371,7 @@
             <button type="button" class="district">Sincan</button>
             <button type="button" class="district">Altındağ</button>
             <button type="button" class="district">Gölbaşı</button>
-          </div>
+          <!--/#districtList--></div>
 
           <div class="region-card reveal">
             <div class="region-current">
@@ -385,6 +389,8 @@
               <a href="#" class="btn btn-ghost" id="regionMapLink" target="_blank" rel="noopener">Google Haritalar'da aç ↗</a>
             </div>
           </div>
+
+          <p class="district-pages reveal"><strong>İlçe sayfalarımız:</strong> <span id="districtPages"><!--#districtPages--><!--/#districtPages--></span></p>
 
           <p class="roads reveal"><strong>Otoyol ve ana yollar:</strong> <span data-c="bolgeler.yollar">Ankara Çevre Yolu, Eskişehir Yolu, Konya Yolu, İstanbul Yolu, Esenboğa Havalimanı Yolu, Samsun Yolu ve Ankara–İstanbul Otoyolu (O-4).</span></p>
         </div>
@@ -420,7 +426,7 @@
           <h2>Bizi bir de <span class="text-accent">onlardan dinleyin</span></h2>
         </div>
         <div class="slider reveal">
-          <div class="slides" id="slides">
+          <div class="slides" id="slides"><!--#slides-->
             <figure class="testimonial">
               <div class="stars">★★★★★</div>
               <blockquote>Gece saat 2'de otoyolda kaldım. Aradıktan 25 dakika sonra yanımdaydılar. Çok ilgili ve kibar bir ekip, kesinlikle tavsiye ederim.</blockquote>
@@ -441,7 +447,7 @@
               <blockquote>Aracımı başka bir şehre taşıttım. Süreç boyunca bilgilendirdiler, araç tertemiz ve zamanında teslim edildi.</blockquote>
               <figcaption><span class="avatar">SD</span><div><strong>Selin D.</strong><small>Şehirlerarası Transfer</small></div></figcaption>
             </figure>
-          </div>
+          <!--/#slides--></div>
           <div class="slider-controls">
             <button class="slider-btn" id="prevSlide" aria-label="Önceki yorum">←</button>
             <div class="dots" id="dots"></div>
@@ -458,7 +464,7 @@
           <span class="eyebrow">Sıkça Sorulan Sorular</span>
           <h2>Aklınıza takılanlar</h2>
         </div>
-        <div class="faq" id="faqList">
+        <div class="faq" id="faqList"><!--#faqList-->
           <details class="faq-item reveal">
             <summary>Ne kadar sürede gelirsiniz?<span class="faq-icon"></span></summary>
             <div class="faq-body"><p>Şehir içinde ortalama varış süremiz 30 dakikadır. Trafik ve mesafeye göre değişebilir; aradığınızda size net bir süre bildiriyoruz.</p></div>
@@ -479,7 +485,7 @@
             <summary>Ödemeyi nasıl yapabilirim?<span class="faq-icon"></span></summary>
             <div class="faq-body"><p>Nakit, kredi kartı veya havale/EFT ile ödeme yapabilirsiniz.</p></div>
           </details>
-        </div>
+        <!--/#faqList--></div>
       </div>
     </section>
 
@@ -517,14 +523,14 @@
             <label for="fPhone">Telefon Numaranız</label>
           </div>
           <div class="field">
-            <select id="fService" name="service" required>
+            <select id="fService" name="service" required><!--#fService-->
               <option value="Çekici Hizmeti">Çekici Hizmeti</option>
               <option value="Akü Takviyesi">Akü Takviyesi</option>
               <option value="Lastik Değişimi">Lastik Değişimi</option>
               <option value="Kaza Sonrası Kurtarma">Kaza Sonrası Kurtarma</option>
               <option value="Şehirlerarası Transfer">Şehirlerarası Transfer</option>
               <option value="Diğer">Diğer</option>
-            </select>
+            <!--/#fService--></select>
             <label for="fService" class="label-static">Hizmet Türü</label>
           </div>
           <div class="field">
@@ -538,6 +544,7 @@
     </section>
   </main>
 
+  <!--@footer-->
   <footer class="footer">
     <div class="container footer-inner">
       <div>
@@ -548,12 +555,12 @@
       </div>
       <div>
         <h4>Hizmetler</h4>
-        <ul id="footerServices">
+        <ul id="footerServices"><!--#footerServices-->
           <li><a href="#hizmetler">Çekici Hizmeti</a></li>
           <li><a href="#hizmetler">Akü Takviyesi</a></li>
           <li><a href="#hizmetler">Lastik Değişimi</a></li>
           <li><a href="#hizmetler">Şehirlerarası Transfer</a></li>
-        </ul>
+        <!--/#footerServices--></ul>
       </div>
       <div>
         <h4>Kurumsal</h4>
@@ -570,6 +577,10 @@
         <a href="#" class="footer-phone" data-phone-link><span data-phone-text>0555 555 55 55</span></a>
         <p class="footer-text">Gece gündüz kesintisiz hizmet.</p>
       </div>
+    </div>
+    <div class="container footer-areas">
+      <h4>Hizmet Bölgelerimiz</h4>
+      <p id="footerDistricts"><!--#footerDistricts--><!--/#footerDistricts--></p>
     </div>
     <div class="container footer-bottom">
       <span>© <span id="year"></span> TYG Oto Kurtarma. Tüm hakları saklıdır.</span>
@@ -605,6 +616,7 @@
 
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!--/@footer-->
 
   <script src="script.js"></script>
 </body>

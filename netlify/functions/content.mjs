@@ -23,6 +23,11 @@ export default async (req) => {
       return json({ error: "İçerik eksik." }, 400);
     }
     await store().setJSON("content", data);
+    // İlçe/hizmet sayfaları ve Google'ın gördüğü HTML build sırasında üretilir.
+    // BUILD_HOOK_URL tanımlıysa (Netlify › Build hooks) kayıttan sonra site yeniden üretilir (~1 dk).
+    if (process.env.BUILD_HOOK_URL) {
+      try { await fetch(process.env.BUILD_HOOK_URL, { method: "POST" }); } catch { /* kayıt yine de geçerli */ }
+    }
     return json({ ok: true, savedAt: new Date().toISOString() });
   }
 
