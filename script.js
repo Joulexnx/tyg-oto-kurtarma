@@ -229,39 +229,71 @@ document.addEventListener("click", (e) => {
 
 /* ---------- Toast ---------- */
 let toastTimer;
-function showToast(msg) {
+function showToast(msg, ms = 3500) {
   const t = $("#toast");
   t.textContent = msg;
   t.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 3500);
+  toastTimer = setTimeout(() => t.classList.remove("show"), ms);
 }
 
 /* ---------- Tek dokunuşla WhatsApp'tan konum gönder ---------- */
+let locating = false;
+
+function setLocating(on) {
+  locating = on;
+  $$("[data-send-location]").forEach((b) => {
+    const label = b.querySelector("span");
+    if (!label) return;
+    if (on) {
+      b.dataset.label = label.textContent;
+      label.textContent = "Konum alınıyor…";
+    } else if (b.dataset.label) {
+      label.textContent = b.dataset.label;
+    }
+    b.classList.toggle("is-loading", on);
+    b.disabled = on;
+  });
+}
+// Geri tuşuyla siteye dönülünce buton takılı kalmasın
+window.addEventListener("pageshow", () => setLocating(false));
+
 function sendLocation(btn) {
+  if (locating) return;
   const where = whereOf(btn);
-  const fallback = () => window.open(waUrl("Merhaba, yolda kaldım. Yardım istiyorum."), "_blank");
-  if (!navigator.geolocation) {
-    track("location_share", { result: "desteklenmiyor", link_location: where });
-    return fallback();
+  const noLocMsg = "Merhaba, yolda kaldım, yardım istiyorum. Konumumu buradan paylaşacağım.";
+  // WhatsApp aynı sekmede açılır: telefonda doğrudan uygulama açılır, pop-up engeline takılmaz
+  const openWhatsApp = (text) => { window.location.href = waUrl(text); };
+  const fail = (result, msg) => {
+    setLocating(false);
+    track("location_share", { result, link_location: where });
+    showToast(msg, 6000);
+    setTimeout(() => openWhatsApp(noLocMsg), 1800);
+  };
+
+  if (!navigator.geolocation || !window.isSecureContext) {
+    return fail("desteklenmiyor", "Bu tarayıcı konum vermiyor. WhatsApp açılıyor; konumunuzu 📎 › Konum ile gönderebilirsiniz.");
   }
-  // Pop-up engelini aşmak için pencereyi tıklama anında açıp sonra yönlendiriyoruz
-  const win = window.open("about:blank", "_blank");
-  showToast("Konumunuz alınıyor…");
+
+  setLocating(true);
   navigator.geolocation.getCurrentPosition(
     ({ coords }) => {
-      const link = `https://maps.google.com/?q=${coords.latitude.toFixed(6)},${coords.longitude.toFixed(6)}`;
-      const url = waUrl(`Merhaba, yolda kaldım. Konumum: ${link}`);
+      const lat = coords.latitude.toFixed(6);
+      const lng = coords.longitude.toFixed(6);
+      const msg =
+        `Merhaba, yolda kaldım, yardım istiyorum.\n` +
+        `Konumum: https://www.google.com/maps?q=${lat},${lng}`;
       track("location_share", { result: "gonderildi", link_location: where });
-      if (win) win.location.href = url; else window.open(url, "_blank");
+      setLocating(false);
+      openWhatsApp(msg);
     },
-    () => {
-      track("location_share", { result: "izin_yok", link_location: where });
-      showToast("Konum alınamadı, WhatsApp açılıyor.");
-      const url = waUrl("Merhaba, yolda kaldım. Yardım istiyorum.");
-      if (win) win.location.href = url; else window.open(url, "_blank");
+    (err) => {
+      const msg = err.code === 1
+        ? "Konum izni verilmedi. WhatsApp açılıyor; konumunuzu 📎 › Konum ile gönderebilirsiniz."
+        : "Konum bulunamadı. WhatsApp açılıyor; konumunuzu 📎 › Konum ile gönderebilirsiniz.";
+      fail(err.code === 1 ? "izin_yok" : "bulunamadi", msg);
     },
-    { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+    { enableHighAccuracy: false, timeout: 15000, maximumAge: 120000 }
   );
 }
 
@@ -316,7 +348,7 @@ function initNav() {
     navLinks.classList.toggle("open", open);
     burger.classList.toggle("open", open);
     burger.setAttribute("aria-expanded", open);
-    document.body.classList.toggle("no-scroll", open);
+    document.documentElement.classList.toggle("no-scroll", open);
   };
   burger.addEventListener("click", () => toggleMenu());
   $$("a", navLinks).forEach((a) => a.addEventListener("click", () => toggleMenu(false)));

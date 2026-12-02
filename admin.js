@@ -258,6 +258,7 @@ function renderTabs() {
   $("#tabs").innerHTML = SECTIONS.map(
     (s) => `<button type="button" class="tab${s.id === activeTab ? " active" : ""}" data-tab="${s.id}"><span class="tab-ico">${s.ico}</span>${esc(s.title)}</button>`
   ).join("");
+  $("#tabs .tab.active")?.scrollIntoView({ block: "nearest", inline: "center" });
 }
 $("#tabs").addEventListener("click", (e) => {
   const t = e.target.closest("[data-tab]");
