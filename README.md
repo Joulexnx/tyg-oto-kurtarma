@@ -1,7 +1,12 @@
 # TYG Oto Kurtarma — Web Sitesi
 
 Ankara oto kurtarma / çekici firması için statik, animasyonlu web sitesi.
-GitHub Pages üzerinde **https://tyg.basoftworks.com.tr** adresinde yayınlanır.
+Demo adresi: **https://demo.basoftworks.com.tr** (Netlify, `basoftworks-demo` sitesi).
+Aynı site GitHub Pages'te de `tyg.basoftworks.com.tr` adresine bağlıdır (DNS yayına girince açılır).
+
+> Netlify'daki demo şu an elle yükleniyor (`netlify deploy --prod`). Yönetim panelinden yapılan
+> değişikliklerin demo adresine de otomatik yansıması için Netlify'da `basoftworks-demo` sitesini
+> bu GitHub deposuna bağlayın: *Site configuration › Build & deploy › Link repository*.
 
 ## Dosyalar
 

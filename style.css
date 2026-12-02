@@ -627,10 +627,10 @@ h3 { font-size: 1.45rem; font-weight: 700; }
 }
 
 @media (max-width: 680px) {
-  .floating { display: none; }
+  .floating, .scroll-hint { display: none; }
   body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   .action-bar {
-    display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px;
+    display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 8px;
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
     padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
     background: rgba(7, 11, 24, .96); border-top: 1px solid var(--line);
@@ -639,8 +639,9 @@ h3 { font-size: 1.45rem; font-weight: 700; }
   }
   .action-btn {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    height: 52px; border-radius: 14px; font-weight: 700; font-size: .78rem; color: #fff;
+    height: 52px; border-radius: 14px; font-weight: 700; font-size: .74rem; color: #fff; min-width: 0;
   }
+  .action-btn span { white-space: nowrap; }
   .action-btn svg { width: 20px; height: 20px; fill: currentColor; }
   .action-call { background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex-direction: row; gap: 8px; font-size: .95rem; position: relative; overflow: hidden; }
   .action-call svg { animation: ring 2.4s ease-in-out infinite; }
