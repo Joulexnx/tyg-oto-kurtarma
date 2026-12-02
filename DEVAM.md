@@ -1,0 +1,65 @@
+# Devam notu (Claude için) — son güncelleme 2026-12-02
+
+Bu dosya, işe başka bir bilgisayarda/oturumda devam edilirken bağlamı aktarmak içindir.
+Yeni oturumda: "DEVAM.md'yi oku, kaldığımız yerden devam et."
+
+## Proje ve anlaşma
+- TYG Oto Kurtarma (Ankara çekici / oto kurtarma) sitesi 2026-12-02'de müşteriye teslim edildi;
+  2 ayda bir dönemlik SEO bakımı yapılıyor.
+- Hedef: Google'da "Ankara oto kurtarma", "Ankara çekici", "en yakın çekici" ve ilçe/semt aramalarında 1. sıra ve orada kalmak.
+  (1. sıra garanti edilemez; müşteriye dürüstçe söylenmeli.)
+- Güncellemeler doğrudan bu repoya (main) push edilir; Netlify push'ta otomatik yayınlar.
+
+## KESİN KURAL
+**Sitede hiçbir yerde sigorta / sigortalı / kasko konusu geçmeyecek.** Yeni içerikte de kullanma.
+Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayısı 0 olmalı.
+
+## İletişim bilgileri
+- Telefon: 0546 512 06 14 (`+905465120614`), WhatsApp `905465120614`
+- E-posta: tygotokurtarma@gmail.com
+
+## Barındırma
+- Netlify projesi `basoftworks-demo`. Şu anki birincil adres: https://demo.basoftworks.com.tr
+- Build: `node scripts/build.mjs` → `dist/` (ayrıntılar README'de). Ortam değişkeni `BUILD_HOOK_URL` ayarlı.
+- Yönetim paneli: `/admin.html`. Panel kaydı Netlify Blobs'ta tutulur, build sırasında
+  `https://basoftworks-demo.netlify.app/api/content` adresinden okunur.
+- Panel şifresi Netlify ortam değişkeni `ADMIN_PASS` ile belirlenir.
+
+## Alan adı: tygotokurtarma.com.tr (Metunic)
+- 2026-12-02'de alındı. Metunic DNS: `A @ 75.2.60.5`, `CNAME www → basoftworks-demo.netlify.app`.
+- Netlify'da `tygotokurtarma.com.tr` ve `www` alias olarak eklendi. `seo.json > siteUrl` zaten bu adreste,
+  yani canonical, sitemap ve schema bu adresi gösteriyor.
+- **Durum (2026-12-02 gece):** .tr kayıt sistemi alan adını henüz yayınlamadı; ns.tr sunucularında kaydı yok.
+  Kullanıcıya Metunic'te bekleyen doğrulama/onay var mı bakması, yoksa Metunic desteğine yazması söylendi.
+  Kontrol: `Resolve-DnsName tygotokurtarma.com.tr -Server 8.8.8.8`
+
+### Alan adı açılınca yapılacaklar
+1. Netlify › Domain management: tygotokurtarma.com.tr'yi **birincil (primary)** yap; HTTPS sertifikasının çıktığını doğrula.
+2. Eski adreslerden (demo.basoftworks.com.tr, tyg.basoftworks.com.tr) 301 yönlendirme.
+   GitHub Pages kopyası (`CNAME` dosyası, tyg.basoftworks.com.tr) kapatılmalı; yoksa kopya içerik oluşur.
+3. Google Search Console: mülkü ekle (kullanıcı Google hesabıyla giriş yapmalı), doğrula, `sitemap.xml` gönder,
+   ana sayfa ve önemli sayfalar için dizine ekleme iste.
+
+## Yapılan SEO işi (2026-12-02)
+- Ana sayfa içeriği HTML'e prerender ediliyor; schema.org @graph (AutomotiveBusiness, WebSite, FAQPage, BreadcrumbList, Service, BlogPosting).
+- 25 ilçe sayfası `/<ilce>-oto-kurtarma/`, 6 hizmet sayfası `/hizmetler/<slug>/`.
+- 17 semt sayfası `/<semt>-cekici/` (`seo.json > semtler`).
+- Fiyat sayfası `/ankara-cekici-fiyatlari/`; rakam yok, müşteri fiyat verirse eklenebilir.
+- Blog `/blog/`, 3 yazı (`seo.json > blog`).
+- Başlıklarda "En Yakın Çekici". Toplam 54 URL sitemap'te.
+- Rakip analizi: üst sıradaki siteler ilçe ve semt sayfaları, fiyat sayfası, SSS, Google İşletme Profili ve yorum sayısıyla öne çıkıyor.
+
+## Sıradaki fikirler (2 aylık bakım dönemleri)
+- Her dönem 1–2 yeni blog yazısı. Konu önerileri: kışın aracı çalıştırma, lastik patlayınca ne yapılır,
+  otoyolda arıza, şehirlerarası araç taşıma nasıl yapılır.
+- Yeni semtler: Sincan Fatih, Keçiören merkez, Pursaklar, Gölbaşı İncek vb.
+- Müşteriden istenecekler: Google İşletme Profili (en önemlisi) ve oradan yorum toplama, gerçek araç ve ekip fotoğrafları,
+  kuruluş yılı, fiyat bilgisi (varsa), dizin kayıtları (Yandex, enyakin, armut, sahibinden).
+- Google İşletme Profili linki gelince panelde *Genel Ayarlar › Google İşletme Profili* alanına yazılmalı (schema'ya hasMap/sameAs olarak girer).
+- Search Console verisi geldikten sonra: hangi sorgularda kaçıncı sırada olunduğuna bakıp başlık ve açıklamaları iyileştir.
+
+## Teknik notlar
+- Windows'ta Git: `C:\Program Files\Git\cmd\git.exe`, Node: `C:\Program Files\nodejs` (araç kabuğunda PATH'te olmayabilir).
+- Türkçe ek üretimi build.mjs'de; düzensiz isimler için seo.json'da `de` / `den` alanları kullanılıyor
+  (ör. Gölbaşı'nda, Çayyolu'nda).
+- `slugify` hem build.mjs hem script.js'de var; ikisi aynı kalmalı.
