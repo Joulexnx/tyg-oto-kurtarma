@@ -30,7 +30,8 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
 - Netlify'da `tygotokurtarma.com.tr` ve `www` alias olarak eklendi. `seo.json > siteUrl` zaten bu adreste,
   yani canonical, sitemap ve schema bu adresi gösteriyor.
 - **Durum (2026-12-02 gece):** .tr kayıt sistemi alan adını henüz yayınlamadı; ns.tr sunucularında kaydı yok.
-  Kullanıcıya Metunic'te bekleyen doğrulama/onay var mı bakması, yoksa Metunic desteğine yazması söylendi.
+  Metunic desteğinin yanıtı: .tr DNS güncellemeleri 09–21 arası saat başı, ayrıca 01.00 ve 06.00'da yapılıyor;
+  alan adı 2026-12-03 saat 01.00 güncellemesiyle yönlenecek. Sonrasında açılmadıysa Metunic'e tekrar yazılmalı.
   Kontrol: `Resolve-DnsName tygotokurtarma.com.tr -Server 8.8.8.8`
 
 ### Alan adı açılınca yapılacaklar
