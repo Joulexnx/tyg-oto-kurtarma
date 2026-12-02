@@ -65,12 +65,12 @@
     {
       "ikon": "kaza",
       "baslik": "Kaza Sonrası Kurtarma",
-      "aciklama": "Kaza sonrası aracınızı özenle kaldırıyor, sigorta süreçleriniz için servise teslim ediyoruz."
+      "aciklama": "Kaza sonrası aracınızı özenle kaldırıyor, istediğiniz servise güvenle teslim ediyoruz."
     },
     {
       "ikon": "transfer",
       "baslik": "Şehirlerarası Transfer",
-      "aciklama": "Ankara'dan Türkiye'nin dört bir yanına sigortalı ve güvenli şehirlerarası araç taşımacılığı."
+      "aciklama": "Ankara'dan Türkiye'nin dört bir yanına güvenli şehirlerarası araç taşımacılığı."
     },
     {
       "ikon": "yakit",
@@ -125,7 +125,7 @@
       "isim": "Emre B.",
       "hizmet": "Kaza Sonrası Kurtarma",
       "puan": 5,
-      "metin": "Kaza sonrası çok panik olmuştum. Hem aracımı servise götürdüler hem de sigorta sürecinde yol gösterdiler. Çok profesyoneller."
+      "metin": "Kaza sonrası çok panik olmuştum. Aracımı özenle kaldırıp istediğim servise götürdüler. Çok profesyoneller."
     },
     {
       "isim": "Selin D.",

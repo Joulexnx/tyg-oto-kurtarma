@@ -12,7 +12,7 @@
       "metin": [
         "Çekici çağırırken en çok merak edilen iki şey ne kadar sürede geleceği ve ne kadar tutacağıdır. Aradığınızda konumunuzu ve aracınızın durumunu alıyor, size hem tahmini varış süresini hem de net fiyatı yola çıkmadan önce söylüyoruz. Yolda ek ücret çıkmaz.",
         "Taşımalarda kayar kasa (platformlu) çekiciler kullanıyoruz. Araç tekerlekleri yere değmeden platforma alındığı için şanzıman, aks ve tampona zarar gelmez. Otomatik vites, dört çeker, alçak gövdeli ve hasarlı araçlar için de güvenli yöntem budur.",
-        "Aracınızı yetkili servise, özel servise, sigorta şirketinin anlaşmalı servisine ya da evinize bırakabiliriz. Teslim sırasında aracın durumunu sizinle birlikte kontrol ediyoruz."
+        "Aracınızı yetkili servise, özel servise ya da evinize bırakabiliriz. Teslim sırasında aracın durumunu sizinle birlikte kontrol ediyoruz."
       ],
       "maddeler": ["Kayar kasa (platformlu) çekiciler", "Otomobil, SUV, hafif ticari ve motosiklet taşıma", "Servise, eve ya da otoparka teslim", "Yola çıkmadan net fiyat"],
       "sss": [
@@ -59,17 +59,17 @@
     "kaza": {
       "slug": "kaza-sonrasi-arac-kurtarma",
       "title": "Ankara Kaza Sonrası Araç Kurtarma – 7/24 Oto Kurtarma",
-      "description": "Kaza sonrası aracınızı Ankara'da güvenle kurtarıyor, sigorta süreci için servise teslim ediyoruz. Şarampole düşen, devrilen araçlar için 7/24 oto kurtarma.",
+      "description": "Kaza sonrası aracınızı Ankara'da güvenle kurtarıyor, istediğiniz servise teslim ediyoruz. Şarampole düşen, devrilen araçlar için 7/24 oto kurtarma.",
       "h1": "Ankara Kaza Sonrası Araç Kurtarma",
       "giris": "Kaza sonrası en önemli şey sizin ve yolcularınızın güvenliğidir. Aracınızı olay yerinden güvenle kaldırıp istediğiniz servise teslim ediyoruz.",
       "metin": [
         "Yaralanma varsa önce 112'yi arayın. Kaza tutanağı tutulduktan ve gerekirse trafik polisi ya da jandarma işlemleri tamamlandıktan sonra aracı olay yerinden kaldırıyoruz.",
         "Hareket edemeyen, tekerleği kırılmış, şarampole düşmüş ya da yan yatmış araçlarda vinç ve uygun ekipmanla aracı ek hasar vermeden kurtarıyoruz.",
-        "Aracınızı sigorta şirketinizin anlaşmalı servisine, yetkili servise ya da eksper incelemesi için belirlediğiniz yere götürebiliriz. Kasko ve trafik sigortası süreçlerinde hangi belgelere ihtiyaç duyacağınız konusunda yol gösteriyoruz."
+        "Aracınızı yetkili servise, özel servise ya da belirlediğiniz adrese götürüyoruz. Teslim sırasında aracın durumunu sizinle birlikte kontrol ediyoruz."
       ],
-      "maddeler": ["Kazalı ve hareket edemeyen araç kurtarma", "Şarampol ve devrilme durumlarında müdahale", "Anlaşmalı servise teslim", "Sigorta süreci için yönlendirme"],
+      "maddeler": ["Kazalı ve hareket edemeyen araç kurtarma", "Şarampol ve devrilme durumlarında müdahale", "Servise teslim", "İstediğiniz adrese taşıma"],
       "sss": [
-        { "soru": "Kaza sonrası çekiciyi sigorta karşılar mı?", "cevap": "Birçok kasko poliçesinde çekici ve yol yardım teminatı bulunur. Poliçenizi ya da sigorta şirketinizi kontrol etmenizi öneririz; fatura ve belge konusunda yardımcı oluyoruz." },
+        { "soru": "Kazalı aracımı hangi servise götürüyorsunuz?", "cevap": "Aracınızı yetkili servise, özel servise ya da istediğiniz herhangi bir adrese götürüyoruz. Tercih tamamen sizin." },
         { "soru": "Kaza tutanağı tutulmadan aracı kaldırabilir misiniz?", "cevap": "Tutanak ya da resmi işlemler gerekiyorsa önce onların tamamlanması gerekir. Aracı, işlemler bittikten sonra kaldırıyoruz." }
       ]
     },
