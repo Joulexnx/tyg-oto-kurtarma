@@ -17,43 +17,25 @@
 
   <!-- GİRİŞ -->
   <section class="login" id="loginView">
-    <form class="login-card" id="loginForm" autocomplete="off">
+    <form class="login-card" id="loginForm">
       <img src="assets/logo.webp" alt="TYG Oto Kurtarma" class="login-logo" />
       <h1>Yönetim Paneli</h1>
-      <p class="muted">Site içeriği GitHub deposundaki <code>content.json</code> dosyasında tutulur. Kaydettiğiniz değişiklikler yaklaşık 1 dakika içinde siteye yansır.</p>
+      <p class="muted">Site içeriğini düzenlemek için giriş yapın.</p>
 
-      <div class="grid-2">
-        <label class="f">
-          <span>GitHub kullanıcı / organizasyon</span>
-          <input name="owner" required placeholder="ornek-kullanici" />
-        </label>
-        <label class="f">
-          <span>Depo adı</span>
-          <input name="repo" required placeholder="tyg-oto-kurtarma" />
-        </label>
-      </div>
-      <div class="grid-2">
-        <label class="f">
-          <span>Dal (branch)</span>
-          <input name="branch" required value="main" />
-        </label>
-        <label class="f">
-          <span>İçerik dosyası</span>
-          <input name="path" required value="content.json" />
-        </label>
-      </div>
       <label class="f">
-        <span>GitHub erişim anahtarı (token)</span>
-        <input name="token" type="password" required placeholder="github_pat_…" />
-        <small>Yalnızca bu depo için <b>Contents: Read and write</b> izni olan "fine-grained" anahtar kullanın. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Anahtar oluştur ↗</a></small>
+        <span>Kullanıcı adı</span>
+        <input name="username" required autocomplete="username" autocapitalize="none" spellcheck="false" />
+      </label>
+      <label class="f">
+        <span>Şifre</span>
+        <input name="password" type="password" required autocomplete="current-password" />
       </label>
       <label class="check-row">
         <input type="checkbox" name="remember" />
-        <span>Bu cihazda beni hatırla (yalnızca kendi cihazınızda işaretleyin)</span>
+        <span>Bu cihazda oturumu açık tut (12 saat)</span>
       </label>
 
       <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginBtn">Giriş Yap</button>
-      <button type="button" class="btn btn-ghost btn-block" id="localBtn">GitHub olmadan aç (dosya indirme modu)</button>
       <p class="login-error" id="loginError" role="alert"></p>
     </form>
   </section>
@@ -62,15 +44,15 @@
   <div class="panel" id="panelView" hidden>
     <header class="panel-top">
       <img src="assets/logo.webp" alt="TYG Oto Kurtarma" class="panel-logo" />
-      <div class="panel-repo" id="repoInfo"></div>
+      <div class="panel-repo" id="repoInfo">Yönetim Paneli</div>
       <div class="panel-actions">
         <span class="dirty" id="dirtyBadge" hidden>Kaydedilmemiş değişiklik</span>
         <button type="button" class="btn btn-ghost" id="previewBtn">Önizle</button>
         <button type="button" class="btn btn-primary" id="saveBtn">Kaydet ve Yayınla</button>
         <button type="button" class="icon-btn" id="menuBtn" aria-label="Diğer işlemler">⋯</button>
         <div class="menu" id="moreMenu" hidden>
-          <button type="button" id="reloadBtn">Sunucudaki son hâli yükle</button>
-          <button type="button" id="downloadBtn">content.json indir</button>
+          <button type="button" id="reloadBtn">Kayıtlı son hâli yükle</button>
+          <button type="button" id="downloadBtn">Yedek indir (.json)</button>
           <a href="./" target="_blank" rel="noopener">Siteyi aç ↗</a>
           <button type="button" id="logoutBtn" class="danger">Çıkış yap</button>
         </div>

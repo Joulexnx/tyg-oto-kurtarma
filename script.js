@@ -53,10 +53,13 @@ async function loadContent() {
       try { return JSON.parse(draft); } catch { /* yoksay */ }
     }
   }
-  try {
-    const r = await fetch("content.json", { cache: "no-cache" });
-    if (r.ok) return await r.json();
-  } catch { /* dosyadan açıldıysa fetch çalışmaz */ }
+  // Önce panelden kaydedilen içerik, yoksa sitenin ilk içeriği (content.json)
+  for (const url of ["/api/content", "content.json"]) {
+    try {
+      const r = await fetch(url, { cache: "no-cache" });
+      if (r.ok && (r.headers.get("content-type") || "").includes("json")) return await r.json();
+    } catch { /* dosyadan açıldıysa ya da fonksiyon yoksa sıradakine geç */ }
+  }
   return null;
 }
 

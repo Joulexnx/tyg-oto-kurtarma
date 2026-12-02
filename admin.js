@@ -1,7 +1,7 @@
 /* =========================================================
    TYG Oto Kurtarma — Yönetim paneli
-   content.json dosyasını GitHub API üzerinden okur ve günceller.
-   Token yalnızca api.github.com'a gönderilir.
+   Kullanıcı adı/şifre ile /api/login'e giriş yapılır; içerik
+   /api/content üzerinden okunur ve kaydedilir (Netlify fonksiyonu).
    ========================================================= */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -24,9 +24,8 @@ const store = {
   },
 };
 
-let cfg = null;      // { owner, repo, branch, path, token, local }
-let data = null;     // content.json içeriği
-let sha = null;      // GitHub dosya sürümü
+let token = null;    // oturum anahtarı (12 saat)
+let data = null;     // site içeriği
 let dirty = false;
 let activeTab = "ayarlar";
 
@@ -128,84 +127,70 @@ function setDirty(v) {
   $("#dirtyBadge").hidden = !v;
 }
 
-const b64ToUtf8 = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
-function utf8ToB64(str) {
-  const bytes = new TextEncoder().encode(str);
-  let bin = "";
-  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return btoa(bin);
-}
-
-/* ---------- GitHub API ---------- */
-async function gh(method, url, body) {
-  const res = await fetch(`https://api.github.com${url}`, {
+/* ---------- Sunucu ---------- */
+async function api(method, url, body) {
+  const res = await fetch(url, {
     method,
+    cache: "no-store",
     headers: {
-      Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${cfg.token}`,
-      "X-GitHub-Api-Version": "2022-11-28",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(body ? { "Content-Type": "application/json" } : {}),
     },
     body: body ? JSON.stringify(body) : undefined,
   });
   const json = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const err = new Error(json.message || `GitHub hatası (${res.status})`);
+    const err = new Error(json.error || `Sunucu hatası (${res.status})`);
     err.status = res.status;
     throw err;
   }
   return json;
 }
 
-const contentUrl = () =>
-  `/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path.split("/").map(encodeURIComponent).join("/")}`;
-
+// Panelde henüz kayıt yoksa sitenin ilk içeriği (content.json) ile başlanır
 async function loadRemote() {
-  const file = await gh("GET", `${contentUrl()}?ref=${encodeURIComponent(cfg.branch)}`);
-  sha = file.sha;
-  data = JSON.parse(b64ToUtf8(file.content));
+  try {
+    data = await api("GET", "/api/content");
+  } catch (e) {
+    if (e.status !== 404) throw e;
+    const r = await fetch("content.json", { cache: "no-cache" });
+    if (!r.ok) throw new Error("İçerik okunamadı.");
+    data = await r.json();
+  }
 }
 
-async function saveRemote() {
-  const res = await gh("PUT", contentUrl(), {
-    message: `İçerik güncellendi (yönetim paneli) — ${new Date().toLocaleString("tr-TR")}`,
-    content: utf8ToB64(JSON.stringify(data, null, 2) + "\n"),
-    sha,
-    branch: cfg.branch,
-  });
-  sha = res.content.sha;
+const saveRemote = () => api("PUT", "/api/content", data);
+
+function sessionExpired() {
+  store.del(CFG_KEY);
+  token = null;
+  $("#panelView").hidden = true;
+  $("#loginView").hidden = false;
+  $("#loginError").textContent = "Oturum süresi doldu, tekrar giriş yapın.";
 }
 
-/* ---------- Giriş ---------- */
 function friendlyError(e) {
-  if (e.status === 401) return "Erişim anahtarı geçersiz veya süresi dolmuş.";
-  if (e.status === 403) return "Bu anahtarın depoya erişim izni yok (Contents: Read and write gerekli).";
-  if (e.status === 404) return "Depo, dal veya content.json bulunamadı. Bilgileri ve anahtarın bu depoya erişimini kontrol edin.";
-  if (e.status === 409) return "Dosya başka bir yerden değişmiş. Sunucudaki son hâli yükleyip tekrar deneyin.";
-  if (e instanceof SyntaxError) return "content.json dosyası bozuk (geçersiz JSON).";
+  if (e instanceof TypeError) return "Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edin.";
   return e.message || "Bilinmeyen hata";
 }
 
+/* ---------- Giriş ---------- */
 $("#loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = e.currentTarget.elements;
-  const remember = f.remember.checked;
-  cfg = {
-    owner: f.owner.value.trim(),
-    repo: f.repo.value.trim(),
-    branch: f.branch.value.trim() || "main",
-    path: f.path.value.trim() || "content.json",
-    token: f.token.value.trim(),
-  };
   const btn = $("#loginBtn");
   btn.disabled = true;
-  btn.textContent = "Bağlanılıyor…";
+  btn.textContent = "Giriş yapılıyor…";
   $("#loginError").textContent = "";
   try {
+    const res = await api("POST", "/api/login", { username: f.username.value.trim(), password: f.password.value });
+    token = res.token;
     await loadRemote();
-    store.set(CFG_KEY, JSON.stringify(cfg), remember);
+    store.set(CFG_KEY, token, f.remember.checked);
+    f.password.value = "";
     openPanel();
   } catch (err) {
+    token = null;
     $("#loginError").textContent = friendlyError(err);
   } finally {
     btn.disabled = false;
@@ -213,26 +198,9 @@ $("#loginForm").addEventListener("submit", async (e) => {
   }
 });
 
-$("#localBtn").addEventListener("click", async () => {
-  try {
-    const r = await fetch("content.json", { cache: "no-cache" });
-    if (!r.ok) throw new Error("content.json okunamadı");
-    data = await r.json();
-    cfg = { local: true };
-    openPanel();
-    toast("Dosya indirme modu: kaydettiğinizde content.json indirilir, siteye kendiniz yüklersiniz.", 6000);
-  } catch {
-    $("#loginError").textContent = "content.json okunamadı. Paneli sitenin bulunduğu adresten açın.";
-  }
-});
-
 function openPanel() {
   $("#loginView").hidden = true;
   $("#panelView").hidden = false;
-  $("#repoInfo").innerHTML = cfg.local
-    ? "Dosya indirme modu"
-    : `<b>${esc(cfg.owner)}/${esc(cfg.repo)}</b> · ${esc(cfg.branch)} · ${esc(cfg.path)}`;
-  $("#saveBtn").textContent = cfg.local ? "content.json İndir" : "Kaydet ve Yayınla";
   setDirty(false);
   renderTabs();
   renderSection();
@@ -410,19 +378,15 @@ $("#saveBtn").addEventListener("click", async () => {
     toast(err.msg, 5000);
     return;
   }
-  if (cfg.local) {
-    download();
-    setDirty(false);
-    return;
-  }
   const btn = $("#saveBtn");
   btn.disabled = true;
   btn.textContent = "Kaydediliyor…";
   try {
     await saveRemote();
     setDirty(false);
-    toast("Kaydedildi ✓ Site yaklaşık 1 dakika içinde güncellenecek.", 5000);
+    toast("Kaydedildi ✓ Değişiklikler sitede yayında.", 5000);
   } catch (e) {
+    if (e.status === 401) return sessionExpired();
     toast(friendlyError(e), 6000);
   } finally {
     btn.disabled = false;
@@ -450,11 +414,7 @@ $("#downloadBtn").addEventListener("click", download);
 $("#reloadBtn").addEventListener("click", async () => {
   if (dirty && !confirm("Kaydedilmemiş değişiklikler silinecek. Devam edilsin mi?")) return;
   try {
-    if (cfg.local) {
-      data = await (await fetch("content.json", { cache: "no-cache" })).json();
-    } else {
-      await loadRemote();
-    }
+    await loadRemote();
     setDirty(false);
     renderSection();
     toast("Son hâli yüklendi.");
@@ -479,12 +439,19 @@ window.addEventListener("beforeunload", (e) => {
   const saved = store.get(CFG_KEY);
   if (!saved) return;
   try {
-    cfg = JSON.parse(saved);
-    const f = $("#loginForm").elements;
-    ["owner", "repo", "branch", "path"].forEach((k) => (f[k].value = cfg[k] || f[k].value));
+    const { exp } = JSON.parse(atob(saved.split(".")[0].replace(/-/g, "+").replace(/_/g, "/")));
+    if (!(exp > Date.now() + 60000)) throw 0;
+  } catch {
+    store.del(CFG_KEY); // süresi dolmuş ya da eski biçim
+    return;
+  }
+  token = saved;
+  try {
     await loadRemote();
     openPanel();
   } catch (e) {
+    token = null;
+    store.del(CFG_KEY);
     $("#loginError").textContent = friendlyError(e);
   }
 })();
