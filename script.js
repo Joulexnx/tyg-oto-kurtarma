@@ -1,6 +1,6 @@
 /* =========================================================
    TYG Oto Kurtarma — Site betiği
-   Tüm içerik (telefon, hizmetler, ilçeler, yorumlar, SSS, Analytics)
+   Tüm içerik (telefon, hizmetler, ilçeler, yorumlar, SSS)
    content.json dosyasından gelir. Bu dosyayı admin.html paneli düzenler.
    ========================================================= */
 const $ = (s, el = document) => el.querySelector(s);
@@ -25,7 +25,6 @@ let C = {
     sehir: "Ankara",
     adres: "Ankara, Türkiye",
     haritaLinki: "",
-    gaId: "",
   },
 };
 
@@ -87,7 +86,7 @@ function render() {
           <div class="service-icon"><svg viewBox="0 0 48 48">${ICONS[h.ikon] || ICONS.cekici}</svg></div>
           <h3>${esc(h.baslik)}</h3>
           <p>${esc(h.aciklama)}</p>
-          <a href="#" class="service-more" data-phone-link data-track="hizmet_karti">Hemen arayın →</a>
+          <a href="#" class="service-more" data-phone-link>Hemen arayın →</a>
         </article>`)
       .join("");
     $("#footerServices").innerHTML = C.hizmetler.slice(0, 5).map((h) => `<li><a href="#hizmetler">${esc(h.baslik)}</a></li>`).join("");
@@ -177,56 +176,6 @@ function injectSchema() {
   document.head.appendChild(s);
 }
 
-/* ---------- Google Analytics (çerez onayı ile) ---------- */
-window.dataLayer = window.dataLayer || [];
-function gtag() { window.dataLayer.push(arguments); }
-let gaLoaded = false;
-
-function loadGA(id) {
-  if (gaLoaded) return;
-  gaLoaded = true;
-  const s = document.createElement("script");
-  s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
-  document.head.appendChild(s);
-  gtag("js", new Date());
-  gtag("config", id);
-}
-
-function initAnalytics() {
-  const id = (A().gaId || "").trim();
-  if (!/^G-[A-Z0-9]+$/i.test(id)) return;
-  const choice = store.get("tyg_cerez");
-  if (choice === "evet") return loadGA(id);
-  if (choice === "hayir") return;
-  const box = $("#consent");
-  box.hidden = false;
-  $("#consentYes").onclick = () => { store.set("tyg_cerez", "evet"); box.hidden = true; loadGA(id); };
-  $("#consentNo").onclick = () => { store.set("tyg_cerez", "hayir"); box.hidden = true; };
-}
-
-function track(event, params = {}) {
-  if (gaLoaded) gtag("event", event, params);
-}
-
-// Tıklamanın sayfanın neresinden geldiği (Analytics'te "link_location")
-function whereOf(el) {
-  if (el.dataset.track) return el.dataset.track;
-  if (el.closest(".floating")) return "sabit_buton";
-  if (el.closest(".topbar")) return "ust_serit";
-  if (el.closest(".nav")) return "menu";
-  if (el.closest(".footer")) return "alt_bilgi";
-  if (el.closest(".cta-band")) return "acil_bant";
-  return el.closest("section[id]")?.id || "diger";
-}
-
-document.addEventListener("click", (e) => {
-  const phone = e.target.closest("[data-phone-link]");
-  if (phone) track("phone_click", { link_location: whereOf(phone), phone_number: A().telefonGorunen });
-  const wa = e.target.closest("[data-wa-link]");
-  if (wa) track("whatsapp_click", { link_location: whereOf(wa) });
-});
-
 /* ---------- Toast ---------- */
 let toastTimer;
 function showToast(msg, ms = 3500) {
@@ -260,19 +209,17 @@ window.addEventListener("pageshow", () => setLocating(false));
 
 function sendLocation(btn) {
   if (locating) return;
-  const where = whereOf(btn);
   const noLocMsg = "Merhaba, yolda kaldım, yardım istiyorum. Konumumu buradan paylaşacağım.";
   // WhatsApp aynı sekmede açılır: telefonda doğrudan uygulama açılır, pop-up engeline takılmaz
   const openWhatsApp = (text) => { window.location.href = waUrl(text); };
-  const fail = (result, msg) => {
+  const fail = (msg) => {
     setLocating(false);
-    track("location_share", { result, link_location: where });
     showToast(msg, 6000);
     setTimeout(() => openWhatsApp(noLocMsg), 1800);
   };
 
   if (!navigator.geolocation || !window.isSecureContext) {
-    return fail("desteklenmiyor", "Bu tarayıcı konum vermiyor. WhatsApp açılıyor; konumunuzu 📎 › Konum ile gönderebilirsiniz.");
+    return fail("Bu tarayıcı konum vermiyor. WhatsApp açılıyor; konumunuzu 📎 › Konum ile gönderebilirsiniz.");
   }
 
   setLocating(true);
@@ -283,7 +230,6 @@ function sendLocation(btn) {
       const msg =
         `Merhaba, yolda kaldım, yardım istiyorum.\n` +
         `Konumum: https://www.google.com/maps?q=${lat},${lng}`;
-      track("location_share", { result: "gonderildi", link_location: where });
       setLocating(false);
       openWhatsApp(msg);
     },
@@ -291,7 +237,7 @@ function sendLocation(btn) {
       const msg = err.code === 1
         ? "Konum izni verilmedi. WhatsApp açılıyor; konumunuzu 📎 › Konum ile gönderebilirsiniz."
         : "Konum bulunamadı. WhatsApp açılıyor; konumunuzu 📎 › Konum ile gönderebilirsiniz.";
-      fail(err.code === 1 ? "izin_yok" : "bulunamadi", msg);
+      fail(msg);
     },
     { enableHighAccuracy: false, timeout: 15000, maximumAge: 120000 }
   );
@@ -307,7 +253,7 @@ function initRegions() {
   let mapReady = false;
   let pending = null;
 
-  const select = (btn, user) => {
+  const select = (btn) => {
     $$(".district", list).forEach((b) => b.classList.toggle("active", b === btn));
     const isAll = btn.dataset.all === "1";
     const query = isAll ? `${city}, Türkiye` : `${btn.textContent}, ${city}`;
@@ -317,14 +263,12 @@ function initRegions() {
       : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
     const src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=${isAll ? 10 : 13}&hl=tr&output=embed`;
     if (mapReady) frame.src = src; else pending = src;
-    if (user) track("district_select", { district: nameEl.textContent });
   };
 
   list.addEventListener("click", (e) => {
     const btn = e.target.closest(".district");
-    if (btn) select(btn, true);
+    if (btn) select(btn);
   });
-  link.addEventListener("click", () => track("map_open", { district: nameEl.textContent }));
 
   // Haritayı yalnızca bölüm ekrana yaklaşınca yükle (hız + gizlilik)
   new IntersectionObserver((entries, obs) => {
@@ -334,7 +278,7 @@ function initRegions() {
     obs.disconnect();
   }, { rootMargin: "400px 0px" }).observe(frame);
 
-  select($(".district", list), false);
+  select($(".district", list));
 }
 
 /* ---------- Navigasyon ---------- */
@@ -524,8 +468,6 @@ function initForm() {
       `Telefon: ${phone}\n` +
       `Hizmet: ${f.service.value}\n` +
       (f.message.value.trim() ? `Mesaj: ${f.message.value.trim()}` : "");
-
-    track("generate_lead", { method: "whatsapp_form", service: f.service.value });
     window.open(waUrl(msg), "_blank");
     $("#formNote").textContent = "Teşekkürler! Talebiniz WhatsApp üzerinden iletiliyor.";
     form.reset();
@@ -542,15 +484,26 @@ function initForm() {
   applyContact();
   injectSchema();
   initNav();
-  initAnimations();
   initSlider();
   initFaq();
   initRegions();
   initForm();
   $$("[data-send-location]").forEach((b) => b.addEventListener("click", () => sendLocation(b)));
-  initAnalytics();
 
-  const hideLoader = () => setTimeout(() => $("#loader").classList.add("hide"), reduceMotion ? 0 : 500);
-  if (document.readyState === "complete") hideLoader();
-  else window.addEventListener("load", hideLoader);
+  // Yükleme ekranı: logo yüklenince (en geç 2,5 sn) kalkar; giriş animasyonları ondan sonra başlar.
+  // Yavaş mobil bağlantıda tüm sayfanın ("load") yüklenmesini beklemez.
+  let hidden = false;
+  const hideLoader = () => {
+    if (hidden) return;
+    hidden = true;
+    $("#loader").classList.add("hide");
+    document.documentElement.classList.add("ready");
+    initAnimations();
+  };
+  const logo = $(".loader-logo");
+  const minShow = reduceMotion ? 0 : 900;
+  const t0 = performance.now();
+  const whenLogo = logo.complete ? Promise.resolve() : new Promise((r) => { logo.onload = logo.onerror = r; });
+  whenLogo.then(() => setTimeout(hideLoader, Math.max(0, minShow - (performance.now() - t0))));
+  setTimeout(hideLoader, 2500);
 })();

@@ -13,7 +13,7 @@ Aynı site GitHub Pages'te de `tyg.basoftworks.com.tr` adresine bağlıdır (DNS
 | Dosya | Görevi |
 |---|---|
 | `index.html`, `style.css`, `script.js` | Site |
-| `content.json` | **Tüm düzenlenebilir içerik** (telefon, hizmetler, ilçeler, yorumlar, SSS, Analytics kimliği) |
+| `content.json` | **Tüm düzenlenebilir içerik** (telefon, hizmetler, ilçeler, yorumlar, SSS) |
 | `admin.html`, `admin.css`, `admin.js` | Yönetim paneli (`/admin.html`) |
 | `CNAME` | Özel alan adı (`tyg.basoftworks.com.tr`) |
 | `robots.txt`, `sitemap.xml`, `404.html` | SEO ve hata sayfası |
@@ -54,11 +54,9 @@ Veritabanı veya sunucu gerekmez.
 
 Anahtarı müşteriyle paylaşacaksanız yalnızca bu depoya erişimli ayrı bir anahtar oluşturun; gerekirse GitHub'dan tek tıkla iptal edebilirsiniz.
 
-## Google SEO ve Analytics
+## Google SEO
 
 - **Search Console:** `https://tyg.basoftworks.com.tr` mülkünü ekleyip `sitemap.xml` gönderin.
-- **Analytics:** GA4 ölçüm kimliğini (`G-XXXXXXX`) panelde *Google & Analytics* sekmesine girin.
-  Ziyaretçi onay vermeden Analytics yüklenmez (KVKK uyumlu çerez onayı).
 - Takip edilen olaylar: `phone_click`, `whatsapp_click`, `location_share`, `generate_lead`, `district_select`, `map_open`.
   GA4'te `phone_click` ve `generate_lead` olaylarını **Temel etkinlik** olarak işaretleyin.
 - Firma Google İşletme Profili açtığında linkini panelde *Genel Ayarlar › Google İşletme Profili* alanına ekleyin.

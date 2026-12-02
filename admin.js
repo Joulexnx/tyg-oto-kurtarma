@@ -103,21 +103,6 @@ const SECTIONS = [
         { key: "cevap", label: "Cevap", type: "textarea", wide: true },
       ] },
   },
-  {
-    id: "analytics", ico: "📈", title: "Google & Analytics", desc: "Ziyaretçi ve telefon tıklama takibi.",
-    fields: [
-      { path: "ayarlar.gaId", label: "Google Analytics 4 ölçüm kimliği", hint: "Örn: G-ABC123XYZ. Boş bırakılırsa Analytics ve çerez uyarısı hiç yüklenmez.", pattern: /^$|^G-[A-Z0-9]+$/i },
-    ],
-    help: `<b>Otomatik takip edilen olaylar</b>
-      <ol>
-        <li><code>phone_click</code>: telefon butonuna tıklama (hangi butondan olduğu <code>link_location</code> alanında)</li>
-        <li><code>whatsapp_click</code>: WhatsApp butonuna tıklama</li>
-        <li><code>location_share</code>: "Konum Gönder" kullanımı</li>
-        <li><code>generate_lead</code>: iletişim formunun gönderilmesi</li>
-        <li><code>district_select</code> / <code>map_open</code>: hizmet bölgesi haritası kullanımı</li>
-      </ol>
-      <br /><b>Öneri:</b> Analytics'te Yönetici › Etkinlikler bölümünden <code>phone_click</code> ve <code>generate_lead</code> olaylarını "Temel etkinlik" olarak işaretleyin, böylece aramalar dönüşüm olarak raporlanır.`,
-  },
 ];
 
 /* ---------- Yardımcılar ---------- */
