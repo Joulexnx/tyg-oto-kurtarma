@@ -1,7 +1,7 @@
 # TYG Oto Kurtarma — Web Sitesi
 
 Ankara oto kurtarma / çekici firması için statik, animasyonlu web sitesi.
-GitHub Pages üzerinde **https://demo.basoftworks.com** adresinde yayınlanır.
+GitHub Pages üzerinde **https://tyg.basoftworks.com.tr** adresinde yayınlanır.
 
 ## Dosyalar
 
@@ -10,7 +10,7 @@ GitHub Pages üzerinde **https://demo.basoftworks.com** adresinde yayınlanır.
 | `index.html`, `style.css`, `script.js` | Site |
 | `content.json` | **Tüm düzenlenebilir içerik** (telefon, hizmetler, ilçeler, yorumlar, SSS, Analytics kimliği) |
 | `admin.html`, `admin.css`, `admin.js` | Yönetim paneli (`/admin.html`) |
-| `CNAME` | Özel alan adı (`demo.basoftworks.com`) |
+| `CNAME` | Özel alan adı (`tyg.basoftworks.com.tr`) |
 | `robots.txt`, `sitemap.xml`, `404.html` | SEO ve hata sayfası |
 | `assets/` | Logo, favicon, sosyal medya paylaşım görseli |
 
@@ -20,22 +20,22 @@ GitHub Pages üzerinde **https://demo.basoftworks.com** adresinde yayınlanır.
 2. Depoda **Settings › Pages** bölümüne gidin:
    - *Source*: **Deploy from a branch**
    - *Branch*: `main` / `(root)` → **Save**
-3. Aynı sayfada *Custom domain* alanında `demo.basoftworks.com` yazdığından emin olun
+3. Aynı sayfada *Custom domain* alanında `tyg.basoftworks.com.tr` yazdığından emin olun
    (`CNAME` dosyası bunu otomatik doldurur).
-4. Alan adı sağlayıcınızın DNS panelinde şu kaydı ekleyin:
+4. Alan adı sağlayıcınızın (Metunic) DNS panelinde `basoftworks.com.tr` için şu kaydı ekleyin:
 
    | Tür | Ad | Değer |
    |---|---|---|
-   | CNAME | `demo` | `<github-kullanici-adiniz>.github.io` |
+   | CNAME | `tyg` | `joulexnx.github.io` |
 
 5. DNS yayıldıktan sonra (birkaç dakika – birkaç saat) **Enforce HTTPS** kutusunu işaretleyin.
 
 > Not: Bir alan adı aynı anda yalnızca **bir** GitHub Pages deposuna bağlanabilir.
-> `demo.basoftworks.com` başka bir demo deposunda kullanılıyorsa önce oradan kaldırın.
+> `tyg.basoftworks.com.tr` başka bir demo deposunda kullanılıyorsa önce oradan kaldırın.
 
 ## Yönetim paneli
 
-Adres: `https://demo.basoftworks.com/admin.html`
+Adres: `https://tyg.basoftworks.com.tr/admin.html`
 
 Panel, içerikleri doğrudan GitHub'daki `content.json` dosyasına kaydeder; site ~1 dakika içinde güncellenir.
 Veritabanı veya sunucu gerekmez.
@@ -51,14 +51,14 @@ Anahtarı müşteriyle paylaşacaksanız yalnızca bu depoya erişimli ayrı bir
 
 ## Google SEO ve Analytics
 
-- **Search Console:** `https://demo.basoftworks.com` mülkünü ekleyip `sitemap.xml` gönderin.
+- **Search Console:** `https://tyg.basoftworks.com.tr` mülkünü ekleyip `sitemap.xml` gönderin.
 - **Analytics:** GA4 ölçüm kimliğini (`G-XXXXXXX`) panelde *Google & Analytics* sekmesine girin.
   Ziyaretçi onay vermeden Analytics yüklenmez (KVKK uyumlu çerez onayı).
 - Takip edilen olaylar: `phone_click`, `whatsapp_click`, `location_share`, `generate_lead`, `district_select`, `map_open`.
   GA4'te `phone_click` ve `generate_lead` olaylarını **Temel etkinlik** olarak işaretleyin.
 - Firma Google İşletme Profili açtığında linkini panelde *Genel Ayarlar › Google İşletme Profili* alanına ekleyin.
 - Gerçek alan adına geçildiğinde `index.html` (canonical / og etiketleri), `robots.txt`, `sitemap.xml` ve `CNAME`
-  içindeki `demo.basoftworks.com` adresini değiştirin.
+  içindeki `tyg.basoftworks.com.tr` adresini değiştirin.
 
 ## Yerelde çalıştırma
 
