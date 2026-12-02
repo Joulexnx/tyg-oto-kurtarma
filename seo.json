@@ -1,6 +1,6 @@
 {
   "_not": "SEO içerikleri. Bu dosyayı müşteri paneli değil, SEO bakımı düzenler. siteUrl alan adı değişince güncellenir (ya da Netlify'da SITE_URL ortam değişkeni verilir).",
-  "siteUrl": "https://demo.basoftworks.com.tr",
+  "siteUrl": "https://tygotokurtarma.com.tr",
 
   "hizmetler": {
     "cekici": {
