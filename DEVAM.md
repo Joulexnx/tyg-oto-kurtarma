@@ -40,6 +40,10 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
 - **Durum (2026-12-02 gece):** .tr kayıt sistemi alan adını henüz yayınlamadı; ns.tr sunucularında kaydı yok.
   Metunic desteğinin yanıtı: .tr DNS güncellemeleri 09–21 arası saat başı, ayrıca 01.00 ve 06.00'da yapılıyor;
   alan adı 2026-12-03 saat 01.00 güncellemesiyle yönlenecek. Sonrasında açılmadıysa Metunic'e tekrar yazılmalı.
+- **Kontrol (2026-12-03 01.17):** 01.00 güncellemesinde de yayınlanmadı. 8 ns.tr sunucusunun hepsi "alan adı yok" diyor.
+  Metunic paneli: durum *Aktif*, sunucular ns1/ns2.metunic.com.tr; Metunic sunucularındaki kayıtlar doğru
+  (`A 75.2.60.5`, `www → basoftworks-demo.netlify.app`). Yani eksik olan yalnızca .tr kayıt merkezindeki yayın.
+  Sıradaki gece güncellemesi 06.00. O da olmazsa Metunic'e alan adının .tr tarafına neden gönderilmediği sorulmalı.
   Kontrol: `Resolve-DnsName tygotokurtarma.com.tr -Server 8.8.8.8`
 
 ### Alan adı açılınca yapılacaklar
