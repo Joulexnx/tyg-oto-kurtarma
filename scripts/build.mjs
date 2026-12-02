@@ -23,11 +23,16 @@ const DEFAULT_SITE = "https://demo.basoftworks.com.tr"; // index.html içinde ya
 
 async function loadContent() {
   const base = JSON.parse(read("content.json"));
+  // Panel kaydı, yayındaki sitenin /api/content adresinden okunur (Netlify build ortamında Blobs'a doğrudan erişim yok).
+  // SITE_NAME Netlify build'inde tanımlıdır; <ad>.netlify.app adresi alan adı DNS'i hazır olmasa da çalışır.
+  const api = process.env.CONTENT_API_URL || (process.env.SITE_NAME ? `https://${process.env.SITE_NAME}.netlify.app/api/content` : "");
   try {
-    const { getStore } = await import("@netlify/blobs");
-    const saved = await getStore({ name: "site-icerik", consistency: "strong" }).get("content", { type: "json" });
-    if (saved) {
-      console.log("İçerik kaynağı: panel kaydı (Netlify Blobs)");
+    if (!api) throw new Error("SITE_NAME yok (yerel build)");
+    const res = await fetch(api, { signal: AbortSignal.timeout(10000), headers: { "Cache-Control": "no-cache" } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const saved = await res.json();
+    if (saved?.ayarlar) {
+      console.log(`İçerik kaynağı: panel kaydı (${api})`);
       // Panelde olmayan ama content.json'a eklenen ilçeler de korunur (ör. sonradan eklenen ilçe sayfaları)
       const ilceler = [...new Set([...(saved.bolgeler?.ilceler || []), ...(base.bolgeler?.ilceler || [])])];
       return {

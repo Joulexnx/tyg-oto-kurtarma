@@ -62,7 +62,7 @@ Anahtarı müşteriyle paylaşacaksanız yalnızca bu depoya erişimli ayrı bir
 - Her ilçe için `/<ilce>-oto-kurtarma/` (25 ilçe), her hizmet için `/hizmetler/<hizmet>/` sayfası.
 - `sitemap.xml` ve `robots.txt` otomatik üretilir.
 
-İçerik kaynağı: panel kaydı (Netlify Blobs), yoksa `content.json`. İlçe/hizmet SEO metinleri `seo.json` içindedir.
+İçerik kaynağı: panel kaydı (build sırasında `https://<site>.netlify.app/api/content` adresinden okunur), yoksa `content.json`. İlçe/hizmet SEO metinleri `seo.json` içindedir.
 Panelden kayıt sonrası sayfaların da güncellenmesi için Netlify'da bir **Build hook** oluşturup adresini
 `BUILD_HOOK_URL` ortam değişkenine yazın.
 
