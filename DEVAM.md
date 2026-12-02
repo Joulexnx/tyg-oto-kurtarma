@@ -44,6 +44,12 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
   Metunic paneli: durum *Aktif*, sunucular ns1/ns2.metunic.com.tr; Metunic sunucularındaki kayıtlar doğru
   (`A 75.2.60.5`, `www → basoftworks-demo.netlify.app`). Yani eksik olan yalnızca .tr kayıt merkezindeki yayın.
   Sıradaki gece güncellemesi 06.00. O da olmazsa Metunic'e alan adının .tr tarafına neden gönderilmediği sorulmalı.
+- **Kontrol (2026-12-03 02.47):** Alan adı yayına girdi (8.8.8.8 ve 1.1.1.1: `A 75.2.60.5`, www → Netlify).
+  Ancak HTTPS sertifikası hâlâ yalnızca demo.basoftworks.com.tr'yi kapsıyor; https://tygotokurtarma.com.tr SSL hatası veriyor.
+  **Yapılacak (1 dk):** Netlify › basoftworks-demo › Domain management › HTTPS › *Renew certificate* › onayla.
+  Sertifika gelince (birkaç dakika) aynı sayfada tygotokurtarma.com.tr › Options › *Set as primary domain*.
+  Bu ikisi bitmeden ana adres değiştirilmedi (sertifikasız değiştirmek siteyi bozardı).
+  Search Console, Bing ve Yandex bu yüzden henüz yapılmadı; yerel rehber kayıtları bilerek yapılmadı (adres bekleniyor).
   Kontrol: `Resolve-DnsName tygotokurtarma.com.tr -Server 8.8.8.8`
 
 ### Alan adı açılınca yapılacaklar
