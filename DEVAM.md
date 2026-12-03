@@ -19,7 +19,8 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
 - E-posta: tygotokurtarma@gmail.com
 
 ## Barındırma
-- Netlify projesi `basoftworks-demo`. Şu anki birincil adres: https://demo.basoftworks.com.tr
+- Netlify projesi `basoftworks-demo` (yalnızca proje adı; demo değil). Birincil ve tek adres: https://tygotokurtarma.com.tr
+  Sitede demo.basoftworks.com.tr bağlantısı yok (2026-12-03 kaldırıldı); build yalnızca eski bağlantılar için 301 yazar.
 - Build: `node scripts/build.mjs` → `dist/` (ayrıntılar README'de). Ortam değişkeni `BUILD_HOOK_URL` ayarlı.
 - Yönetim paneli: `/admin.html`. Panel kaydı Netlify Blobs'ta tutulur, build sırasında
   `https://basoftworks-demo.netlify.app/api/content` adresinden okunur.

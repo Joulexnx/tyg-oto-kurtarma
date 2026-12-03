@@ -1,7 +1,7 @@
 # TYG Oto Kurtarma — Web Sitesi
 
 Ankara oto kurtarma / çekici firması için statik, animasyonlu web sitesi.
-Alan adı: **https://tygotokurtarma.com.tr** (Netlify, `basoftworks-demo` projesi; demo adresi `demo.basoftworks.com.tr`).
+Alan adı: **https://tygotokurtarma.com.tr** (Netlify, `basoftworks-demo` projesi).
 Netlify bu GitHub deposuna bağlıdır: `main` dalına her push siteyi otomatik yeniden yayınlar.
 
 > Eski GitHub Pages kopyası (`tyg.basoftworks.com.tr`) 2026-12-03'te kapatıldı; site yalnızca Netlify'dan yayınlanır.

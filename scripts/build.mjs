@@ -19,7 +19,7 @@ const slugify = (s) =>
 /* ---------- Veriler ---------- */
 const seo = JSON.parse(read("seo.json"));
 const SITE = (process.env.SITE_URL || seo.siteUrl).replace(/\/+$/, "");
-const DEFAULT_SITE = "https://demo.basoftworks.com.tr"; // index.html içinde yazılı olan adres
+const DEFAULT_SITE = "https://tygotokurtarma.com.tr"; // index.html içinde yazılı olan adres
 
 async function loadContent() {
   const base = JSON.parse(read("content.json"));
@@ -743,7 +743,7 @@ for (const p of pages) {
 }
 
 const urls = [["/", "1.0"], ...pages.filter((p) => !p.noindex).map((p) => [p.path, p.path.startsWith("/blog/") ? "0.6" : "0.8"])];
-// Eski demo adresi kalıcı olarak asıl alan adına yönlenir (Google eski adresleri yenisiyle değiştirir).
+// Eski demo adresine eskiden gelen ziyaretçi/Google bağlantıları kaybolmasın diye 301 (sitede bu adrese hiçbir bağlantı yok).
 const OLD_HOSTS = ["https://demo.basoftworks.com.tr", "http://demo.basoftworks.com.tr"].filter((h) => !SITE.endsWith(h.split("//")[1]));
 writeFileSync("dist/_redirects",
   OLD_HOSTS.map((h) => `${h}/*  ${SITE}/:splat  301!\n`).join("") +
