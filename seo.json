@@ -1,7 +1,6 @@
 {
   "_not": "SEO içerikleri. Bu dosyayı müşteri paneli değil, SEO bakımı düzenler. siteUrl alan adı değişince güncellenir (ya da Netlify'da SITE_URL ortam değişkeni verilir).",
   "siteUrl": "https://tygotokurtarma.com.tr",
-
   "hizmetler": {
     "cekici": {
       "slug": "cekici-hizmeti",
@@ -14,11 +13,25 @@
         "Taşımalarda kayar kasa (platformlu) çekiciler kullanıyoruz. Araç tekerlekleri yere değmeden platforma alındığı için şanzıman, aks ve tampona zarar gelmez. Otomatik vites, dört çeker, alçak gövdeli ve hasarlı araçlar için de güvenli yöntem budur.",
         "Aracınızı yetkili servise, özel servise ya da evinize bırakabiliriz. Teslim sırasında aracın durumunu sizinle birlikte kontrol ediyoruz."
       ],
-      "maddeler": ["Kayar kasa (platformlu) çekiciler", "Otomobil, SUV, hafif ticari ve motosiklet taşıma", "Servise, eve ya da otoparka teslim", "Yola çıkmadan net fiyat"],
+      "maddeler": [
+        "Kayar kasa (platformlu) çekiciler",
+        "Otomobil, SUV, hafif ticari ve motosiklet taşıma",
+        "Servise, eve ya da otoparka teslim",
+        "Yola çıkmadan net fiyat"
+      ],
       "sss": [
-        { "soru": "Ankara'da çekici ne kadar sürede gelir?", "cevap": "Şehir içinde ortalama varış süremiz 30 dakika civarındadır. Trafik ve mesafeye göre değişir; aradığınızda size net bir süre söylüyoruz." },
-        { "soru": "Çekici ücreti nasıl belirlenir?", "cevap": "Ücret; aracınızın bulunduğu yer, götürüleceği adres, araç tipi ve aracın durumuna (ör. kazalı, yokuşta, otoparkta) göre belirlenir. Fiyatı yola çıkmadan önce bildiriyoruz." },
-        { "soru": "Aracımın yanında olmam gerekiyor mu?", "cevap": "Mümkünse evet. Olamıyorsanız anahtar teslimi ve aracın teslim alınacağı adres için önceden bizimle konuşun, birlikte çözüm bulalım." }
+        {
+          "soru": "Ankara'da çekici ne kadar sürede gelir?",
+          "cevap": "Şehir içinde ortalama varış süremiz 30 dakika civarındadır. Trafik ve mesafeye göre değişir; aradığınızda size net bir süre söylüyoruz."
+        },
+        {
+          "soru": "Çekici ücreti nasıl belirlenir?",
+          "cevap": "Ücret; aracınızın bulunduğu yer, götürüleceği adres, araç tipi ve aracın durumuna (ör. kazalı, yokuşta, otoparkta) göre belirlenir. Fiyatı yola çıkmadan önce bildiriyoruz."
+        },
+        {
+          "soru": "Aracımın yanında olmam gerekiyor mu?",
+          "cevap": "Mümkünse evet. Olamıyorsanız anahtar teslimi ve aracın teslim alınacağı adres için önceden bizimle konuşun, birlikte çözüm bulalım."
+        }
       ]
     },
     "aku": {
@@ -32,11 +45,25 @@
         "Akü artık şarj tutmuyorsa bunu açıkça söylüyoruz. İsterseniz aracınıza uygun yeni aküyü getirip yerinde takabiliriz; istemezseniz aracınızı en yakın servise ya da akücüye ulaştırırız.",
         "Takviye sonrası aracı hemen kapatmamanızı, en az 20–30 dakika sürmenizi öneririz. Böylece alternatör aküyü bir miktar şarj eder."
       ],
-      "maddeler": ["Olay yerinde takviye", "Akü durum kontrolü", "Gerekirse yeni akü değişimi", "Gece ve hafta sonu dahil 7/24"],
+      "maddeler": [
+        "Olay yerinde takviye",
+        "Akü durum kontrolü",
+        "Gerekirse yeni akü değişimi",
+        "Gece ve hafta sonu dahil 7/24"
+      ],
       "sss": [
-        { "soru": "Akü takviyesi ne kadar sürer?", "cevap": "Ekip yanınıza ulaştıktan sonra takviye genellikle birkaç dakika içinde tamamlanır." },
-        { "soru": "Akü takviyesi aracıma zarar verir mi?", "cevap": "Doğru kutup bağlantısı ve uygun cihazla yapıldığında zarar vermez. Ekibimiz takviyeyi araç elektroniğine uygun şekilde yapar." },
-        { "soru": "Akünün değişmesi gerektiğini nasıl anlarım?", "cevap": "Sık sık takviye gerekiyorsa, akü 4–5 yaşını geçtiyse ya da sabahları marş zor basıyorsa akü ömrünü tamamlamış olabilir. Yerinde kontrol edip söylüyoruz." }
+        {
+          "soru": "Akü takviyesi ne kadar sürer?",
+          "cevap": "Ekip yanınıza ulaştıktan sonra takviye genellikle birkaç dakika içinde tamamlanır."
+        },
+        {
+          "soru": "Akü takviyesi aracıma zarar verir mi?",
+          "cevap": "Doğru kutup bağlantısı ve uygun cihazla yapıldığında zarar vermez. Ekibimiz takviyeyi araç elektroniğine uygun şekilde yapar."
+        },
+        {
+          "soru": "Akünün değişmesi gerektiğini nasıl anlarım?",
+          "cevap": "Sık sık takviye gerekiyorsa, akü 4–5 yaşını geçtiyse ya da sabahları marş zor basıyorsa akü ömrünü tamamlamış olabilir. Yerinde kontrol edip söylüyoruz."
+        }
       ]
     },
     "lastik": {
@@ -50,10 +77,21 @@
         "Otoyol ve çevre yolu gibi hızlı akan yollarda emniyet şeridine çekip dörtlüleri yakın, mümkünse araçtan inip bariyerin arkasında bekleyin. Ekibimiz geldiğinde gerekli güvenlik önlemlerini alarak değişimi yapar.",
         "Kilitli bijon kullanıyorsanız anahtarını hazır bulundurun; yoksa bize söyleyin, buna göre hazırlıklı gelelim."
       ],
-      "maddeler": ["Yerinde stepne takma", "Bijon ve basınç kontrolü", "Gerekirse lastikçiye taşıma", "Otoyolda güvenli müdahale"],
+      "maddeler": [
+        "Yerinde stepne takma",
+        "Bijon ve basınç kontrolü",
+        "Gerekirse lastikçiye taşıma",
+        "Otoyolda güvenli müdahale"
+      ],
       "sss": [
-        { "soru": "Stepnem yoksa ne olur?", "cevap": "Aracınızı çekiciyle en yakın açık lastikçiye ya da istediğiniz adrese taşıyoruz." },
-        { "soru": "Gece lastik değişimi yapıyor musunuz?", "cevap": "Evet, 7 gün 24 saat lastik yardımı veriyoruz." }
+        {
+          "soru": "Stepnem yoksa ne olur?",
+          "cevap": "Aracınızı çekiciyle en yakın açık lastikçiye ya da istediğiniz adrese taşıyoruz."
+        },
+        {
+          "soru": "Gece lastik değişimi yapıyor musunuz?",
+          "cevap": "Evet, 7 gün 24 saat lastik yardımı veriyoruz."
+        }
       ]
     },
     "kaza": {
@@ -67,10 +105,21 @@
         "Hareket edemeyen, tekerleği kırılmış, şarampole düşmüş ya da yan yatmış araçlarda vinç ve uygun ekipmanla aracı ek hasar vermeden kurtarıyoruz.",
         "Aracınızı yetkili servise, özel servise ya da belirlediğiniz adrese götürüyoruz. Teslim sırasında aracın durumunu sizinle birlikte kontrol ediyoruz."
       ],
-      "maddeler": ["Kazalı ve hareket edemeyen araç kurtarma", "Şarampol ve devrilme durumlarında müdahale", "Servise teslim", "İstediğiniz adrese taşıma"],
+      "maddeler": [
+        "Kazalı ve hareket edemeyen araç kurtarma",
+        "Şarampol ve devrilme durumlarında müdahale",
+        "Servise teslim",
+        "İstediğiniz adrese taşıma"
+      ],
       "sss": [
-        { "soru": "Kazalı aracımı hangi servise götürüyorsunuz?", "cevap": "Aracınızı yetkili servise, özel servise ya da istediğiniz herhangi bir adrese götürüyoruz. Tercih tamamen sizin." },
-        { "soru": "Kaza tutanağı tutulmadan aracı kaldırabilir misiniz?", "cevap": "Tutanak ya da resmi işlemler gerekiyorsa önce onların tamamlanması gerekir. Aracı, işlemler bittikten sonra kaldırıyoruz." }
+        {
+          "soru": "Kazalı aracımı hangi servise götürüyorsunuz?",
+          "cevap": "Aracınızı yetkili servise, özel servise ya da istediğiniz herhangi bir adrese götürüyoruz. Tercih tamamen sizin."
+        },
+        {
+          "soru": "Kaza tutanağı tutulmadan aracı kaldırabilir misiniz?",
+          "cevap": "Tutanak ya da resmi işlemler gerekiyorsa önce onların tamamlanması gerekir. Aracı, işlemler bittikten sonra kaldırıyoruz."
+        }
       ]
     },
     "transfer": {
@@ -84,10 +133,21 @@
         "Fiyat; mesafe, araç tipi ve aracın çalışır durumda olup olmadığına göre belirlenir. Teklifi önceden veriyor, alış ve teslim saatini sizinle birlikte planlıyoruz.",
         "Taşıma süresince sizi bilgilendiriyor, teslimde aracın durumunu birlikte kontrol ediyoruz."
       ],
-      "maddeler": ["Kapıdan kapıya taşıma", "Kayar kasa çekiciyle taşıma", "Önceden net fiyat", "Çalışmayan ve kazalı araçlar dahil"],
+      "maddeler": [
+        "Kapıdan kapıya taşıma",
+        "Kayar kasa çekiciyle taşıma",
+        "Önceden net fiyat",
+        "Çalışmayan ve kazalı araçlar dahil"
+      ],
       "sss": [
-        { "soru": "Şehirlerarası araç taşıma ne kadar sürer?", "cevap": "Mesafeye göre değişir. Alış ve teslim zamanını teklif verirken sizinle birlikte planlıyoruz." },
-        { "soru": "Aracın içinde eşya bırakabilir miyim?", "cevap": "Değerli eşyaları araçta bırakmamanızı öneririz. Özel bir durum varsa önceden bizimle konuşun." }
+        {
+          "soru": "Şehirlerarası araç taşıma ne kadar sürer?",
+          "cevap": "Mesafeye göre değişir. Alış ve teslim zamanını teklif verirken sizinle birlikte planlıyoruz."
+        },
+        {
+          "soru": "Aracın içinde eşya bırakabilir miyim?",
+          "cevap": "Değerli eşyaları araçta bırakmamanızı öneririz. Özel bir durum varsa önceden bizimle konuşun."
+        }
       ]
     },
     "yakit": {
@@ -101,177 +161,668 @@
         "Anahtar araçta kaldığında kapıyı araca zarar vermeden açmak için gerekli ekipmanla geliyoruz. Güvenlik gereği, aracın size ait olduğunu gösteren ruhsat ya da kimlik bilgisi isteyebiliriz.",
         "Sorun yerinde çözülemiyorsa aracınızı istediğiniz adrese taşıyoruz."
       ],
-      "maddeler": ["Yerinde yakıt getirme", "Hasarsız kapı açma desteği", "Benzinli ve dizel araçlar", "Gerekirse çekiciyle taşıma"],
+      "maddeler": [
+        "Yerinde yakıt getirme",
+        "Hasarsız kapı açma desteği",
+        "Benzinli ve dizel araçlar",
+        "Gerekirse çekiciyle taşıma"
+      ],
       "sss": [
-        { "soru": "Yakıt ücretini ayrıca mı ödüyorum?", "cevap": "Getirilen yakıtın bedeli ve hizmet ücreti size önceden bildirilir." },
-        { "soru": "Kapı açarken araca zarar gelir mi?", "cevap": "Kapı açma işlemi araca zarar vermeyecek ekipmanla yapılır. Bazı yeni model araçlarda yetkili servis gerekebilir; bunu önceden söylüyoruz." }
+        {
+          "soru": "Yakıt ücretini ayrıca mı ödüyorum?",
+          "cevap": "Getirilen yakıtın bedeli ve hizmet ücreti size önceden bildirilir."
+        },
+        {
+          "soru": "Kapı açarken araca zarar gelir mi?",
+          "cevap": "Kapı açma işlemi araca zarar vermeyecek ekipmanla yapılır. Bazı yeni model araçlarda yetkili servis gerekebilir; bunu önceden söylüyoruz."
+        }
       ]
     }
   },
-
   "ilceler": {
     "Çankaya": {
-      "mahalleler": ["Kızılay", "Bahçelievler", "Çayyolu", "Ümitköy", "Balgat", "Dikmen", "Oran", "Ayrancı"],
-      "yollar": ["Eskişehir Yolu", "Konya Yolu", "Atatürk Bulvarı", "Ankara Çevre Yolu"],
-      "komsular": ["Gölbaşı", "Mamak", "Yenimahalle", "Etimesgut"],
+      "mahalleler": [
+        "Kızılay",
+        "Bahçelievler",
+        "Çayyolu",
+        "Ümitköy",
+        "Balgat",
+        "Dikmen",
+        "Oran",
+        "Ayrancı"
+      ],
+      "yollar": [
+        "Eskişehir Yolu",
+        "Konya Yolu",
+        "Atatürk Bulvarı",
+        "Ankara Çevre Yolu"
+      ],
+      "komsular": [
+        "Gölbaşı",
+        "Mamak",
+        "Yenimahalle",
+        "Etimesgut"
+      ],
       "not": "Şehrin merkezi olan Çankaya'da yoğun trafik ve kapalı otoparklar en sık karşılaştığımız durumlardır; alçak tavanlı otoparklar için de çözüm sunuyoruz."
     },
     "Keçiören": {
-      "mahalleler": ["Etlik", "Kalaba", "Ovacık", "Bağlum", "Aktepe", "Subayevleri", "İncirli"],
-      "yollar": ["Fatih Sultan Mehmet Bulvarı", "Etlik Caddesi", "Ankara Çevre Yolu"],
-      "komsular": ["Altındağ", "Yenimahalle", "Pursaklar", "Kahramankazan"],
+      "mahalleler": [
+        "Etlik",
+        "Kalaba",
+        "Ovacık",
+        "Bağlum",
+        "Aktepe",
+        "Subayevleri",
+        "İncirli"
+      ],
+      "yollar": [
+        "Fatih Sultan Mehmet Bulvarı",
+        "Etlik Caddesi",
+        "Ankara Çevre Yolu"
+      ],
+      "komsular": [
+        "Altındağ",
+        "Yenimahalle",
+        "Pursaklar",
+        "Kahramankazan"
+      ],
       "not": "Keçiören'in yokuşlu ve dar sokaklarında kayar kasa çekicilerimizle aracınızı güvenle alıyoruz."
     },
     "Yenimahalle": {
-      "mahalleler": ["Batıkent", "Demetevler", "Şentepe", "Karşıyaka", "Ostim", "İvedik OSB"],
-      "yollar": ["İstanbul Yolu", "Ankara Çevre Yolu", "İvedik Caddesi"],
-      "komsular": ["Çankaya", "Keçiören", "Etimesgut", "Altındağ"],
+      "mahalleler": [
+        "Batıkent",
+        "Demetevler",
+        "Şentepe",
+        "Karşıyaka",
+        "Ostim",
+        "İvedik OSB"
+      ],
+      "yollar": [
+        "İstanbul Yolu",
+        "Ankara Çevre Yolu",
+        "İvedik Caddesi"
+      ],
+      "komsular": [
+        "Çankaya",
+        "Keçiören",
+        "Etimesgut",
+        "Altındağ"
+      ],
       "not": "Ostim ve İvedik sanayi bölgelerine yakınlığımız sayesinde aracınızı tamir için sanayiye de hızlıca ulaştırabiliyoruz."
     },
     "Mamak": {
-      "mahalleler": ["Abidinpaşa", "Tuzluçayır", "Kayaş", "Akdere", "Boğaziçi", "Natoyolu"],
-      "yollar": ["Samsun Yolu", "Natoyolu Caddesi", "Ankara Çevre Yolu"],
-      "komsular": ["Çankaya", "Altındağ", "Elmadağ"]
+      "mahalleler": [
+        "Abidinpaşa",
+        "Tuzluçayır",
+        "Kayaş",
+        "Akdere",
+        "Boğaziçi",
+        "Natoyolu"
+      ],
+      "yollar": [
+        "Samsun Yolu",
+        "Natoyolu Caddesi",
+        "Ankara Çevre Yolu"
+      ],
+      "komsular": [
+        "Çankaya",
+        "Altındağ",
+        "Elmadağ"
+      ]
     },
     "Etimesgut": {
-      "mahalleler": ["Eryaman", "Elvankent", "Bağlıca", "Yapracık", "Piyade", "Süvari"],
-      "yollar": ["Eskişehir Yolu bağlantıları", "Ankara Çevre Yolu", "İstanbul Yolu"],
-      "komsular": ["Yenimahalle", "Sincan", "Çankaya"]
+      "mahalleler": [
+        "Eryaman",
+        "Elvankent",
+        "Bağlıca",
+        "Yapracık",
+        "Piyade",
+        "Süvari"
+      ],
+      "yollar": [
+        "Eskişehir Yolu bağlantıları",
+        "Ankara Çevre Yolu",
+        "İstanbul Yolu"
+      ],
+      "komsular": [
+        "Yenimahalle",
+        "Sincan",
+        "Çankaya"
+      ]
     },
     "Sincan": {
-      "mahalleler": ["Yenikent", "Temelli", "Saraycık", "Pınarbaşı", "Sincan OSB"],
-      "yollar": ["Ankara–Ayaş Yolu", "Eskişehir Yolu (Temelli)", "Ankara Çevre Yolu"],
-      "komsular": ["Etimesgut", "Yenimahalle", "Kahramankazan", "Polatlı"],
+      "mahalleler": [
+        "Yenikent",
+        "Temelli",
+        "Saraycık",
+        "Pınarbaşı",
+        "Sincan OSB"
+      ],
+      "yollar": [
+        "Ankara–Ayaş Yolu",
+        "Eskişehir Yolu (Temelli)",
+        "Ankara Çevre Yolu"
+      ],
+      "komsular": [
+        "Etimesgut",
+        "Yenimahalle",
+        "Kahramankazan",
+        "Polatlı"
+      ],
       "not": "Sincan OSB ve Temelli tarafındaki iş araçları ve hafif ticari araçlar için de çekici hizmeti veriyoruz."
     },
     "Altındağ": {
-      "mahalleler": ["Ulus", "Siteler", "Aydınlıkevler", "Karapürçek", "Hacı Bayram"],
-      "yollar": ["Samsun Yolu", "Ankara Çevre Yolu"],
-      "komsular": ["Keçiören", "Mamak", "Çankaya", "Yenimahalle"]
+      "mahalleler": [
+        "Ulus",
+        "Siteler",
+        "Aydınlıkevler",
+        "Karapürçek",
+        "Hacı Bayram"
+      ],
+      "yollar": [
+        "Samsun Yolu",
+        "Ankara Çevre Yolu"
+      ],
+      "komsular": [
+        "Keçiören",
+        "Mamak",
+        "Çankaya",
+        "Yenimahalle"
+      ]
     },
     "Pursaklar": {
-      "mahalleler": ["Pursaklar merkez"],
-      "yollar": ["Esenboğa Havalimanı Yolu", "Ankara Çevre Yolu"],
-      "komsular": ["Keçiören", "Altındağ", "Çubuk", "Akyurt"],
+      "mahalleler": [
+        "Pursaklar merkez"
+      ],
+      "yollar": [
+        "Esenboğa Havalimanı Yolu",
+        "Ankara Çevre Yolu"
+      ],
+      "komsular": [
+        "Keçiören",
+        "Altındağ",
+        "Çubuk",
+        "Akyurt"
+      ],
       "not": "Esenboğa Havalimanı yolunda kalan araçlar için Pursaklar tarafından hızlı müdahale ediyoruz."
     },
     "Gölbaşı": {
-      "de": "Gölbaşı'nda", "den": "Gölbaşı'ndan",
-      "mahalleler": ["İncek", "Mogan Gölü çevresi", "Bahçelievler", "Karşıyaka"],
-      "yollar": ["Konya Yolu", "Ankara Çevre Yolu"],
-      "komsular": ["Çankaya", "Mamak"]
+      "de": "Gölbaşı'nda",
+      "den": "Gölbaşı'ndan",
+      "mahalleler": [
+        "İncek",
+        "Mogan Gölü çevresi",
+        "Bahçelievler",
+        "Karşıyaka"
+      ],
+      "yollar": [
+        "Konya Yolu",
+        "Ankara Çevre Yolu"
+      ],
+      "komsular": [
+        "Çankaya",
+        "Mamak"
+      ]
     },
     "Polatlı": {
-      "mahalleler": ["Polatlı merkez"],
-      "yollar": ["Ankara–Eskişehir Yolu (D200)"],
-      "komsular": ["Sincan", "Beypazarı"],
+      "mahalleler": [
+        "Polatlı merkez"
+      ],
+      "yollar": [
+        "Ankara–Eskişehir Yolu (D200)"
+      ],
+      "komsular": [
+        "Sincan",
+        "Beypazarı"
+      ],
       "not": "Ankara–Eskişehir yolunda Polatlı civarında kalan araçları şehir içine ya da istediğiniz şehre taşıyoruz."
     },
     "Kahramankazan": {
-      "mahalleler": ["Kahramankazan merkez"],
-      "yollar": ["Ankara–Kahramankazan Yolu"],
-      "komsular": ["Keçiören", "Yenimahalle", "Sincan"]
+      "mahalleler": [
+        "Kahramankazan merkez"
+      ],
+      "yollar": [
+        "Ankara–Kahramankazan Yolu"
+      ],
+      "komsular": [
+        "Keçiören",
+        "Yenimahalle",
+        "Sincan"
+      ]
     },
     "Elmadağ": {
-      "mahalleler": ["Elmadağ merkez", "Hasanoğlan"],
-      "yollar": ["Ankara–Kırıkkale Yolu", "Samsun Yolu"],
-      "komsular": ["Mamak"]
+      "mahalleler": [
+        "Elmadağ merkez",
+        "Hasanoğlan"
+      ],
+      "yollar": [
+        "Ankara–Kırıkkale Yolu",
+        "Samsun Yolu"
+      ],
+      "komsular": [
+        "Mamak"
+      ]
     },
     "Akyurt": {
-      "mahalleler": ["Akyurt merkez"],
-      "yollar": ["Esenboğa Havalimanı Yolu"],
-      "komsular": ["Pursaklar", "Çubuk"]
+      "mahalleler": [
+        "Akyurt merkez"
+      ],
+      "yollar": [
+        "Esenboğa Havalimanı Yolu"
+      ],
+      "komsular": [
+        "Pursaklar",
+        "Çubuk"
+      ]
     },
     "Çubuk": {
-      "mahalleler": ["Çubuk merkez"],
-      "yollar": ["Ankara–Çubuk Yolu"],
-      "komsular": ["Pursaklar", "Akyurt"]
+      "mahalleler": [
+        "Çubuk merkez"
+      ],
+      "yollar": [
+        "Ankara–Çubuk Yolu"
+      ],
+      "komsular": [
+        "Pursaklar",
+        "Akyurt"
+      ]
     },
     "Beypazarı": {
-      "de": "Beypazarı'nda", "den": "Beypazarı'ndan",
-      "mahalleler": ["Beypazarı merkez"],
-      "yollar": ["Ankara–Beypazarı Yolu"],
-      "komsular": ["Sincan", "Polatlı"],
+      "de": "Beypazarı'nda",
+      "den": "Beypazarı'ndan",
+      "mahalleler": [
+        "Beypazarı merkez"
+      ],
+      "yollar": [
+        "Ankara–Beypazarı Yolu"
+      ],
+      "komsular": [
+        "Sincan",
+        "Polatlı"
+      ],
       "not": "Şehir merkezine uzak olduğu için Beypazarı'nda varış süresi daha uzun olabilir; aradığınızda net süreyi söylüyoruz."
     },
     "Ayaş": {
-      "mahalleler": ["Ayaş merkez"],
-      "yollar": ["Ankara–Ayaş Yolu"],
-      "komsular": ["Sincan", "Beypazarı", "Güdül", "Polatlı"]
+      "mahalleler": [
+        "Ayaş merkez"
+      ],
+      "yollar": [
+        "Ankara–Ayaş Yolu"
+      ],
+      "komsular": [
+        "Sincan",
+        "Beypazarı",
+        "Güdül",
+        "Polatlı"
+      ]
     },
     "Bala": {
-      "mahalleler": ["Bala merkez"],
-      "yollar": ["Gölbaşı–Bala Yolu"],
-      "komsular": ["Gölbaşı", "Elmadağ", "Haymana", "Şereflikoçhisar"],
+      "mahalleler": [
+        "Bala merkez"
+      ],
+      "yollar": [
+        "Gölbaşı–Bala Yolu"
+      ],
+      "komsular": [
+        "Gölbaşı",
+        "Elmadağ",
+        "Haymana",
+        "Şereflikoçhisar"
+      ],
       "not": "Şehir merkezine uzak olduğu için Bala'da varış süresi daha uzun olabilir; aradığınızda net süreyi söylüyoruz."
     },
     "Çamlıdere": {
-      "mahalleler": ["Çamlıdere merkez"],
-      "yollar": ["Ankara–Çamlıdere Yolu"],
-      "komsular": ["Kızılcahamam", "Güdül"],
+      "mahalleler": [
+        "Çamlıdere merkez"
+      ],
+      "yollar": [
+        "Ankara–Çamlıdere Yolu"
+      ],
+      "komsular": [
+        "Kızılcahamam",
+        "Güdül"
+      ],
       "not": "Şehir merkezine uzak olduğu için Çamlıdere'de varış süresi daha uzun olabilir; aradığınızda net süreyi söylüyoruz."
     },
     "Evren": {
-      "mahalleler": ["Evren merkez"],
+      "mahalleler": [
+        "Evren merkez"
+      ],
       "yollar": [],
-      "komsular": ["Şereflikoçhisar", "Bala"],
+      "komsular": [
+        "Şereflikoçhisar",
+        "Bala"
+      ],
       "not": "Ankara'nın en uzak ilçelerinden biri olduğu için Evren'de varış süresi daha uzun olabilir; aradığınızda net süreyi ve fiyatı söylüyoruz."
     },
     "Güdül": {
-      "mahalleler": ["Güdül merkez"],
-      "yollar": ["Ankara–Güdül Yolu"],
-      "komsular": ["Ayaş", "Beypazarı", "Kızılcahamam", "Çamlıdere"],
+      "mahalleler": [
+        "Güdül merkez"
+      ],
+      "yollar": [
+        "Ankara–Güdül Yolu"
+      ],
+      "komsular": [
+        "Ayaş",
+        "Beypazarı",
+        "Kızılcahamam",
+        "Çamlıdere"
+      ],
       "not": "Şehir merkezine uzak olduğu için Güdül'de varış süresi daha uzun olabilir; aradığınızda net süreyi söylüyoruz."
     },
     "Haymana": {
-      "mahalleler": ["Haymana merkez"],
-      "yollar": ["Ankara–Haymana Yolu"],
-      "komsular": ["Gölbaşı", "Polatlı", "Bala"],
+      "mahalleler": [
+        "Haymana merkez"
+      ],
+      "yollar": [
+        "Ankara–Haymana Yolu"
+      ],
+      "komsular": [
+        "Gölbaşı",
+        "Polatlı",
+        "Bala"
+      ],
       "not": "Şehir merkezine uzak olduğu için Haymana'da varış süresi daha uzun olabilir; aradığınızda net süreyi söylüyoruz."
     },
     "Kalecik": {
-      "mahalleler": ["Kalecik merkez"],
-      "yollar": ["Ankara–Kalecik Yolu"],
-      "komsular": ["Çubuk", "Akyurt", "Elmadağ"],
+      "mahalleler": [
+        "Kalecik merkez"
+      ],
+      "yollar": [
+        "Ankara–Kalecik Yolu"
+      ],
+      "komsular": [
+        "Çubuk",
+        "Akyurt",
+        "Elmadağ"
+      ],
       "not": "Şehir merkezine uzak olduğu için Kalecik'te varış süresi daha uzun olabilir; aradığınızda net süreyi söylüyoruz."
     },
     "Kızılcahamam": {
-      "mahalleler": ["Kızılcahamam merkez"],
-      "yollar": ["Ankara–İstanbul Yolu (D750)"],
-      "komsular": ["Kahramankazan", "Çubuk", "Çamlıdere", "Güdül"],
+      "mahalleler": [
+        "Kızılcahamam merkez"
+      ],
+      "yollar": [
+        "Ankara–İstanbul Yolu (D750)"
+      ],
+      "komsular": [
+        "Kahramankazan",
+        "Çubuk",
+        "Çamlıdere",
+        "Güdül"
+      ],
       "not": "Ankara–İstanbul yolunda Kızılcahamam civarında kalan araçları şehir içine ya da istediğiniz şehre taşıyoruz."
     },
     "Nallıhan": {
-      "mahalleler": ["Nallıhan merkez"],
-      "yollar": ["Ankara–Nallıhan Yolu"],
-      "komsular": ["Beypazarı"],
+      "mahalleler": [
+        "Nallıhan merkez"
+      ],
+      "yollar": [
+        "Ankara–Nallıhan Yolu"
+      ],
+      "komsular": [
+        "Beypazarı"
+      ],
       "not": "Ankara'nın en uzak ilçelerinden biri olduğu için Nallıhan'da varış süresi daha uzun olabilir; aradığınızda net süreyi ve fiyatı söylüyoruz."
     },
     "Şereflikoçhisar": {
-      "mahalleler": ["Şereflikoçhisar merkez"],
-      "yollar": ["Ankara–Aksaray Yolu"],
-      "komsular": ["Bala", "Evren"],
+      "mahalleler": [
+        "Şereflikoçhisar merkez"
+      ],
+      "yollar": [
+        "Ankara–Aksaray Yolu"
+      ],
+      "komsular": [
+        "Bala",
+        "Evren"
+      ],
       "not": "Ankara'nın en uzak ilçelerinden biri olduğu için Şereflikoçhisar'da varış süresi daha uzun olabilir; aradığınızda net süreyi ve fiyatı söylüyoruz."
     }
   },
   "semtler": {
-    "Kızılay": { "ilce": "Çankaya", "yollar": ["Atatürk Bulvarı", "Gazi Mustafa Kemal Bulvarı", "Ziya Gökalp Caddesi"], "not": "Kızılay'ın yoğun trafiğinde ve otopark sorunu olan sokaklarında arızalanan araçları kısa sürede yoldan alıyoruz; dar sokaklara uygun kayar kasa çekicilerle çalışıyoruz.", "yakin": ["Bahçelievler", "Dikmen", "Ulus", "Balgat"] },
-    "Balgat": { "ilce": "Çankaya", "yollar": ["Mevlana Bulvarı (Konya Yolu)", "Ceyhun Atuf Kansu Caddesi"], "not": "Balgat ve Çukurambar çevresindeki iş merkezlerinin otoparklarında çalışmayan araçlar için de geliyoruz; kapalı otoparklara uygun ekipmanla müdahale ediyoruz.", "yakin": ["Kızılay", "Dikmen", "Bahçelievler", "Çayyolu"] },
-    "Çayyolu": { "ilce": "Çankaya", "de": "Çayyolu'nda", "den": "Çayyolu'ndan", "yollar": ["Eskişehir Yolu", "Turgut Özal Bulvarı", "Alacaatlı Yolu"], "not": "Eskişehir Yolu'nun Çayyolu kesiminde, Koru ve Yaşamkent tarafında yolda kalan sürücülere hızlı ulaşıyoruz.", "yakin": ["Ümitköy", "Eryaman", "Balgat"] },
-    "Ümitköy": { "ilce": "Çankaya", "yollar": ["Eskişehir Yolu", "Turgut Özal Bulvarı"], "not": "Ümitköy, Beysukent ve Konutkent çevresinde site otoparklarında çalışmayan araçlar için akü takviyesi ve çekici hizmeti veriyoruz.", "yakin": ["Çayyolu", "Eryaman", "Elvankent"] },
-    "Dikmen": { "ilce": "Çankaya", "yollar": ["Dikmen Caddesi", "Dikmen Vadisi", "Turan Güneş Bulvarı"], "not": "Dikmen'in yokuşlu ve dar sokaklarında aracı çekiciye güvenle almak için gerektiğinde vinçli ekipman kullanıyoruz.", "yakin": ["Kızılay", "Balgat", "Bahçelievler"] },
-    "Bahçelievler": { "ilce": "Çankaya", "yollar": ["Aşkabat Caddesi", "Azerbaycan Caddesi", "Mevlana Bulvarı"], "not": "Bahçelievler ve Emek'te park halindeyken çalışmayan araçlar için çoğu zaman yerinde akü takviyesi yeterli oluyor; olmazsa aracı istediğiniz servise götürüyoruz.", "yakin": ["Kızılay", "Balgat", "Dikmen"] },
-    "Batıkent": { "ilce": "Yenimahalle", "yollar": ["İstanbul Yolu", "Batıkent Bulvarı", "Fatih Sultan Mehmet Bulvarı"], "not": "Batıkent ve çevresinde, İstanbul Yolu bağlantısında kalan araçlara hızlı ulaşıyoruz.", "yakin": ["Ostim", "İvedik", "Demetevler", "Eryaman"] },
-    "Ostim": { "ilce": "Yenimahalle", "yollar": ["Ostim Organize Sanayi", "İstanbul Yolu", "Ankara Çevre Yolu"], "not": "Ostim'deki sanayi sitelerine ve servislere araç taşıma işlerini sık yapıyoruz; aracınızı Ostim'deki ustanıza doğrudan teslim edebiliriz.", "yakin": ["İvedik", "Batıkent", "Demetevler"] },
-    "Demetevler": { "ilce": "Yenimahalle", "yollar": ["İvedik Caddesi", "Ankara Çevre Yolu", "Vatan Caddesi"], "not": "Demetevler ve Yenimahalle merkezde çalışmayan, lastiği patlayan ya da kaza yapan araçlara 7/24 müdahale ediyoruz.", "yakin": ["İvedik", "Ostim", "Batıkent", "Etlik"] },
-    "İvedik": { "ilce": "Yenimahalle", "yollar": ["İvedik Organize Sanayi", "Ankara Çevre Yolu", "İvedik Caddesi"], "not": "İvedik OSB ve çevresindeki servis ve yedek parçacılara araç taşıyor, sanayi bölgesinde arızalanan araçları alıyoruz.", "yakin": ["Ostim", "Demetevler", "Batıkent"] },
-    "Eryaman": { "ilce": "Etimesgut", "yollar": ["Eryaman Bulvarı", "Ankara–Sincan Yolu", "Ankara Çevre Yolu"], "not": "Eryaman ve Etimesgut genelinde gece geç saatlerde de çekici ve akü takviyesi hizmeti veriyoruz.", "yakin": ["Elvankent", "Batıkent", "Ümitköy", "Çayyolu"] },
-    "Elvankent": { "ilce": "Etimesgut", "yollar": ["Ankara–Sincan Yolu", "Ankara Çevre Yolu"], "not": "Elvankent ve Etimesgut tarafında yolda kalan araçları istediğiniz servise ya da adrese taşıyoruz.", "yakin": ["Eryaman", "Ümitköy", "Batıkent"] },
-    "Etlik": { "ilce": "Keçiören", "yollar": ["Yunus Emre Caddesi", "Etlik Caddesi", "Ankara Çevre Yolu"], "not": "Etlik ve Keçiören'in yoğun caddelerinde arızalanan araçları trafiği aksatmadan yoldan alıyoruz.", "yakin": ["Demetevler", "Ulus", "Siteler"] },
-    "Siteler": { "ilce": "Altındağ", "yollar": ["Siteler Sanayi", "Samsun Yolu", "Ankara Çevre Yolu"], "not": "Siteler'deki atölye ve servislere araç taşıma, Samsun Yolu üzerinde kalan araçlara yol yardım hizmeti veriyoruz.", "yakin": ["İskitler", "Ulus", "Abidinpaşa"] },
-    "İskitler": { "ilce": "Altındağ", "yollar": ["İskitler Caddesi", "Hipodrom Caddesi", "Ankara Çevre Yolu"], "not": "İskitler sanayi bölgesindeki ustalara aracınızı doğrudan teslim edebiliyor, bölgede çalışmayan araçlara yerinde müdahale ediyoruz.", "yakin": ["Ulus", "Siteler", "Etlik"] },
-    "Ulus": { "ilce": "Altındağ", "yollar": ["Atatürk Bulvarı", "Hipodrom Caddesi", "Talatpaşa Bulvarı"], "not": "Ulus ve tarihi çarşı çevresinin dar sokaklarında çalışmayan araçlara uygun ekipmanla ulaşıyoruz.", "yakin": ["Kızılay", "İskitler", "Etlik", "Siteler"] },
-    "Abidinpaşa": { "ilce": "Mamak", "yollar": ["Abidinpaşa Caddesi", "Samsun Yolu", "Ankara Çevre Yolu"], "not": "Abidinpaşa ve Mamak genelinde yokuşlu sokaklarda kalan araçları güvenle çekiciye alıyoruz.", "yakin": ["Siteler", "Ulus", "Kızılay"] }
+    "Kızılay": {
+      "ilce": "Çankaya",
+      "yollar": [
+        "Atatürk Bulvarı",
+        "Gazi Mustafa Kemal Bulvarı",
+        "Ziya Gökalp Caddesi"
+      ],
+      "not": "Kızılay'ın yoğun trafiğinde ve otopark sorunu olan sokaklarında arızalanan araçları kısa sürede yoldan alıyoruz; dar sokaklara uygun kayar kasa çekicilerle çalışıyoruz.",
+      "yakin": [
+        "Bahçelievler",
+        "Dikmen",
+        "Ulus",
+        "Balgat"
+      ]
+    },
+    "Balgat": {
+      "ilce": "Çankaya",
+      "yollar": [
+        "Mevlana Bulvarı (Konya Yolu)",
+        "Ceyhun Atuf Kansu Caddesi"
+      ],
+      "not": "Balgat ve Çukurambar çevresindeki iş merkezlerinin otoparklarında çalışmayan araçlar için de geliyoruz; kapalı otoparklara uygun ekipmanla müdahale ediyoruz.",
+      "yakin": [
+        "Kızılay",
+        "Dikmen",
+        "Bahçelievler",
+        "Çayyolu"
+      ]
+    },
+    "Çayyolu": {
+      "ilce": "Çankaya",
+      "de": "Çayyolu'nda",
+      "den": "Çayyolu'ndan",
+      "yollar": [
+        "Eskişehir Yolu",
+        "Turgut Özal Bulvarı",
+        "Alacaatlı Yolu"
+      ],
+      "not": "Eskişehir Yolu'nun Çayyolu kesiminde, Koru ve Yaşamkent tarafında yolda kalan sürücülere hızlı ulaşıyoruz.",
+      "yakin": [
+        "Ümitköy",
+        "Eryaman",
+        "Balgat"
+      ]
+    },
+    "Ümitköy": {
+      "ilce": "Çankaya",
+      "yollar": [
+        "Eskişehir Yolu",
+        "Turgut Özal Bulvarı"
+      ],
+      "not": "Ümitköy, Beysukent ve Konutkent çevresinde site otoparklarında çalışmayan araçlar için akü takviyesi ve çekici hizmeti veriyoruz.",
+      "yakin": [
+        "Çayyolu",
+        "Eryaman",
+        "Elvankent"
+      ]
+    },
+    "Dikmen": {
+      "ilce": "Çankaya",
+      "yollar": [
+        "Dikmen Caddesi",
+        "Dikmen Vadisi",
+        "Turan Güneş Bulvarı"
+      ],
+      "not": "Dikmen'in yokuşlu ve dar sokaklarında aracı çekiciye güvenle almak için gerektiğinde vinçli ekipman kullanıyoruz.",
+      "yakin": [
+        "Kızılay",
+        "Balgat",
+        "Bahçelievler"
+      ]
+    },
+    "Bahçelievler": {
+      "ilce": "Çankaya",
+      "yollar": [
+        "Aşkabat Caddesi",
+        "Azerbaycan Caddesi",
+        "Mevlana Bulvarı"
+      ],
+      "not": "Bahçelievler ve Emek'te park halindeyken çalışmayan araçlar için çoğu zaman yerinde akü takviyesi yeterli oluyor; olmazsa aracı istediğiniz servise götürüyoruz.",
+      "yakin": [
+        "Kızılay",
+        "Balgat",
+        "Dikmen"
+      ]
+    },
+    "Batıkent": {
+      "ilce": "Yenimahalle",
+      "yollar": [
+        "İstanbul Yolu",
+        "Batıkent Bulvarı",
+        "Fatih Sultan Mehmet Bulvarı"
+      ],
+      "not": "Batıkent ve çevresinde, İstanbul Yolu bağlantısında kalan araçlara hızlı ulaşıyoruz.",
+      "yakin": [
+        "Ostim",
+        "İvedik",
+        "Demetevler",
+        "Eryaman"
+      ]
+    },
+    "Ostim": {
+      "ilce": "Yenimahalle",
+      "yollar": [
+        "Ostim Organize Sanayi",
+        "İstanbul Yolu",
+        "Ankara Çevre Yolu"
+      ],
+      "not": "Ostim'deki sanayi sitelerine ve servislere araç taşıma işlerini sık yapıyoruz; aracınızı Ostim'deki ustanıza doğrudan teslim edebiliriz.",
+      "yakin": [
+        "İvedik",
+        "Batıkent",
+        "Demetevler"
+      ]
+    },
+    "Demetevler": {
+      "ilce": "Yenimahalle",
+      "yollar": [
+        "İvedik Caddesi",
+        "Ankara Çevre Yolu",
+        "Vatan Caddesi"
+      ],
+      "not": "Demetevler ve Yenimahalle merkezde çalışmayan, lastiği patlayan ya da kaza yapan araçlara 7/24 müdahale ediyoruz.",
+      "yakin": [
+        "İvedik",
+        "Ostim",
+        "Batıkent",
+        "Etlik"
+      ]
+    },
+    "İvedik": {
+      "ilce": "Yenimahalle",
+      "yollar": [
+        "İvedik Organize Sanayi",
+        "Ankara Çevre Yolu",
+        "İvedik Caddesi"
+      ],
+      "not": "İvedik OSB ve çevresindeki servis ve yedek parçacılara araç taşıyor, sanayi bölgesinde arızalanan araçları alıyoruz.",
+      "yakin": [
+        "Ostim",
+        "Demetevler",
+        "Batıkent"
+      ]
+    },
+    "Eryaman": {
+      "ilce": "Etimesgut",
+      "yollar": [
+        "Eryaman Bulvarı",
+        "Ankara–Sincan Yolu",
+        "Ankara Çevre Yolu"
+      ],
+      "not": "Eryaman ve Etimesgut genelinde gece geç saatlerde de çekici ve akü takviyesi hizmeti veriyoruz.",
+      "yakin": [
+        "Elvankent",
+        "Batıkent",
+        "Ümitköy",
+        "Çayyolu"
+      ]
+    },
+    "Elvankent": {
+      "ilce": "Etimesgut",
+      "yollar": [
+        "Ankara–Sincan Yolu",
+        "Ankara Çevre Yolu"
+      ],
+      "not": "Elvankent ve Etimesgut tarafında yolda kalan araçları istediğiniz servise ya da adrese taşıyoruz.",
+      "yakin": [
+        "Eryaman",
+        "Ümitköy",
+        "Batıkent"
+      ]
+    },
+    "Etlik": {
+      "ilce": "Keçiören",
+      "yollar": [
+        "Yunus Emre Caddesi",
+        "Etlik Caddesi",
+        "Ankara Çevre Yolu"
+      ],
+      "not": "Etlik ve Keçiören'in yoğun caddelerinde arızalanan araçları trafiği aksatmadan yoldan alıyoruz.",
+      "yakin": [
+        "Demetevler",
+        "Ulus",
+        "Siteler"
+      ]
+    },
+    "Siteler": {
+      "ilce": "Altındağ",
+      "yollar": [
+        "Siteler Sanayi",
+        "Samsun Yolu",
+        "Ankara Çevre Yolu"
+      ],
+      "not": "Siteler'deki atölye ve servislere araç taşıma, Samsun Yolu üzerinde kalan araçlara yol yardım hizmeti veriyoruz.",
+      "yakin": [
+        "İskitler",
+        "Ulus",
+        "Abidinpaşa"
+      ]
+    },
+    "İskitler": {
+      "ilce": "Altındağ",
+      "yollar": [
+        "İskitler Caddesi",
+        "Hipodrom Caddesi",
+        "Ankara Çevre Yolu"
+      ],
+      "not": "İskitler sanayi bölgesindeki ustalara aracınızı doğrudan teslim edebiliyor, bölgede çalışmayan araçlara yerinde müdahale ediyoruz.",
+      "yakin": [
+        "Ulus",
+        "Siteler",
+        "Etlik"
+      ]
+    },
+    "Ulus": {
+      "ilce": "Altındağ",
+      "yollar": [
+        "Atatürk Bulvarı",
+        "Hipodrom Caddesi",
+        "Talatpaşa Bulvarı"
+      ],
+      "not": "Ulus ve tarihi çarşı çevresinin dar sokaklarında çalışmayan araçlara uygun ekipmanla ulaşıyoruz.",
+      "yakin": [
+        "Kızılay",
+        "İskitler",
+        "Etlik",
+        "Siteler"
+      ]
+    },
+    "Abidinpaşa": {
+      "ilce": "Mamak",
+      "yollar": [
+        "Abidinpaşa Caddesi",
+        "Samsun Yolu",
+        "Ankara Çevre Yolu"
+      ],
+      "not": "Abidinpaşa ve Mamak genelinde yokuşlu sokaklarda kalan araçları güvenle çekiciye alıyoruz.",
+      "yakin": [
+        "Siteler",
+        "Ulus",
+        "Kızılay"
+      ]
+    }
   },
   "fiyat": {
     "title": "Ankara Çekici Fiyatları 2026 – Ücret Neye Göre Belirlenir?",
@@ -279,67 +830,485 @@
     "h1": "Ankara Çekici Fiyatları",
     "giris": "Çekici ücreti her iş için aynı değildir. Aşağıda Ankara'da çekici fiyatını belirleyen etkenleri açıkça anlattık. Bizi aradığınızda bu bilgilere göre net fiyatı yola çıkmadan önce söylüyoruz.",
     "etkenler": [
-      { "baslik": "Mesafe", "metin": "Aracın alındığı nokta ile götürüleceği adres arasındaki mesafe fiyatın en büyük belirleyicisidir. Şehir içi kısa bir taşıma ile şehirlerarası taşımanın ücreti farklıdır." },
-      { "baslik": "Araç tipi", "metin": "Otomobil, SUV, hafif ticari araç, motosiklet ya da klasik araç; her biri farklı ekipman ve özen gerektirir. Aracın ağırlığı ve yüksekliği ücreti etkiler." },
-      { "baslik": "Aracın durumu", "metin": "Tekerlekleri dönen bir aracı çekiciye almak kolaydır. Kaza yapmış, şarampole düşmüş ya da tekerleği kilitli araçlar vinç ve ek ekipman gerektirebilir." },
-      { "baslik": "Konum ve erişim", "metin": "Otoyol, kapalı otopark, dar sokak ya da şehir dışı bir nokta; aracın bulunduğu yere ulaşmanın zorluğu süreyi ve ücreti etkileyebilir." },
-      { "baslik": "Hizmetin türü", "metin": "Her arıza çekici gerektirmez. Akü takviyesi, lastik değişimi ya da yakıt desteği gibi yerinde çözülen işler, çekiciyle taşımaya göre genellikle daha uygundur." }
+      {
+        "baslik": "Mesafe",
+        "metin": "Aracın alındığı nokta ile götürüleceği adres arasındaki mesafe fiyatın en büyük belirleyicisidir. Şehir içi kısa bir taşıma ile şehirlerarası taşımanın ücreti farklıdır."
+      },
+      {
+        "baslik": "Araç tipi",
+        "metin": "Otomobil, SUV, hafif ticari araç, motosiklet ya da klasik araç; her biri farklı ekipman ve özen gerektirir. Aracın ağırlığı ve yüksekliği ücreti etkiler."
+      },
+      {
+        "baslik": "Aracın durumu",
+        "metin": "Tekerlekleri dönen bir aracı çekiciye almak kolaydır. Kaza yapmış, şarampole düşmüş ya da tekerleği kilitli araçlar vinç ve ek ekipman gerektirebilir."
+      },
+      {
+        "baslik": "Konum ve erişim",
+        "metin": "Otoyol, kapalı otopark, dar sokak ya da şehir dışı bir nokta; aracın bulunduğu yere ulaşmanın zorluğu süreyi ve ücreti etkileyebilir."
+      },
+      {
+        "baslik": "Hizmetin türü",
+        "metin": "Her arıza çekici gerektirmez. Akü takviyesi, lastik değişimi ya da yakıt desteği gibi yerinde çözülen işler, çekiciyle taşımaya göre genellikle daha uygundur."
+      }
     ],
     "metin": [
       "Bizi aradığınızda aracın nerede olduğunu, nereye götürüleceğini ve aracın durumunu soruyoruz. Bu bilgilerle ücreti telefonda net olarak söylüyoruz; onayınız olmadan yola çıkmıyoruz.",
       "Söylenen fiyatın üzerine sonradan ek ücret eklemiyoruz. Nakit, kredi kartı veya havale/EFT ile ödeme yapabilirsiniz."
     ],
     "sss": [
-      { "soru": "Ankara'da çekici ücreti ne kadar?", "cevap": "Ücret mesafe, araç tipi ve aracın durumuna göre değişir. Konumunuzu ve aracın götürüleceği yeri söylediğinizde net fiyatı hemen bildiriyoruz." },
-      { "soru": "Fiyatı yola çıkmadan öğrenebilir miyim?", "cevap": "Evet. Fiyatı telefonda ya da WhatsApp'ta yola çıkmadan önce söylüyoruz; onayınızdan sonra ekip yönlendirilir." },
-      { "soru": "Gece çekici çağırmak daha mı pahalı?", "cevap": "Fiyatı aradığınız anda net olarak söylüyoruz; gece ya da gündüz fark etmeksizin sonradan ek ücret çıkmaz." },
-      { "soru": "Sonradan ek ücret çıkar mı?", "cevap": "Hayır. Telefonda söylenen fiyat geçerlidir; gizli ücret yoktur." },
-      { "soru": "Kartla ödeme yapabilir miyim?", "cevap": "Evet. Nakit, kredi kartı veya havale/EFT ile ödeme yapabilirsiniz." }
+      {
+        "soru": "Ankara'da çekici ücreti ne kadar?",
+        "cevap": "Ücret mesafe, araç tipi ve aracın durumuna göre değişir. Konumunuzu ve aracın götürüleceği yeri söylediğinizde net fiyatı hemen bildiriyoruz."
+      },
+      {
+        "soru": "Fiyatı yola çıkmadan öğrenebilir miyim?",
+        "cevap": "Evet. Fiyatı telefonda ya da WhatsApp'ta yola çıkmadan önce söylüyoruz; onayınızdan sonra ekip yönlendirilir."
+      },
+      {
+        "soru": "Gece çekici çağırmak daha mı pahalı?",
+        "cevap": "Fiyatı aradığınız anda net olarak söylüyoruz; gece ya da gündüz fark etmeksizin sonradan ek ücret çıkmaz."
+      },
+      {
+        "soru": "Sonradan ek ücret çıkar mı?",
+        "cevap": "Hayır. Telefonda söylenen fiyat geçerlidir; gizli ücret yoktur."
+      },
+      {
+        "soru": "Kartla ödeme yapabilir miyim?",
+        "cevap": "Evet. Nakit, kredi kartı veya havale/EFT ile ödeme yapabilirsiniz."
+      }
     ]
   },
   "blog": [
     {
       "slug": "yolda-kalinca-ne-yapilir",
+      "hizmet": "cekici",
       "title": "Yolda Kalınca Ne Yapılır? Adım Adım Güvenli Bekleme Rehberi",
       "description": "Aracınız yolda arızalandığında ilk ne yapmalısınız? Güvenli yere çekme, dörtlüler, reflektör ve çekici çağırma adımları.",
       "date": "2026-12-02",
       "ozet": "Aracınız yolda durduğunda panik yapmadan uygulayacağınız adımlar.",
       "bolumler": [
-        { "baslik": "1. Aracı güvenli bir yere çekin", "paragraflar": ["Araç hâlâ hareket edebiliyorsa sağ şeride, emniyet şeridine ya da cep alanına çekin. Viraj, köprü ve tünel girişlerinde durmamaya çalışın; buralarda arkadan gelenler sizi geç fark eder."] },
-        { "baslik": "2. Dörtlüleri yakın, reflektörü koyun", "paragraflar": ["Dörtlü flaşörleri hemen yakın. Şehir içinde aracın 30 metre, otoyolda yaklaşık 100 metre gerisine reflektör (üçgen) yerleştirin. Gece ise yansıtıcı yelek giymeniz görünürlüğünüzü çok artırır."] },
-        { "baslik": "3. Araçtan güvenli tarafa inin", "paragraflar": ["Otoyolda ya da hızlı akan bir yolda araç içinde beklemeyin. Yolcularla birlikte sağ taraftan inip bariyerin arkasında, yoldan uzak bir noktada bekleyin."] },
-        { "baslik": "4. Konumunuzu net belirleyin", "paragraflar": ["Çekici çağırırken yol adı, gidiş yönü, yakındaki bir tabela ya da kilometre levhası çok işe yarar. Telefonunuzdan konumunuzu WhatsApp ile göndermek en hızlı yoldur."] },
-        { "baslik": "5. Çekici çağırın", "paragraflar": ["Aradığınızda aracın markasını, sorunun ne olduğunu ve nereye götürülmesini istediğinizi söyleyin. Böylece doğru ekipmanla gelinir ve fiyat baştan netleşir. Ankara'da TYG Oto Kurtarma'ya 7/24 ulaşabilirsiniz."] }
+        {
+          "baslik": "1. Aracı güvenli bir yere çekin",
+          "paragraflar": [
+            "Araç hâlâ hareket edebiliyorsa sağ şeride, emniyet şeridine ya da cep alanına çekin. Viraj, köprü ve tünel girişlerinde durmamaya çalışın; buralarda arkadan gelenler sizi geç fark eder."
+          ]
+        },
+        {
+          "baslik": "2. Dörtlüleri yakın, reflektörü koyun",
+          "paragraflar": [
+            "Dörtlü flaşörleri hemen yakın. Şehir içinde aracın 30 metre, otoyolda yaklaşık 100 metre gerisine reflektör (üçgen) yerleştirin. Gece ise yansıtıcı yelek giymeniz görünürlüğünüzü çok artırır."
+          ]
+        },
+        {
+          "baslik": "3. Araçtan güvenli tarafa inin",
+          "paragraflar": [
+            "Otoyolda ya da hızlı akan bir yolda araç içinde beklemeyin. Yolcularla birlikte sağ taraftan inip bariyerin arkasında, yoldan uzak bir noktada bekleyin."
+          ]
+        },
+        {
+          "baslik": "4. Konumunuzu net belirleyin",
+          "paragraflar": [
+            "Çekici çağırırken yol adı, gidiş yönü, yakındaki bir tabela ya da kilometre levhası çok işe yarar. Telefonunuzdan konumunuzu WhatsApp ile göndermek en hızlı yoldur."
+          ]
+        },
+        {
+          "baslik": "5. Çekici çağırın",
+          "paragraflar": [
+            "Aradığınızda aracın markasını, sorunun ne olduğunu ve nereye götürülmesini istediğinizi söyleyin. Böylece doğru ekipmanla gelinir ve fiyat baştan netleşir. Ankara'da TYG Oto Kurtarma'ya 7/24 ulaşabilirsiniz."
+          ]
+        }
       ]
     },
     {
       "slug": "aku-bitince-ne-yapilir",
+      "hizmet": "aku",
       "title": "Akü Bitince Ne Yapılır? Akü Takviyesi ve Belirtiler",
       "description": "Araç çalışmıyor, marş basmıyor mu? Akünün bittiğini nasıl anlarsınız, takviye nasıl yapılır, ne zaman akü değişimi gerekir?",
       "date": "2026-12-02",
       "ozet": "Akü bittiğinde ne yapmalı, takviye mi yoksa değişim mi gerekir?",
       "bolumler": [
-        { "baslik": "Akünün bittiğini nasıl anlarsınız?", "paragraflar": ["Marşa bastığınızda motor çok yavaş dönüyor ya da hiç dönmüyorsa, gösterge ışıkları sönük yanıyorsa ve tık tık sesi geliyorsa sorun büyük ihtimalle aküdedir. Özellikle Ankara'nın soğuk kış sabahlarında aküler daha çabuk zayıflar."] },
-        { "baslik": "Akü neden biter?", "paragraflar": ["Farların ya da iç lambanın açık unutulması, aracın uzun süre çalıştırılmaması, soğuk hava ve akünün ömrünü doldurması en sık sebeplerdir. Ortalama bir akü 3–5 yıl dayanır."] },
-        { "baslik": "Takviye nasıl yapılır?", "paragraflar": ["Takviye kablosuyla başka bir araçtan ya da takviye cihazıyla aküye geçici güç verilir. Kutupları yanlış bağlamak elektronik aksama zarar verebilir; emin değilseniz uzman yardımı alın.", "Takviye sonrası motoru bir süre çalışır halde bırakın ki akü şarj olsun. Araç tekrar çalışmıyorsa akü ya da şarj sistemi kontrol edilmelidir."] },
-        { "baslik": "Ne zaman akü değişimi gerekir?", "paragraflar": ["Takviyeden sonra kısa süre içinde akü yine bitiyorsa, akü şişmişse ya da yaşı 4–5 yılı geçtiyse değişim gerekebilir. Bu durumda aracınızı servise ya da akücüye taşıyabiliriz."] },
-        { "baslik": "Ankara'da akü takviyesi", "paragraflar": ["TYG Oto Kurtarma olarak Ankara'nın tüm ilçelerinde olay yerinde akü takviyesi yapıyoruz. Araç yine de çalışmazsa aynı ekip aracınızı istediğiniz servise götürür."] }
+        {
+          "baslik": "Akünün bittiğini nasıl anlarsınız?",
+          "paragraflar": [
+            "Marşa bastığınızda motor çok yavaş dönüyor ya da hiç dönmüyorsa, gösterge ışıkları sönük yanıyorsa ve tık tık sesi geliyorsa sorun büyük ihtimalle aküdedir. Özellikle Ankara'nın soğuk kış sabahlarında aküler daha çabuk zayıflar."
+          ]
+        },
+        {
+          "baslik": "Akü neden biter?",
+          "paragraflar": [
+            "Farların ya da iç lambanın açık unutulması, aracın uzun süre çalıştırılmaması, soğuk hava ve akünün ömrünü doldurması en sık sebeplerdir. Ortalama bir akü 3–5 yıl dayanır."
+          ]
+        },
+        {
+          "baslik": "Takviye nasıl yapılır?",
+          "paragraflar": [
+            "Takviye kablosuyla başka bir araçtan ya da takviye cihazıyla aküye geçici güç verilir. Kutupları yanlış bağlamak elektronik aksama zarar verebilir; emin değilseniz uzman yardımı alın.",
+            "Takviye sonrası motoru bir süre çalışır halde bırakın ki akü şarj olsun. Araç tekrar çalışmıyorsa akü ya da şarj sistemi kontrol edilmelidir."
+          ]
+        },
+        {
+          "baslik": "Ne zaman akü değişimi gerekir?",
+          "paragraflar": [
+            "Takviyeden sonra kısa süre içinde akü yine bitiyorsa, akü şişmişse ya da yaşı 4–5 yılı geçtiyse değişim gerekebilir. Bu durumda aracınızı servise ya da akücüye taşıyabiliriz."
+          ]
+        },
+        {
+          "baslik": "Ankara'da akü takviyesi",
+          "paragraflar": [
+            "TYG Oto Kurtarma olarak Ankara'nın tüm ilçelerinde olay yerinde akü takviyesi yapıyoruz. Araç yine de çalışmazsa aynı ekip aracınızı istediğiniz servise götürür."
+          ]
+        }
       ]
     },
     {
       "slug": "cekici-cagirirken-bilinmesi-gerekenler",
+      "hizmet": "cekici",
       "title": "Çekici Çağırırken Bilinmesi Gerekenler: 7 Pratik İpucu",
       "description": "Çekici çağırmadan önce nelere dikkat etmelisiniz? Fiyatı baştan öğrenme, doğru bilgi verme, araçtan eşyaları alma ve teslim kontrolü.",
       "date": "2026-12-02",
       "ozet": "Doğru çekiciyi çağırmak ve sürprizlerle karşılaşmamak için bilmeniz gerekenler.",
       "bolumler": [
-        { "baslik": "1. Fiyatı baştan sorun", "paragraflar": ["Güvenilir bir firma fiyatı yola çıkmadan önce söyler. Telefonda net fiyat alamıyorsanız sonradan sürprizle karşılaşabilirsiniz."] },
-        { "baslik": "2. Doğru ve eksiksiz bilgi verin", "paragraflar": ["Aracın markası ve tipi, sorunun ne olduğu, aracın tam konumu ve nereye götürüleceği; bu bilgiler doğru ekipmanın gelmesini ve fiyatın net olmasını sağlar."] },
-        { "baslik": "3. Kayar kasa çekici tercih edin", "paragraflar": ["Kayar kasa çekicide araç tamamen platformun üzerinde taşınır; şanzıman ve tekerlekler yorulmaz. Otomatik vites ve 4x4 araçlar için özellikle önemlidir."] },
-        { "baslik": "4. Varış süresini öğrenin", "paragraflar": ["Ekibin yaklaşık ne zaman geleceğini sorun. Böylece beklerken güvenli bir yerde durabilir, gerekirse işinize haber verebilirsiniz."] },
-        { "baslik": "5. Değerli eşyalarınızı alın", "paragraflar": ["Araç taşınmadan önce cüzdan, evrak, elektronik cihaz gibi eşyalarınızı yanınıza alın. Aracın ruhsatını ve anahtarını teslim edeceğiniz kişiyle netleştirin."] },
-        { "baslik": "6. Aracın durumunu fotoğraflayın", "paragraflar": ["Yüklemeden önce aracın dört bir yanının fotoğrafını çekmek, teslimde her şeyin aynı olduğunu kontrol etmenizi kolaylaştırır."] },
-        { "baslik": "7. Teslim adresini netleştirin", "paragraflar": ["Aracın servise mi, eve mi yoksa başka bir şehre mi gideceğini baştan söyleyin; servis kapalıysa nereye bırakılacağını konuşun."] }
+        {
+          "baslik": "1. Fiyatı baştan sorun",
+          "paragraflar": [
+            "Güvenilir bir firma fiyatı yola çıkmadan önce söyler. Telefonda net fiyat alamıyorsanız sonradan sürprizle karşılaşabilirsiniz."
+          ]
+        },
+        {
+          "baslik": "2. Doğru ve eksiksiz bilgi verin",
+          "paragraflar": [
+            "Aracın markası ve tipi, sorunun ne olduğu, aracın tam konumu ve nereye götürüleceği; bu bilgiler doğru ekipmanın gelmesini ve fiyatın net olmasını sağlar."
+          ]
+        },
+        {
+          "baslik": "3. Kayar kasa çekici tercih edin",
+          "paragraflar": [
+            "Kayar kasa çekicide araç tamamen platformun üzerinde taşınır; şanzıman ve tekerlekler yorulmaz. Otomatik vites ve 4x4 araçlar için özellikle önemlidir."
+          ]
+        },
+        {
+          "baslik": "4. Varış süresini öğrenin",
+          "paragraflar": [
+            "Ekibin yaklaşık ne zaman geleceğini sorun. Böylece beklerken güvenli bir yerde durabilir, gerekirse işinize haber verebilirsiniz."
+          ]
+        },
+        {
+          "baslik": "5. Değerli eşyalarınızı alın",
+          "paragraflar": [
+            "Araç taşınmadan önce cüzdan, evrak, elektronik cihaz gibi eşyalarınızı yanınıza alın. Aracın ruhsatını ve anahtarını teslim edeceğiniz kişiyle netleştirin."
+          ]
+        },
+        {
+          "baslik": "6. Aracın durumunu fotoğraflayın",
+          "paragraflar": [
+            "Yüklemeden önce aracın dört bir yanının fotoğrafını çekmek, teslimde her şeyin aynı olduğunu kontrol etmenizi kolaylaştırır."
+          ]
+        },
+        {
+          "baslik": "7. Teslim adresini netleştirin",
+          "paragraflar": [
+            "Aracın servise mi, eve mi yoksa başka bir şehre mi gideceğini baştan söyleyin; servis kapalıysa nereye bırakılacağını konuşun."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "en-yakin-cekici-nasil-bulunur",
+      "hizmet": "cekici",
+      "title": "En Yakın Çekici Nasıl Bulunur? Hızlı Yardım Rehberi",
+      "description": "Yolda kaldınız ve en yakın çekiciye ihtiyacınız var. Konum paylaşma, doğru bilgi verme ve çekicinin size en kısa sürede ulaşması için yapmanız gerekenler.",
+      "date": "2026-12-03",
+      "ozet": "Konumunuzu doğru paylaşıp en yakın çekiciyi dakikalar içinde yanınıza getirmenin yolları.",
+      "bolumler": [
+        {
+          "baslik": "En yakın çekici neden önemli?",
+          "paragraflar": [
+            "Yolda kaldığınızda geçen her dakika hem güvenliğiniz hem de sinirleriniz için önemlidir. Size yakın bir noktadan yola çıkan çekici daha kısa sürede gelir; trafikte geçen süre azaldığı için fiyat da genellikle daha makul olur.",
+            "Ankara gibi geniş bir şehirde Çankaya'dan Polatlı'ya, Gölbaşı'ndan Çubuk'a mesafeler uzundur. Bu yüzden \"Ankara'da çekici\" yerine bulunduğunuz ilçeye ya da semte yakın hizmet veren bir firmayı aramak işinizi hızlandırır."
+          ]
+        },
+        {
+          "baslik": "1. Önce güvenliğinizi sağlayın",
+          "paragraflar": [
+            "Çekici aramadan önce aracı mümkünse sağ şeride ya da emniyet şeridine çekin, dörtlüleri yakın ve reflektörü koyun. Hızlı akan bir yoldaysanız araçta beklemeyin; bariyerin arkasına geçin."
+          ]
+        },
+        {
+          "baslik": "2. Konumunuzu tam olarak paylaşın",
+          "paragraflar": [
+            "En yakın çekicinin size hızlı ulaşmasının anahtarı doğru konumdur. Telefonunuzdan anlık konum göndermek, adres tarif etmekten çok daha hızlı ve hatasızdır.",
+            "WhatsApp'ta sohbet ekranındaki ataç simgesine dokunup \"Konum\" ve ardından \"Mevcut konumu gönder\" seçeneğiyle konumunuzu saniyeler içinde iletebilirsiniz. Sitemizdeki WhatsApp butonu da sizi doğrudan bize yazmaya yönlendirir."
+          ],
+          "maddeler": [
+            "Yol adı ve gidiş yönü (ör. Eskişehir Yolu, Ankara yönü)",
+            "Yakındaki bir tabela, benzinlik, köprü ya da kilometre levhası",
+            "Otoyoldaysanız en son geçtiğiniz çıkış"
+          ]
+        },
+        {
+          "baslik": "3. Aracı ve sorunu kısaca anlatın",
+          "paragraflar": [
+            "Aracın markası, modeli ve sorunun ne olduğu (çalışmıyor, lastik patladı, kaza yaptı gibi) doğru ekipmanla gelinmesini sağlar. Bazen akü takviyesi ya da lastik değişimi gibi sorunlar yerinde çözülür ve çekiciye gerek kalmaz."
+          ]
+        },
+        {
+          "baslik": "4. Fiyatı ve varış süresini baştan sorun",
+          "paragraflar": [
+            "Güvenilir bir çekici firması, konumu ve araç bilgisini aldıktan sonra yola çıkmadan önce net fiyatı ve tahmini varış süresini söyler. Sonradan ek ücret çıkmaması için bunu baştan netleştirin. Fiyatı neyin belirlediğini merak ediyorsanız Ankara çekici fiyatları sayfamıza göz atabilirsiniz."
+          ]
+        },
+        {
+          "baslik": "5. Çekici gelene kadar",
+          "paragraflar": [
+            "Araçtan değerli eşyalarınızı, ruhsatı ve anahtarları alın. Gece bekliyorsanız telefonunuzun şarjını idareli kullanın ve firmayla iletişimi açık tutun; çekici yaklaştığında sizi arayarak tam yerinizi teyit eder."
+          ]
+        },
+        {
+          "baslik": "Ankara'da en yakın çekici",
+          "paragraflar": [
+            "TYG Oto Kurtarma, Ankara'nın 25 ilçesinde 7 gün 24 saat çekici ve yol yardım hizmeti verir. Bizi arayın ya da WhatsApp'tan konumunuzu gönderin; size en yakın ekibi yönlendirelim."
+          ]
+        }
+      ],
+      "sss": [
+        {
+          "soru": "En yakın çekiciyi nasıl çağırırım?",
+          "cevap": "Telefonla arayıp ya da WhatsApp'tan konumunuzu göndererek çağırabilirsiniz. Konumla birlikte aracın markası ve sorunu söylediğinizde size en yakın ekip doğru ekipmanla yönlendirilir."
+        },
+        {
+          "soru": "Çekici ne kadar sürede gelir?",
+          "cevap": "Süre bulunduğunuz yere, trafiğe ve saate göre değişir. Aradığınızda konumunuza göre tahmini varış süresini net olarak söylüyoruz."
+        },
+        {
+          "soru": "Gece de çekici bulabilir miyim?",
+          "cevap": "Evet. TYG Oto Kurtarma gece, hafta sonu ve bayramlar dahil 7/24 hizmet verir."
+        },
+        {
+          "soru": "Konumumu bilmiyorsam ne yapmalıyım?",
+          "cevap": "Telefonunuzun konum özelliğini açıp WhatsApp'tan anlık konum göndermeniz yeterlidir. Bu mümkün değilse yakındaki tabela, benzinlik ya da en son geçtiğiniz çıkışı söyleyin."
+        }
+      ]
+    },
+    {
+      "slug": "lastik-patlayinca-ne-yapilir",
+      "hizmet": "lastik",
+      "title": "Lastik Patlayınca Ne Yapılır? Adım Adım Rehber",
+      "description": "Seyir halindeyken lastiğiniz patladı mı? Aracı güvenle durdurma, stepne takma adımları ve lastiği değiştiremediğinizde yol yardım çağırma rehberi.",
+      "date": "2026-12-03",
+      "ozet": "Lastik patladığında aracı güvenle durdurmaktan stepne takmaya kadar bilmeniz gerekenler.",
+      "bolumler": [
+        {
+          "baslik": "1. Direksiyonu sıkı tutun, ani fren yapmayın",
+          "paragraflar": [
+            "Lastik patladığında araç patlayan tarafa doğru çekebilir. Panik yapıp sert fren yapmak aracın kontrolünü kaybettirebilir. Direksiyonu iki elle sıkıca tutun, ayağınızı gazdan yavaşça çekin ve aracın kendiliğinden yavaşlamasına izin verin.",
+            "Hız düştükten sonra frene hafifçe basarak, sinyal verip sağa yanaşın."
+          ]
+        },
+        {
+          "baslik": "2. Güvenli bir yerde durun",
+          "paragraflar": [
+            "Patlak lastikle uzun mesafe gitmek jantı ve lastiği tamamen bozar, ama viraj ya da köprü üstü gibi tehlikeli bir noktada durmak da risklidir. Düz, sağlam zeminli ve görünür bir yere kadar çok yavaş ilerleyip durun. Dörtlüleri yakın, el frenini çekin ve reflektörü koyun."
+          ]
+        },
+        {
+          "baslik": "3. Stepne takmak güvenli mi, kontrol edin",
+          "paragraflar": [
+            "Otoyolda, emniyet şeridi dar bir yerde ya da gece görüşün az olduğu bir noktada lastik değiştirmek tehlikelidir. Böyle durumlarda kendinizi riske atmayın; yol yardım çağırmak en doğrusudur."
+          ],
+          "maddeler": [
+            "Zemin düz ve sağlam mı?",
+            "Trafikten yeterince uzak mısınız?",
+            "Stepne şişkin ve sağlam mı, kriko ve bijon anahtarı araçta mı?"
+          ]
+        },
+        {
+          "baslik": "4. Stepne nasıl takılır?",
+          "paragraflar": [
+            "Bijonları araç yerdeyken yarım tur gevşetin. Krikoyu aracın kullanım kılavuzunda gösterilen kriko noktasına yerleştirip lastik yerden birkaç santim kalkana kadar kaldırın. Bijonları tamamen sökün, patlak lastiği çıkarıp stepneyi takın.",
+            "Bijonları önce elle, sonra çapraz sırayla sıkın. Aracı indirdikten sonra bijonları çapraz sırayla son kez sıkıca sıkın. Birkaç kilometre sonra bijonları tekrar kontrol etmek iyi bir alışkanlıktır."
+          ]
+        },
+        {
+          "baslik": "5. İnce stepne ile dikkatli sürün",
+          "paragraflar": [
+            "Birçok araçtaki ince (geçici) stepneler kısa mesafe ve düşük hız içindir. Üzerindeki hız sınırına uyun ve en kısa sürede lastikçiye gidin."
+          ]
+        },
+        {
+          "baslik": "Stepne yoksa ya da değiştiremiyorsanız",
+          "paragraflar": [
+            "Stepne patlaksa, kriko eksikse ya da bijonlar sökülmüyorsa TYG Oto Kurtarma'yı arayın. Ankara'nın her yerinde lastiğinizi yerinde değiştiriyor ya da aracınızı en yakın lastikçiye taşıyoruz."
+          ]
+        }
+      ],
+      "sss": [
+        {
+          "soru": "Patlak lastikle ne kadar gidilebilir?",
+          "cevap": "Patlak lastikle sürmek önerilmez; birkaç yüz metre bile jantı ve lastiği tamamen bozabilir. Yalnızca güvenli bir yere ulaşacak kadar, çok yavaş ilerleyin."
+        },
+        {
+          "soru": "Lastik değişimi için yol yardım çağırabilir miyim?",
+          "cevap": "Evet. Yol yardım ekibi olay yerine gelip stepnenizi takar; stepne kullanılamıyorsa aracı lastikçiye çekiciyle taşır."
+        },
+        {
+          "soru": "İnce stepne ile ne kadar hızla gidilir?",
+          "cevap": "Geçici stepnelerin üzerinde izin verilen en yüksek hız yazar; çoğunda bu sınır 80 km/s civarındadır. Lastik üzerindeki değere uyun ve en kısa sürede normal lastiğe geçin."
+        }
+      ]
+    },
+    {
+      "slug": "kisin-arac-calismiyorsa-ne-yapilir",
+      "hizmet": "aku",
+      "title": "Kışın Araç Çalışmıyorsa Ne Yapılır? Soğukta Marş Sorunu",
+      "description": "Soğuk havada araç çalışmıyor, marş zor basıyor mu? Kışın akü, yakıt ve buzlanma kaynaklı çalışmama nedenleri ve yapmanız gerekenler adım adım.",
+      "date": "2026-12-03",
+      "ozet": "Ankara'nın soğuk sabahlarında aracınız çalışmadığında deneyebilecekleriniz ve kaçınmanız gerekenler.",
+      "bolumler": [
+        {
+          "baslik": "Kışın araç neden zor çalışır?",
+          "paragraflar": [
+            "Soğuk havada akünün verebildiği güç düşer, motor yağı koyulaşır ve marş motorunun daha fazla güce ihtiyacı olur. Ankara'nın kış sabahlarında sıcaklığın sıfırın altına indiği günlerde, yaz boyunca sorunsuz çalışan bir akü bile yetersiz kalabilir."
+          ]
+        },
+        {
+          "baslik": "1. Belirtilere bakın",
+          "paragraflar": [
+            "Sorunun ne olduğunu belirtiler büyük ölçüde gösterir:"
+          ],
+          "maddeler": [
+            "Marş çok yavaş dönüyor ya da tık tık ses geliyor: büyük ihtimalle akü zayıf",
+            "Gösterge ışıkları sönük ya da hiç yanmıyor: akü tamamen bitmiş olabilir",
+            "Marş normal dönüyor ama motor çalışmıyor: yakıt, ateşleme ya da dizel araçlarda kızdırma sorunu olabilir"
+          ]
+        },
+        {
+          "baslik": "2. Doğru marş tekniği",
+          "paragraflar": [
+            "Marşa basmadan önce farlar, ısıtıcı, koltuk ısıtması ve radyo gibi elektrik tüketen her şeyi kapatın. Marşa bir seferde 5–10 saniyeden uzun basmayın; denemeler arasında yarım dakika kadar bekleyin. Dizel araçlarda kontağı açıp kızdırma lambasının sönmesini bekledikten sonra marşa basın.",
+            "Üç dört denemede çalışmıyorsa zorlamayın; aküyü tamamen bitirmek ve marş motorunu yormak işi zorlaştırır."
+          ]
+        },
+        {
+          "baslik": "3. Akü takviyesi",
+          "paragraflar": [
+            "Sorun aküdeyse takviye kablosuyla başka bir araçtan ya da akü takviye cihazıyla aracı çalıştırmak mümkündür. Kabloları doğru sırayla bağlamak önemlidir; yanlış bağlantı aracın elektronik aksamına zarar verebilir. Emin değilseniz yol yardım çağırmak en güvenlisidir.",
+            "Takviyeyle çalışan araçta motoru en az 20–30 dakika çalışır halde tutun ya da yola çıkın ki akü bir miktar şarj olsun. Akü sık sık bitiyorsa ömrünü tamamlamış olabilir; kontrol ettirin."
+          ]
+        },
+        {
+          "baslik": "4. Buzlanmaya karşı dikkat",
+          "paragraflar": [
+            "Donmuş camlara sıcak su dökmeyin; ani ısı farkı camı çatlatabilir. Kapı kilidi donduysa kilit açıcı sprey kullanın. Cam suyu deposuna antifrizli cam suyu koymayı unutmayın."
+          ]
+        },
+        {
+          "baslik": "Kışa hazırlık için kısa liste",
+          "paragraflar": [
+            "Kış gelmeden yapılacak küçük kontroller sabah yolda kalma ihtimalini çok azaltır:"
+          ],
+          "maddeler": [
+            "Akünün sağlığını ölçtürün; 4–5 yaşını geçmiş aküler kışın daha sık sorun çıkarır",
+            "Motor soğutma suyunda antifriz oranını kontrol ettirin",
+            "Kış lastiği ve lastik basınçlarını kontrol edin",
+            "Deponuzu çok düşük seviyede bırakmayın"
+          ]
+        },
+        {
+          "baslik": "Araç yine de çalışmıyorsa",
+          "paragraflar": [
+            "TYG Oto Kurtarma, Ankara'nın tüm ilçelerinde 7/24 akü takviyesi ve yol yardım hizmeti verir. Araç yerinde çalışmazsa istediğiniz servise çekiciyle taşıyoruz."
+          ]
+        }
+      ],
+      "sss": [
+        {
+          "soru": "Soğukta araç neden çalışmaz?",
+          "cevap": "Soğuk havada akünün gücü düşer, motor yağı koyulaşır ve marş için daha fazla enerji gerekir. Zayıf bir akü bu yüzden en çok kış sabahlarında yetersiz kalır."
+        },
+        {
+          "soru": "Akünün bittiğini nasıl anlarım?",
+          "cevap": "Marş çok yavaş dönüyorsa, tık tık ses geliyorsa ya da gösterge ışıkları sönük yanıyorsa akü büyük ihtimalle zayıflamış ya da bitmiştir."
+        },
+        {
+          "soru": "Akü takviyesinden sonra ne kadar çalıştırmalıyım?",
+          "cevap": "Aküye bir miktar şarj olması için motoru en az 20–30 dakika çalışır halde tutmanız ya da bu süre kadar yol yapmanız önerilir."
+        },
+        {
+          "soru": "Kışın akü takviyesi için kimi aramalıyım?",
+          "cevap": "Ankara'da TYG Oto Kurtarma'yı 7/24 arayabilirsiniz. Ekibimiz yerinde akü takviyesi yapar, araç çalışmazsa servise taşır."
+        }
+      ]
+    },
+    {
+      "slug": "sehirlerarasi-arac-tasima-nasil-yapilir",
+      "hizmet": "transfer",
+      "title": "Şehirlerarası Araç Taşıma Nasıl Yapılır? Ankara Rehberi",
+      "description": "Aracınızı Ankara'dan başka bir şehre taşıtmak mı istiyorsunuz? Şehirlerarası araç taşıma süreci, fiyatı etkileyen etkenler ve hazırlık listesi.",
+      "date": "2026-12-03",
+      "ozet": "Aracınızı çekiciyle başka bir şehre taşıtırken süreci, hazırlığı ve dikkat edilecekleri anlattık.",
+      "bolumler": [
+        {
+          "baslik": "Şehirlerarası araç taşıma ne zaman gerekir?",
+          "paragraflar": [
+            "Taşınma, başka şehirde araç satın alma, aracın memleketteki bir servise götürülmesi ya da yolda arızalanan aracın evinize getirilmesi gibi durumlarda aracı kendiniz sürmek yerine çekiciyle taşıtmak hem zaman kazandırır hem de araca yol yükü bindirmez."
+          ]
+        },
+        {
+          "baslik": "Süreç nasıl işler?",
+          "paragraflar": [
+            "Önce aracın nereden nereye taşınacağını, markasını ve modelini, çalışır durumda olup olmadığını iletirsiniz. Bu bilgilere göre fiyat ve teslim süresi netleşir. Kararlaştırılan gün ve saatte araç kayar kasa çekiciye yüklenir, sabitlenir ve yola çıkılır. Teslimde aracı birlikte kontrol edersiniz."
+          ]
+        },
+        {
+          "baslik": "Fiyatı neler belirler?",
+          "paragraflar": [
+            "Şehirlerarası taşımada fiyatı belirleyen başlıca etkenler şunlardır:"
+          ],
+          "maddeler": [
+            "Gidilecek şehrin uzaklığı ve otoyol ücretleri",
+            "Aracın türü ve ağırlığı (otomobil, SUV, hafif ticari)",
+            "Aracın çalışır durumda olup olmaması ve yükleme koşulları",
+            "Acil taşıma mı, planlı taşıma mı olduğu"
+          ]
+        },
+        {
+          "baslik": "Taşıma öncesi hazırlık listesi",
+          "paragraflar": [
+            "Aracınızı teslim etmeden önce bu kısa listeyi uygulayın:"
+          ],
+          "maddeler": [
+            "Değerli eşyaları ve kişisel belgeleri araçtan alın",
+            "Aracın mevcut durumunu her açıdan fotoğraflayın",
+            "Yedek anahtarı ve gerekli belgeleri hazır edin",
+            "Teslim alacak kişinin adını ve telefonunu bildirin"
+          ]
+        },
+        {
+          "baslik": "Teslimde neye dikkat etmeli?",
+          "paragraflar": [
+            "Araç teslim edildiğinde dış yüzeyi, jantları ve iç kısmı taşıma öncesi çektiğiniz fotoğraflarla karşılaştırın. Bir sorun görürseniz teslim sırasında hemen belirtin."
+          ]
+        },
+        {
+          "baslik": "Ankara'dan şehirlerarası araç taşıma",
+          "paragraflar": [
+            "TYG Oto Kurtarma, Ankara'dan Türkiye'nin her yerine kayar kasa çekicilerle güvenli araç taşıma yapar. Araç bilgisi ve gidilecek şehri ilettiğinizde net fiyatı ve teslim süresini baştan söylüyoruz."
+          ]
+        }
+      ],
+      "sss": [
+        {
+          "soru": "Şehirlerarası araç taşıma ne kadar sürer?",
+          "cevap": "Süre mesafeye ve yol durumuna bağlıdır. Yakın şehirler genellikle aynı gün içinde, uzak şehirler ise planlamaya göre teslim edilir; net süre fiyatla birlikte baştan bildirilir."
+        },
+        {
+          "soru": "Çalışmayan araç başka şehre taşınabilir mi?",
+          "cevap": "Evet. Kayar kasa çekiciler çalışmayan, hasarlı ya da kazalı araçları da güvenle yükleyip taşıyabilir."
+        },
+        {
+          "soru": "Araç taşınırken içinde eşya bırakabilir miyim?",
+          "cevap": "Değerli eşyaları ve kişisel belgeleri araçta bırakmamanızı öneririz. Taşıma sırasında araç sabitlenir, ancak kabin içi eşyalar yer değiştirebilir."
+        }
       ]
     }
   ]

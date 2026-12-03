@@ -101,7 +101,10 @@ const semts = Object.entries(seo.semtler || {})
   .map(([name, s]) => ({ name, s, path: `/${slugify(name)}-cekici/`, parent: districtByName[s.ilce] }));
 const semtByName = Object.fromEntries(semts.map((x) => [x.name, x]));
 const FIYAT_PATH = "/ankara-cekici-fiyatlari/";
-const posts = (seo.blog || []).map((b) => ({ ...b, path: `/blog/${b.slug}/` }));
+const posts = (seo.blog || []).map((b) => ({ ...b, path: `/blog/${b.slug}/` }))
+  .sort((a, b) => b.date.localeCompare(a.date)); // en yeni yazı önce
+// Yazının "hizmet" alanı (content.json ikon adı) hizmet sayfasıyla karşılıklı bağlantı kurar
+const postsFor = (h) => posts.filter((p) => p.hizmet === h.ikon);
 
 /* ---------- Ortak parçalar ---------- */
 const ICONS = {
@@ -495,6 +498,8 @@ services.forEach((h) => {
           <h3>Hizmet verdiğimiz ilçeler</h3>
           <p>${esc(CITY)}'nın tüm ilçelerinde ${esc(lower(h.baslik))} veriyoruz:</p>
           ${linkCloud(districts.map((x) => [x.path, x.name]))}
+          ${postsFor(h).length ? `<h3>İlgili yazılar</h3>
+          ${linkCloud(postsFor(h).map((x) => [x.path, x.title]))}` : ""}
         </article>
 ${asideCard("")}
       </div>
@@ -685,7 +690,7 @@ ${ctaBand("Yolda mı kaldınız? Hemen arayın")}`;
     path,
     html: page({
       path, title: `Yol Yardım Blog – Çekici ve Akü Rehberi | TYG`,
-      description: "Yolda kalınca ne yapılır, akü bitince ne yapılır, çekici çağırırken nelere dikkat edilir? TYG Oto Kurtarma yol yardım rehberi.",
+      description: "Yolda kalınca, akü bitince, lastik patlayınca ya da kışın araç çalışmayınca ne yapılır? En yakın çekiciyi bulma ve araç taşıma rehberi.",
       body,
       schema: [breadcrumb(crumbs), { "@type": "Blog", name: `${FIRMA} Blog`, url: `${SITE}${path}`, publisher: { "@id": businessId } }],
     }),
@@ -694,20 +699,30 @@ ${ctaBand("Yolda mı kaldınız? Hemen arayın")}`;
   posts.forEach((p) => {
     const crumbs = [["Ana Sayfa", "/"], ["Blog", "/blog/"], [p.title, p.path]];
     const others = posts.filter((x) => x !== p);
+    const main = services.find((h) => h.ikon === p.hizmet);
+    const related = [...(main ? [main] : []), ...services.filter((h) => h !== main)].map((h) => [h.path, h.baslik]);
     const body = `${pageHero({ crumbs, badge: fmtDate(p.date), h1: esc(p.title), lead: p.description })}
     <section class="section">
       <div class="container page-grid">
         <article class="prose">
           ${(p.bolumler || []).map((b) => `<h2>${esc(b.baslik)}</h2>
-          ${(b.paragraflar || []).map((t) => `<p>${esc(t)}</p>`).join("\n          ")}`).join("\n          ")}
+          ${(b.paragraflar || []).map((t) => `<p>${esc(t)}</p>`).join("\n          ")}
+          ${b.maddeler?.length ? `<ul class="check-list">${b.maddeler.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}`).join("\n          ")}
           <h3>İlgili hizmetler</h3>
-          ${linkCloud(services.map((h) => [h.path, h.baslik]))}
+          ${linkCloud([...related, [FIYAT_PATH, `${CITY} çekici fiyatları`]])}
           ${others.length ? `<h3>Diğer yazılar</h3>
           ${linkCloud(others.map((x) => [x.path, x.title]))}` : ""}
         </article>
 ${asideCard("")}
       </div>
     </section>
+    ${p.sss?.length ? `<section class="section section-alt">
+      <div class="container narrow">
+        <div class="section-head reveal"><span class="eyebrow">Sıkça Sorulan Sorular</span><h2>Merak <span class="text-accent">edilenler</span></h2></div>
+        <div class="faq">${faqItems(p.sss)}
+        </div>
+      </div>
+    </section>` : ""}
 ${ctaBand(`${CITY}'da yolda mı kaldınız?`)}`;
     pages.push({
       path: p.path,
@@ -727,6 +742,7 @@ ${ctaBand(`${CITY}'da yolda mı kaldınız?`)}`;
             author: { "@id": businessId },
             publisher: { "@id": businessId },
           },
+          faqSchema(p.sss),
         ],
       }),
     });
