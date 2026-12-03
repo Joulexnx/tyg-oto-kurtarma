@@ -62,7 +62,8 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
   `netlify/functions/deploy-succeeded.mjs` her üretim yayınından sonra sitemap'teki tüm adresleri Bing/Yandex'e bildirir.
   İlk elle gönderim: 54 URL → 202 (kabul).
   Yandex: yapılmadı. Yerel rehberler: adres/İşletme Profili sonrası.
-  Teslimde: müşterinin e-postasını Search Console (Ayarlar › Kullanıcılar ve izinler) ve Bing (Settings › User management)
+  Erişim: şimdilik yalnızca site sahibi (GSC ve Bing'de başka kullanıcı yok; kullanıcı istemedi).
+  Teslim istenirse: müşterinin e-postasını Search Console (Ayarlar › Kullanıcılar ve izinler) ve Bing (Settings › User management)
   hesaplarına sahip olarak ekleyin.
   Kontrol: `Resolve-DnsName tygotokurtarma.com.tr -Server 8.8.8.8`
 
