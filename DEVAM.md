@@ -98,7 +98,7 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
   CSP'den fonts.googleapis/gstatic çıkarıldı, fontlar 1 yıl önbellekli. Yeni ağırlık gerekirse aynı yöntemle eklenmeli.
 
 ## Adres ve İşletme Profili (2026-12-03)
-- Adres: 867. Sk. No:5, Şafak, 06830 Gölbaşı/Ankara. content.json'da; panel kaydında hâlâ eski "Ankara, Türkiye" var,
+- Adres: 860. Cad. No:5, Şafak, 06830 Gölbaşı/Ankara (vergi kaydındaki resmi iş yeri adresi; önceki "867. Sk." yanlıştı). content.json'da; panel kaydında hâlâ eski "Ankara, Türkiye" var,
   build bu genel değeri görünce content.json'daki adresi kullanır. Panelden adres girilirse panel değeri geçerli olur.
   Sitede: iletişim bölümü (ayarlar.adresTam), schema PostalAddress + hasMap, alt sayfa yan kartı, Gölbaşı sayfasında "Merkezimiz" paragrafı.
 - İşletme Profili (tygotokurtarma@gmail.com) açılır açılmaz askıya alındı. Adres satırı çift yazılmıştı, düzeltildi;

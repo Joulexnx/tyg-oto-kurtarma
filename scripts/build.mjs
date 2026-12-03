@@ -57,7 +57,7 @@ async function loadContent() {
 const C = await loadContent();
 const A = C.ayarlar;
 const CITY = A.sehir || "Ankara";
-// Görünen tam adres: "867. Sk. No:5, Şafak, 06830 Gölbaşı/Ankara" (İşletme Profili ile birebir aynı biçim)
+// Görünen tam adres: "860. Cad. No:5, Şafak, 06830 Gölbaşı/Ankara" (İşletme Profili ile birebir aynı biçim)
 A.adresTam = GENERIC_ADDR.test(A.adres || "")
   ? `${A.ilce ? `${A.ilce}/` : ""}${CITY}`
   : `${A.adres}, ${[A.postaKodu, A.ilce ? `${A.ilce}/${CITY}` : CITY].filter(Boolean).join(" ")}`;
