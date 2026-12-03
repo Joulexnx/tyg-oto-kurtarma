@@ -21,6 +21,8 @@ const seo = JSON.parse(read("seo.json"));
 const SITE = (process.env.SITE_URL || seo.siteUrl).replace(/\/+$/, "");
 const DEFAULT_SITE = "https://tygotokurtarma.com.tr"; // index.html içinde yazılı olan adres
 
+const GENERIC_ADDR = /^\s*(ankara\s*(,\s*türkiye)?)?\s*$/i; // sokak adresi sayılmayan değerler
+
 async function loadContent() {
   const base = JSON.parse(read("content.json"));
   // Panel kaydı, yayındaki sitenin /api/content adresinden okunur (Netlify build ortamında Blobs'a doğrudan erişim yok).
@@ -35,9 +37,14 @@ async function loadContent() {
       console.log(`İçerik kaynağı: panel kaydı (${api})`);
       // Panelde olmayan ama content.json'a eklenen ilçeler de korunur (ör. sonradan eklenen ilçe sayfaları)
       const ilceler = [...new Set([...(saved.bolgeler?.ilceler || []), ...(base.bolgeler?.ilceler || [])])];
+      // Panelde adres hiç girilmemişse ya da eski varsayılan "Ankara, Türkiye" duruyorsa content.json'daki adres kullanılır
+      const ayarlar = { ...base.ayarlar, ...(saved.ayarlar || {}) };
+      if (GENERIC_ADDR.test(saved.ayarlar?.adres || "") && !GENERIC_ADDR.test(base.ayarlar?.adres || "")) {
+        for (const k of ["adres", "ilce", "postaKodu"]) ayarlar[k] = base.ayarlar[k];
+      }
       return {
         ...base, ...saved,
-        ayarlar: { ...base.ayarlar, ...(saved.ayarlar || {}) },
+        ayarlar,
         bolgeler: { ...base.bolgeler, ...(saved.bolgeler || {}), ilceler },
       };
     }
@@ -50,6 +57,10 @@ async function loadContent() {
 const C = await loadContent();
 const A = C.ayarlar;
 const CITY = A.sehir || "Ankara";
+// Görünen tam adres: "867. Sk. No:5, Şafak, 06830 Gölbaşı/Ankara" (İşletme Profili ile birebir aynı biçim)
+A.adresTam = GENERIC_ADDR.test(A.adres || "")
+  ? `${A.ilce ? `${A.ilce}/` : ""}${CITY}`
+  : `${A.adres}, ${[A.postaKodu, A.ilce ? `${A.ilce}/${CITY}` : CITY].filter(Boolean).join(" ")}`;
 const FIRMA = A.firmaAdi || "TYG Oto Kurtarma";
 const TODAY = new Date().toISOString().slice(0, 10);
 const waUrl = (text) => `https://wa.me/${A.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
@@ -146,7 +157,7 @@ const linkCloud = (items) => `<ul class="link-cloud">${items.map(([href, text]) 
 const businessId = `${SITE}/#isletme`;
 const business = () => {
   // "Ankara, Türkiye" gibi genel değerler sokak adresi sayılmaz
-  const street = A.adres && !/^\s*ankara\s*(,\s*türkiye)?\s*$/i.test(A.adres) ? A.adres : "";
+  const street = GENERIC_ADDR.test(A.adres || "") ? "" : A.adres;
   const b = {
     "@type": ["AutomotiveBusiness", "EmergencyService"],
     "@id": businessId,
@@ -190,6 +201,7 @@ const business = () => {
     },
   };
   if (A.haritaLinki) { b.hasMap = A.haritaLinki; b.sameAs = [A.haritaLinki]; }
+  else if (street) b.hasMap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${FIRMA}, ${A.adresTam}`)}`;
   return b;
 };
 const faqSchema = (list) => list?.length ? {
@@ -346,6 +358,7 @@ const asideCard = (mapQuery) => `
             <a href="tel:${esc(A.telefon)}" class="aside-phone" data-phone-link><span data-phone-text>${esc(A.telefonGorunen)}</span></a>
             <p>Arayın ya da konumunuzu WhatsApp'tan gönderin, en yakın ekibimiz yola çıksın.</p>
             <a href="${esc(waUrl(A.whatsappMesaji))}" class="btn btn-ghost btn-block" data-wa-link target="_blank" rel="noopener">WhatsApp'tan yazın</a>
+            ${GENERIC_ADDR.test(A.adres || "") ? "" : `<p class="aside-address"><small>Merkez</small>${esc(A.adresTam)}</p>`}
           </div>
           ${mapQuery ? `<div class="aside-map"><iframe title="${esc(mapQuery)} haritası" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
             src="https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&amp;z=12&amp;hl=tr&amp;output=embed"></iframe></div>` : ""}
@@ -366,6 +379,9 @@ districts.forEach(({ name, d, path }, i) => {
   ];
   const paras = [
     intros[i % intros.length],
+    A.ilce === name && !GENERIC_ADDR.test(A.adres || "")
+      ? `Merkezimiz ${loc}: ${A.adresTam}. ${name} içinde ve çevresinde yolda kalan araçlara en kısa sürede ulaşıyoruz.`
+      : null,
     mahalleler.length
       ? `${loc} ${listTr(mahalleler)} başta olmak üzere tüm mahallelere hizmet veriyoruz.`
       : `${name} merkez ve çevresindeki tüm mahallelere hizmet veriyoruz.`,

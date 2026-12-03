@@ -692,6 +692,8 @@ h3 { font-size: 1.45rem; font-weight: 700; }
 .aside-card small { color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-size: .78rem; }
 .aside-phone { display: block; font-family: var(--font-head); font-size: 2.1rem; font-weight: 800; color: var(--accent); margin: 4px 0 10px; }
 .aside-card p { color: var(--muted); font-size: .95rem; margin-bottom: 16px; }
+.aside-card .aside-address { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: .9rem; }
+.aside-card .aside-address small { display: block; margin-bottom: 4px; }
 .aside-map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 3; background: var(--bg-3); }
 .aside-map iframe { width: 100%; height: 100%; border: 0; display: block; }
 

@@ -97,6 +97,13 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
 - Fontlar siteye gömüldü (assets/fonts, yalnızca latin + latin-ext; @font-face style.css başında). Google Fonts bağlantısı yok,
   CSP'den fonts.googleapis/gstatic çıkarıldı, fontlar 1 yıl önbellekli. Yeni ağırlık gerekirse aynı yöntemle eklenmeli.
 
+## Adres ve İşletme Profili (2026-12-03)
+- Adres: 867. Sk. No:5, Şafak, 06830 Gölbaşı/Ankara. content.json'da; panel kaydında hâlâ eski "Ankara, Türkiye" var,
+  build bu genel değeri görünce content.json'daki adresi kullanır. Panelden adres girilirse panel değeri geçerli olur.
+  Sitede: iletişim bölümü (ayarlar.adresTam), schema PostalAddress + hasMap, alt sayfa yan kartı, Gölbaşı sayfasında "Merkezimiz" paragrafı.
+- İşletme Profili (tygotokurtarma@gmail.com) açılır açılmaz askıya alındı. Adres satırı çift yazılmıştı, düzeltildi;
+  hizmet bölgesi Ankara + Gölbaşı eklendi. Yeniden inceleme (itiraz) için kanıt belgeleri gerekiyor.
+
 ## Dizin kayıtları
 - enyakin.com: müşterinin kendi kaydı (2026-12-03 doğrulandı) → https://enyakin.com/27842/tyg-otomotiv.html
   Ad "Tyg Otomotiv", Ankara / Gölbaşı, Çekici, 7/24. **Eksik:** telefon, web sitesi, adres, açıklama (arayan enyakin çağrı merkezine düşüyor).
