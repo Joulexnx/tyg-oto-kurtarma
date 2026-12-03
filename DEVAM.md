@@ -142,7 +142,20 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
 - Gizli/arka plan anahtar kelime EKLENMEYECEK (Google cezası). Kelimeler zaten başlık, açıklama, ilçe/semt sayfalarında görünür halde.
 - Öncelik: 1) İşletme Profili itirazı + yorum toplama 2) Search Console (doğrulama dosyası sitede: googlefcae0e888cea3541.html)
   3) rehberlere aynı NAP ile kayıt (OtoPak, hemencagir, chekici) 4) blog: "Çekici ücreti ne kadar?", "Oto kurtarma için hangi SRC gerekli?"
-  gibi Google "Diğer sorular" kutusundaki sorular. Kullanıcıya blog yazıları önerildi, henüz cevap yok.
+  gibi Google "Diğer sorular" kutusundaki sorular.
+
+## Blog (2026-12-03, ikinci bilgisayar)
+- 4 yeni yazı yayında (toplam 7, sitemap 58 URL): en-yakin-cekici-nasil-bulunur, lastik-patlayinca-ne-yapilir,
+  kisin-arac-calismiyorsa-ne-yapilir, sehirlerarasi-arac-tasima-nasil-yapilir.
+- seo.json blog kaydında yeni alanlar: `hizmet` (content.json ikon adı → hizmet sayfasında "İlgili yazılar" + yazıda o hizmet önce),
+  `sss` (yazı altında SSS + FAQPage schema), bölümlerde `maddeler` (madde listesi). Blog listesi en yeni yazı önce.
+- "Çekici ücreti ne kadar" ayrı yazı YAPILMADI: /ankara-cekici-fiyatlari/ sayfası aynı aramayı hedefliyor (kanibalizasyon olurdu);
+  yazılar oraya bağlantı veriyor. Fiyat rakamı yok (müşteri vermedi, uydurulmaz).
+- IndexNow yeni sayfaları otomatik bildirdi. Google'da elle dizine ekleme istenmedi (bu bilgisayarın yerleşik tarayıcısında
+  Google oturumu yok); GSC › URL denetimi ile 4 yazı için istenebilir.
+- Askıdaki İşletme Profili için yeni Gmail ile ikinci profil AÇILMAYACAK (askıdan kaçma = iki profil de kalıcı kapanma riski,
+  itiraz hakkı yanar). Kullanıcıya önerilen: bugün çekici fotoğrafları, vergi kaydına çekici/yol yardım faaliyet kodu, sonra itiraz;
+  bu arada Bing Places, Apple Business Connect, Yandex Haritalar, rehberler (aynı NAP).
 
 ## Teknik notlar
 - Windows'ta Git: `C:\Program Files\Git\cmd\git.exe`, Node: `C:\Program Files\nodejs` (araç kabuğunda PATH'te olmayabilir).
