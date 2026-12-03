@@ -57,7 +57,10 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
   Search Console: `https://tygotokurtarma.com.tr/` URL-ön eki mülkü HTML dosyasıyla doğrulandı
   (`googlefcae0e888cea3541.html` repo kökünde ve STATIC listesinde — **silmeyin**). `sitemap.xml` gönderildi
   (ilk okuma "Getirilemedi": alan adı yeni açıldığı için, Google tekrar deneyecek), ana sayfa için dizine ekleme istendi.
-  Bing: Google ile giriş yapıldı; "Import from GSC" Google onay ekranında kaldı, onayı kullanıcı verecek.
+  Bing: GSC'den içe aktarıldı, sitemap "Success" (54 URL). Google sitemap da "Başarılı" (54 URL).
+  IndexNow: anahtar `7ad4eb71e8f6fe10119588382ac2a51a.txt` (repo kökü + STATIC, **silmeyin**);
+  `netlify/functions/deploy-succeeded.mjs` her üretim yayınından sonra sitemap'teki tüm adresleri Bing/Yandex'e bildirir.
+  İlk elle gönderim: 54 URL → 202 (kabul).
   Yandex: yapılmadı. Yerel rehberler: adres/İşletme Profili sonrası.
   Teslimde: müşterinin e-postasını Search Console (Ayarlar › Kullanıcılar ve izinler) ve Bing (Settings › User management)
   hesaplarına sahip olarak ekleyin.
