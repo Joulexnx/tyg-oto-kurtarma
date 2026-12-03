@@ -81,7 +81,7 @@ async function loadContent() {
 function render() {
   $$("[data-c]").forEach((el) => {
     const v = get(el.dataset.c);
-    if (v != null && v !== "") el.textContent = v;
+    if (v != null && v !== "" && el.textContent !== String(v)) el.textContent = v; // aynıysa dokunma (gereksiz yeniden çizim olmasın)
   });
 
   const hero = C.hero || {};
@@ -103,7 +103,7 @@ function render() {
           <div class="service-icon"><svg viewBox="0 0 48 48">${ICONS[h.ikon] || ICONS.cekici}</svg></div>
           <h3><a href="${servicePath(h)}">${esc(h.baslik)}</a></h3>
           <p>${esc(h.aciklama)}</p>
-          <a href="${servicePath(h)}" class="service-more">Detaylı bilgi →</a>
+          <a href="${servicePath(h)}" class="service-more" aria-label="${esc(h.baslik)} hakkında detaylı bilgi">Detaylı bilgi →</a>
         </article>`)
       .join("");
     $("#footerServices").innerHTML = C.hizmetler.map((h) => `<li><a href="${servicePath(h)}">${esc(h.baslik)}</a></li>`).join("");

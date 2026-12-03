@@ -63,7 +63,7 @@ h3 { font-size: 1.45rem; font-weight: 700; }
   transition: opacity .6s var(--ease), visibility .6s;
 }
 .loader.hide { opacity: 0; visibility: hidden; }
-.loader-logo { width: min(420px, 80vw); animation: loaderLogo 1.4s var(--ease) both; filter: drop-shadow(0 0 30px rgba(232, 35, 43, .35)); }
+.loader-logo { width: min(420px, 80vw); height: auto; animation: loaderLogo 1.4s var(--ease) both; filter: drop-shadow(0 0 30px rgba(232, 35, 43, .35)); }
 .loader-bar { width: min(260px, 60vw); height: 3px; border-radius: 3px; background: var(--bg-3); overflow: hidden; }
 .loader-bar span { display: block; height: 100%; width: 40%; background: linear-gradient(90deg, var(--accent), var(--amber)); border-radius: 3px; animation: loaderBar 1s ease-in-out infinite; }
 @keyframes loaderLogo { from { opacity: 0; transform: scale(.85) translateY(10px); } to { opacity: 1; transform: none; } }
@@ -259,8 +259,8 @@ h3 { font-size: 1.45rem; font-weight: 700; }
 .eta-label { display: block; font-size: .78rem; color: var(--muted); }
 .eta-value { font-family: var(--font-head); font-size: 2rem; color: var(--accent); }
 .eta-bar { display: block; height: 5px; background: var(--bg-3); border-radius: 4px; overflow: hidden; margin-top: 6px; }
-.eta-bar span { display: block; height: 100%; width: 40%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 4px; animation: eta 4s ease-in-out infinite; }
-@keyframes eta { 0% { width: 15%; } 100% { width: 95%; } }
+.eta-bar span { display: block; height: 100%; width: 100%; transform-origin: left center; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 4px; animation: eta 4s ease-in-out infinite; }
+@keyframes eta { 0% { transform: scaleX(.15); } 100% { transform: scaleX(.95); } }
 @keyframes float { 50% { transform: translateY(-10px); } }
 
 .scroll-hint {
@@ -518,6 +518,8 @@ h3 { font-size: 1.45rem; font-weight: 700; }
 /* ---------- Scroll reveal ---------- */
 .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
 .reveal.visible { opacity: 1; transform: none; }
+/* İlk ekrandaki metin baştan görünür (yalnızca kayarak gelir): Google LCP ölçümü animasyonu beklemez */
+.hero .reveal { opacity: 1; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
@@ -639,7 +641,7 @@ h3 { font-size: 1.45rem; font-weight: 700; }
   .action-call { background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex-direction: row; gap: 8px; font-size: .95rem; position: relative; overflow: hidden; }
   .action-call svg { animation: ring 2.4s ease-in-out infinite; }
   .action-loc { background: var(--bg-3); border: 1px solid var(--line); }
-  .action-wa { background: #1fa855; }
+  .action-wa { background: #0f8040; }
   .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
   .map-wrap { aspect-ratio: 1 / 1; }
   .region-actions, .region-actions .btn { width: 100%; }

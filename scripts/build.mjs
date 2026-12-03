@@ -54,6 +54,11 @@ const FIRMA = A.firmaAdi || "TYG Oto Kurtarma";
 const TODAY = new Date().toISOString().slice(0, 10);
 const waUrl = (text) => `https://wa.me/${A.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
+/* ---------- Başlık / açıklama uzunluğu ---------- */
+// Google başlıkta ~60, açıklamada ~160 karakterden sonrasını keser. Adaylardan sığan ilki seçilir.
+const TITLE_MAX = 60, DESC_MAX = 158;
+const fit = (max, ...cands) => cands.find((c) => c.length <= max) || cands[cands.length - 1];
+
 /* ---------- Türkçe ekler ---------- */
 const lower = (s) => s.toLocaleLowerCase("tr");
 const lastVowel = (s) => (lower(s).match(/[aeıioöuü](?=[^aeıioöuü]*$)/) || ["e"])[0];
@@ -108,7 +113,7 @@ const serviceCards = (list) => list.map((h, i) => `
             <div class="service-icon"><svg viewBox="0 0 48 48">${ICONS[h.ikon] || ICONS.cekici}</svg></div>
             <h3><a href="${h.path}">${esc(h.baslik)}</a></h3>
             <p>${esc(h.aciklama)}</p>
-            <a href="${h.path}" class="service-more">Detaylı bilgi →</a>
+            <a href="${h.path}" class="service-more" aria-label="${esc(h.baslik)} hakkında detaylı bilgi">Detaylı bilgi →</a>
           </article>`).join("");
 
 const faqItems = (list) => list.map((s) => `
@@ -275,7 +280,10 @@ home = fill(home, "schema",
 home = home.split(DEFAULT_SITE).join(SITE);
 
 /* ---------- Alt sayfa kabuğu ---------- */
+const lengthWarnings = [];
 function page({ path, title, description, body, schema }) {
+  if (title.length > TITLE_MAX) lengthWarnings.push(`${path} başlık ${title.length} karakter`);
+  if (path !== "/yorum/" && (description.length > 160 || description.length < 70)) lengthWarnings.push(`${path} açıklama ${description.length} karakter`);
   const url = `${SITE}${path}`;
   return `<!DOCTYPE html>
 <html lang="tr">
@@ -378,9 +386,10 @@ districts.forEach(({ name, d, path }, i) => {
 
   const neighbors = (d.komsular || []).map((n) => districtByName[n]).filter(Boolean);
   const others = neighbors.length ? neighbors : districts.filter((x) => x.name !== name).slice(0, 6);
-  const title = `${name} Oto Kurtarma & Çekici 7/24 – En Yakın Çekici | TYG`;
+  const title = fit(TITLE_MAX, `${name} Oto Kurtarma & Çekici 7/24 – En Yakın Çekici | TYG`, `${name} Oto Kurtarma & Çekici 7/24 | TYG`);
   const childSemts = semts.filter((x) => x.parent.name === name);
-  const description = `${name} oto kurtarma ve çekici: ${mahalleler.length ? `${mahalleler.slice(0, 3).join(", ")} ve ` : ""}tüm ${name} genelinde 7/24 yol yardım, akü takviyesi, lastik değişimi. Fiyat yola çıkmadan bildirilir.`;
+  const description = fit(DESC_MAX, ...[3, 2, 1, 0].map((n) =>
+    `${name} oto kurtarma ve çekici: ${mahalleler.length && n ? `${mahalleler.slice(0, n).join(", ")} ve ` : ""}tüm ${name} genelinde 7/24 yol yardım, akü takviyesi, lastik değişimi. Fiyat yola çıkmadan bildirilir.`));
   const crumbs = [["Ana Sayfa", "/"], ["Hizmet Bölgeleri", "/#bolgeler"], [`${name} Oto Kurtarma`, path]];
 
   const body = `${pageHero({
@@ -447,7 +456,9 @@ ${ctaBand(`${loc} yolda mı kaldınız?`)}`;
 services.forEach((h) => {
   const s = h.seo;
   const h1Text = s.h1 || `${CITY} ${h.baslik}`;
-  const title = `${s.title || `${CITY} ${h.baslik} 7/24`} | ${FIRMA}`;
+  const baseTitle = s.title || `${CITY} ${h.baslik} 7/24`;
+  const shortTitle = baseTitle.split(" – ")[0];
+  const title = fit(TITLE_MAX, `${baseTitle} | ${FIRMA}`, `${baseTitle} | TYG`, `${shortTitle} 7/24 | ${FIRMA}`, `${shortTitle} | ${FIRMA}`, `${shortTitle} | TYG`);
   const description = s.description || `${CITY} ${lower(h.baslik)}: ${h.aciklama}`;
   const crumbs = [["Ana Sayfa", "/"], ["Hizmetler", "/#hizmetler"], [h.baslik, h.path]];
   const faq = s.sss || [];
@@ -527,7 +538,10 @@ semts.forEach(({ name, s, path, parent }, i) => {
     { soru: `${loc} çekici ücreti ne kadar?`, cevap: "Ücret mesafe, araç tipi ve aracın durumuna göre değişir. Fiyatı yola çıkmadan önce net olarak bildiriyoruz, sonradan ek ücret çıkmaz." },
   ];
   const title = `${name} Çekici 7/24 – En Yakın Oto Kurtarma | TYG`;
-  const description = `${name} çekici ve oto kurtarma: ${loc} 7/24 en yakın çekici, akü takviyesi, lastik değişimi ve yol yardım. ${parent.name} genelinde hızlı hizmet, fiyat yola çıkmadan bildirilir.`;
+  const description = fit(DESC_MAX,
+    `${name} çekici ve oto kurtarma: ${loc} 7/24 en yakın çekici, akü takviyesi, lastik değişimi ve yol yardım. ${parent.name} genelinde hızlı hizmet, fiyat yola çıkmadan bildirilir.`,
+    `${name} çekici ve oto kurtarma: ${loc} 7/24 en yakın çekici, akü takviyesi, lastik değişimi ve yol yardım. Fiyat yola çıkmadan bildirilir.`,
+    `${loc} en yakın çekici: 7/24 oto kurtarma, akü takviyesi ve lastik yardımı. Fiyat yola çıkmadan bildirilir.`);
   const crumbs = [["Ana Sayfa", "/"], [`${parent.name} Oto Kurtarma`, parent.path], [`${name} Çekici`, path]];
 
   const body = `${pageHero({
@@ -622,7 +636,7 @@ ${ctaBand("Net fiyat için hemen arayın")}`;
   pages.push({
     path,
     html: page({
-      path, title: `${f.title} | TYG`, description: f.description, body,
+      path, title: fit(TITLE_MAX, `${f.title} | TYG`, f.title), description: f.description, body,
       schema: [breadcrumb(crumbs), faqSchema(f.sss)],
     }),
   });
@@ -646,7 +660,7 @@ if (posts.length) {
             <small>${esc(fmtDate(p.date))}</small>
             <h3><a href="${p.path}">${esc(p.title)}</a></h3>
             <p>${esc(p.ozet || p.description)}</p>
-            <a href="${p.path}" class="service-more">Yazıyı oku →</a>
+            <a href="${p.path}" class="service-more" aria-label="${esc(p.title)} yazısını oku">Yazıyı oku →</a>
           </article>`).join("")}
         </div>
       </div>
@@ -683,7 +697,7 @@ ${ctaBand(`${CITY}'da yolda mı kaldınız?`)}`;
     pages.push({
       path: p.path,
       html: page({
-        path: p.path, title: `${p.title} | TYG`, description: p.description, body,
+        path: p.path, title: fit(TITLE_MAX, `${p.title} | TYG`, p.title), description: p.description, body,
         schema: [
           breadcrumb(crumbs),
           {
@@ -760,4 +774,5 @@ Disallow: /admin.html
 Sitemap: ${SITE}/sitemap.xml
 `);
 
+if (lengthWarnings.length) console.warn("UYARI: arama sonucunda kesilebilecek başlık/açıklama:\n  " + lengthWarnings.join("\n  "));
 console.log(`dist hazır → ${SITE}: ana sayfa + ${districts.length} ilçe + ${semts.length} semt + ${services.length} hizmet + fiyat + ${posts.length} blog yazısı (${urls.length} URL)`);

@@ -1,4 +1,4 @@
-# Devam notu (Claude için) — son güncelleme 2026-12-02
+# Devam notu (Claude için) — son güncelleme 2026-12-03
 
 Bu dosya, işe başka bir bilgisayarda/oturumda devam edilirken bağlamı aktarmak içindir.
 Yeni oturumda: "DEVAM.md'yi oku, kaldığımız yerden devam et."
@@ -83,6 +83,18 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
 - Blog `/blog/`, 3 yazı (`seo.json > blog`).
 - Başlıklarda "En Yakın Çekici". Toplam 54 URL sitemap'te.
 - Rakip analizi: üst sıradaki siteler ilçe ve semt sayfaları, fiyat sayfası, SSS, Google İşletme Profili ve yorum sayısıyla öne çıkıyor.
+
+## SEO raporu ve PageSpeed düzeltmeleri (2026-12-03)
+- SEO raporu (B.A Softworks aracı, 91 puan) maddeleri: meta açıklamalar 120–157, başlıklar ≤60 karakter.
+  build.mjs'de `fit()` adaylardan sığanı seçiyor; sınırı aşan sayfa olursa build "UYARI" yazar.
+- Loader logosuna alt metin eklendi. Hizmet/blog "Detaylı bilgi" linklerine aria-label eklendi.
+- Raporda "LocalBusiness yok" maddesi yanlış alarm: AutomotiveBusiness ve EmergencyService, LocalBusiness'ın alt türleri.
+  Rapor aracının bu alt türleri tanıması gerekiyor. Sokak adresi İşletme Profili açılınca panelden girilecek.
+- Bilerek yapılmayanlar: sosyal medya linkleri (hesap yok), Google Analytics (daha önce bilerek kaldırıldı).
+- PageSpeed (öncesi: mobil 92 / erişilebilirlik 97, masaüstü 99/100):
+  logo-560.webp (38 KB) loader/header/footer'da; hero metni opaklık animasyonsuz (LCP), içerik aynıysa yeniden yazılmıyor,
+  WhatsApp butonu #0f8040 (kontrast), kullanılmayan google.com preconnect kaldırıldı, ETA çubuğu transform ile animasyonlu.
+  Kalan: Google Fonts CSS'i render'ı engelliyor (~740 ms). Çözüm: fontları siteye gömmek (self-host).
 
 ## Sıradaki fikirler (2 aylık bakım dönemleri)
 - Her dönem 1–2 yeni blog yazısı. Konu önerileri: kışın aracı çalıştırma, lastik patlayınca ne yapılır,
