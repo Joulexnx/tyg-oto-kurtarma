@@ -729,7 +729,8 @@ if (!yorumLink) {
 }
 
 /* ---------- Yaz ---------- */
-const STATIC = ["404.html", "admin.html", "style.css", "script.js", "admin.css", "admin.js", "content.json", "assets"];
+const STATIC = ["404.html", "admin.html", "style.css", "script.js", "admin.css", "admin.js", "content.json", "assets",
+  "googlefcae0e888cea3541.html"]; // Search Console doğrulama dosyası: silmeyin
 rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist");
 for (const f of STATIC) cpSync(f, `dist/${f}`, { recursive: true });
@@ -741,7 +742,11 @@ for (const p of pages) {
 }
 
 const urls = [["/", "1.0"], ...pages.filter((p) => !p.noindex).map((p) => [p.path, p.path.startsWith("/blog/") ? "0.6" : "0.8"])];
-writeFileSync("dist/_redirects", yorumLink ? `/yorum  ${yorumLink}  302\n/yorum/  ${yorumLink}  302\n` : "");
+// Eski demo adresi kalıcı olarak asıl alan adına yönlenir (Google eski adresleri yenisiyle değiştirir).
+const OLD_HOSTS = ["https://demo.basoftworks.com.tr", "http://demo.basoftworks.com.tr"].filter((h) => !SITE.endsWith(h.split("//")[1]));
+writeFileSync("dist/_redirects",
+  OLD_HOSTS.map((h) => `${h}/*  ${SITE}/:splat  301!\n`).join("") +
+  (yorumLink ? `/yorum  ${yorumLink}  302\n/yorum/  ${yorumLink}  302\n` : ""));
 writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([p, pr]) => `  <url><loc>${SITE}${p}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority></url>`).join("\n")}
