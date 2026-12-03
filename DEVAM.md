@@ -50,6 +50,8 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
   Sertifika gelince (birkaç dakika) aynı sayfada tygotokurtarma.com.tr › Options › *Set as primary domain*.
   Bu ikisi bitmeden ana adres değiştirilmedi (sertifikasız değiştirmek siteyi bozardı).
   Search Console, Bing ve Yandex bu yüzden henüz yapılmadı; yerel rehber kayıtları bilerek yapılmadı (adres bekleniyor).
+- **Kontrol (2026-12-03 06.17):** Durum aynı. Alan adı çözülüyor, sertifika kendiliğinden gelmedi (SSL hatası),
+  demo adresi 200 ile çalışıyor. Yukarıdaki *Renew certificate* adımı kullanıcı tarafından yapılmalı.
   Kontrol: `Resolve-DnsName tygotokurtarma.com.tr -Server 8.8.8.8`
 
 ### Alan adı açılınca yapılacaklar
