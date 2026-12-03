@@ -101,11 +101,24 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
 - Adres: 860. Cad. No:5, Şafak, 06830 Gölbaşı/Ankara (vergi kaydındaki resmi iş yeri adresi; önceki "867. Sk." yanlıştı). content.json'da; panel kaydında hâlâ eski "Ankara, Türkiye" var,
   build bu genel değeri görünce content.json'daki adresi kullanır. Panelden adres girilirse panel değeri geçerli olur.
   Sitede: iletişim bölümü (ayarlar.adresTam), schema PostalAddress + hasMap, alt sayfa yan kartı, Gölbaşı sayfasında "Merkezimiz" paragrafı.
-- İşletme Profili (tygotokurtarma@gmail.com) açılır açılmaz askıya alındı. Adres satırı çift yazılmıştı, düzeltildi;
-  hizmet bölgesi Ankara + Gölbaşı eklendi. Yeniden inceleme (itiraz) için kanıt belgeleri gerekiyor.
-- Profilde adres GİZLENDİ (hizmet bölgesi işletmesi: müşteri adrese gelmiyor). Sitede adres görünmeye devam ediyor.
-- Askı nedeni: "Aldatıcı içerik". İtiraz TEK SEFERLİK: vergi levhası / sicil / ruhsat / adrese fatura olmadan gönderme.
-  Müşteriden istenecekler: bu belgeler, plakalı ve TYG yazılı çekici fotoğrafları, resmi unvan, kuruluş yılı, enyakin girişi.
+- İşletme Profili (tygotokurtarma@gmail.com, müşterinin Chrome profili) açılır açılmaz askıya alındı. Askı nedeni: "Aldatıcı içerik".
+- Profilde adres YOK/GİZLİ ("Konum yok", hizmet bölgesi işletmesi). Sitede adres görünmeye devam ediyor.
+- Hizmet bölgesi 20 yer (Google sınırı 20): Ankara + Gölbaşı, Çankaya, Keçiören, Yenimahalle, Mamak, Etimesgut, Sincan,
+  Altındağ, Pursaklar, Polatlı, Kahramankazan, Elmadağ, Akyurt, Çubuk, Beypazarı, Haymana, Bala, Kalecik, Kızılcahamam.
+  Sığmayanlar: Ayaş, Çamlıdere, Evren, Güdül, Nallıhan, Şereflikoçhisar. Semtler sığmıyor (sitede semt sayfaları var).
+- Askıdayken profilde gereksiz değişiklik yapma (itirazı zorlaştırabilir).
+
+### İtiraz durumu (GÖNDERİLMEDİ, 2026-12-03)
+- İtiraz TEK SEFERLİK; reddedilirse profil kalıcı kapanır. Akış: support.google.com/business/workflow/13569690 → kanıt yükleme adımında bekliyor.
+- Gelen belgeler (dosyalar repoda YOK, kişisel bilgi içeriyor; kullanıcının Downloads klasöründe):
+  1. Esnaf odası faaliyet belgesi (2021): iş yeri adı "TYG METAL", meslek demir/çelik eşya imalatı, süresi dolmuş → KULLANMA.
+  2. Dijital Vergi Dairesi mükellefiyet yazısı (03.12.2026): faal mükellef, Gölbaşı VD, iş yeri Şafak Mah. 860 Cad. No:5.
+     Faaliyetler: demir kapı/pencere imalatı + otomobil perakende ticareti. Çekici/yol yardım kodu YOK. Kullanılabilir ama tek başına zayıf.
+- Kullanıcı faaliyet kodunu eklettirmeden göndermek istiyor. Karar: kodsuz olur, AMA şunlar gelmeden gönderme:
+  - Çekici ruhsatı (aynı kişi adına, cinsi çekici) + varsa K yetki belgesi
+  - Çekici fotoğrafları: "TYG Oto Kurtarma" yazısı + 0546 512 06 14 görünür, plaka görünür, biri iş yeri önünde
+- Belgeler gelince: itiraz metnini yaz → kullanıcıya göster → onayıyla gönder. İtirazda adres 860. Cad. No:5 (vergi kaydıyla aynı).
+  Metinde açıklanacak: işletme şahıs işletmesi, "TYG" sahibinin baş harfleri, çekici hizmeti hizmet bölgesinde veriliyor.
 
 ## Dizin kayıtları
 - enyakin.com: müşterinin kendi kaydı (2026-12-03 doğrulandı) → https://enyakin.com/27842/tyg-otomotiv.html
@@ -121,6 +134,15 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
   kuruluş yılı, fiyat bilgisi (varsa), dizin kayıtları (Yandex, enyakin, armut, sahibinden).
 - Google İşletme Profili linki gelince panelde *Genel Ayarlar › Google İşletme Profili* alanına yazılmalı (schema'ya hasMap/sameAs olarak girer).
 - Search Console verisi geldikten sonra: hangi sorgularda kaçıncı sırada olunduğuna bakıp başlık ve açıklamaları iyileştir.
+
+## Sıralama durumu (2026-12-03)
+- PageSpeed son ölçüm: masaüstü 100/100/100/100, mobil 98/100/100/100 (Speed Index 3,3 sn; ölçüm oynaması, işlem gerekmez).
+- Google (oturumsuz, Ankara): site dizinde (site: aramasında ilçe sayfaları çıkıyor). "ankara oto kurtarma" ilk 3 sayfada yok,
+  "gölbaşı oto kurtarma" ilk sayfada yok. Üstte harita kutusu (Gölbaşı'ndan 3 çekici, 15–37 yorum) ve rehber siteler var.
+- Gizli/arka plan anahtar kelime EKLENMEYECEK (Google cezası). Kelimeler zaten başlık, açıklama, ilçe/semt sayfalarında görünür halde.
+- Öncelik: 1) İşletme Profili itirazı + yorum toplama 2) Search Console (doğrulama dosyası sitede: googlefcae0e888cea3541.html)
+  3) rehberlere aynı NAP ile kayıt (OtoPak, hemencagir, chekici) 4) blog: "Çekici ücreti ne kadar?", "Oto kurtarma için hangi SRC gerekli?"
+  gibi Google "Diğer sorular" kutusundaki sorular. Kullanıcıya blog yazıları önerildi, henüz cevap yok.
 
 ## Teknik notlar
 - Windows'ta Git: `C:\Program Files\Git\cmd\git.exe`, Node: `C:\Program Files\nodejs` (araç kabuğunda PATH'te olmayabilir).
