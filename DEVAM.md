@@ -94,7 +94,8 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
 - PageSpeed (öncesi: mobil 92 / erişilebilirlik 97, masaüstü 99/100):
   logo-560.webp (38 KB) loader/header/footer'da; hero metni opaklık animasyonsuz (LCP), içerik aynıysa yeniden yazılmıyor,
   WhatsApp butonu #0f8040 (kontrast), kullanılmayan google.com preconnect kaldırıldı, ETA çubuğu transform ile animasyonlu.
-  Kalan: Google Fonts CSS'i render'ı engelliyor (~740 ms). Çözüm: fontları siteye gömmek (self-host).
+- Fontlar siteye gömüldü (assets/fonts, yalnızca latin + latin-ext; @font-face style.css başında). Google Fonts bağlantısı yok,
+  CSP'den fonts.googleapis/gstatic çıkarıldı, fontlar 1 yıl önbellekli. Yeni ağırlık gerekirse aynı yöntemle eklenmeli.
 
 ## Sıradaki fikirler (2 aylık bakım dönemleri)
 - Her dönem 1–2 yeni blog yazısı. Konu önerileri: kışın aracı çalıştırma, lastik patlayınca ne yapılır,
