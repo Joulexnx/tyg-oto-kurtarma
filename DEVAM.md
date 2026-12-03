@@ -52,6 +52,15 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
   Search Console, Bing ve Yandex bu yüzden henüz yapılmadı; yerel rehber kayıtları bilerek yapılmadı (adres bekleniyor).
 - **Kontrol (2026-12-03 06.17):** Durum aynı. Alan adı çözülüyor, sertifika kendiliğinden gelmedi (SSL hatası),
   demo adresi 200 ile çalışıyor. Yukarıdaki *Renew certificate* adımı kullanıcı tarafından yapılmalı.
+- **2026-12-03 sabah — TAMAMLANDI:** Sertifika yenilendi, `tygotokurtarma.com.tr` Netlify'da birincil alan adı.
+  www, http ve eski demo adresi 301 ile https://tygotokurtarma.com.tr'ye yönleniyor (`scripts/build.mjs` → `dist/_redirects`).
+  Search Console: `https://tygotokurtarma.com.tr/` URL-ön eki mülkü HTML dosyasıyla doğrulandı
+  (`googlefcae0e888cea3541.html` repo kökünde ve STATIC listesinde — **silmeyin**). `sitemap.xml` gönderildi
+  (ilk okuma "Getirilemedi": alan adı yeni açıldığı için, Google tekrar deneyecek), ana sayfa için dizine ekleme istendi.
+  Bing: Google ile giriş yapıldı; "Import from GSC" Google onay ekranında kaldı, onayı kullanıcı verecek.
+  Yandex: yapılmadı. Yerel rehberler: adres/İşletme Profili sonrası.
+  Teslimde: müşterinin e-postasını Search Console (Ayarlar › Kullanıcılar ve izinler) ve Bing (Settings › User management)
+  hesaplarına sahip olarak ekleyin.
   Kontrol: `Resolve-DnsName tygotokurtarma.com.tr -Server 8.8.8.8`
 
 ### Alan adı açılınca yapılacaklar
