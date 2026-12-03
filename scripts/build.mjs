@@ -730,7 +730,8 @@ if (!yorumLink) {
 
 /* ---------- Yaz ---------- */
 const STATIC = ["404.html", "admin.html", "style.css", "script.js", "admin.css", "admin.js", "content.json", "assets",
-  "googlefcae0e888cea3541.html"]; // Search Console doğrulama dosyası: silmeyin
+  "googlefcae0e888cea3541.html", // Search Console doğrulama dosyası: silmeyin
+  "7ad4eb71e8f6fe10119588382ac2a51a.txt"]; // IndexNow anahtarı (Bing/Yandex): silmeyin
 rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist");
 for (const f of STATIC) cpSync(f, `dist/${f}`, { recursive: true });
