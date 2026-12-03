@@ -120,6 +120,18 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
 - Belgeler gelince: itiraz metnini yaz → kullanıcıya göster → onayıyla gönder. İtirazda adres 860. Cad. No:5 (vergi kaydıyla aynı).
   Metinde açıklanacak: işletme şahıs işletmesi, "TYG" sahibinin baş harfleri, çekici hizmeti hizmet bölgesinde veriliyor.
 
+### YENİ İşletme Profili (2026-12-03, kullanıcı başka bir Gmail ile açtı — öneriye rağmen)
+- Ad: "Gölbaşı TYG Oto Kurtarma", kategori Çekici Hizmeti, doğrulandı (mavi tik), adres gizli. CID: 4720785240050852203
+  → https://maps.google.com/?cid=4720785240050852203 (content.json `haritaLinki`, schema hasMap + sameAs, footer "Google'da biz").
+- Yorum linki: https://g.page/r/CWthI_4pmYNBECE/review → content.json `yorumLinki`; https://tygotokurtarma.com.tr/yorum 302 ile buraya gider.
+- Instagram: https://www.instagram.com/tygotomotiv/ ("TYG OTOMOTİV", aynı telefon, kayar kasa çekici paylaşımları) → `instagram`, schema sameAs, footer.
+- Panel kaydında bu üç alan boş; build boş panel değerinde content.json'u kullanır. Panelde Instagram alanı da var.
+- **Kullanıcıya önerilen, profilde YAPILMASI GEREKEN (tek seferde):** telefon sitedeki 0546 512 06 14 olmalı (profilde farklı numara var);
+  ad gerçek hayattaki ad olmalı (Instagram/enyakin: "TYG Otomotiv"; "Gölbaşı" ve "Oto Kurtarma" adda kalırsa askı riski — eski profil
+  büyük ihtimalle bu yüzden askıya alındı); çalışma saatleri 24 saat açık; Instagram bağlantısı; çekici/iş yeri fotoğrafları.
+- Eski (askıdaki) profile itiraz GÖNDERİLMEYECEK (iki profil birbirine bağlanır).
+- Sitede marka adı hâlâ "TYG Oto Kurtarma"; profil adı kesinleşince schema `name`/`alternateName` ona göre güncellenebilir.
+
 ## Dizin kayıtları
 - enyakin.com: müşterinin kendi kaydı (2026-12-03 doğrulandı) → https://enyakin.com/27842/tyg-otomotiv.html
   Ad "Tyg Otomotiv", Ankara / Gölbaşı, Çekici, 7/24. **Eksik:** telefon, web sitesi, adres, açıklama (arayan enyakin çağrı merkezine düşüyor).
