@@ -103,6 +103,9 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
   Sitede: iletişim bölümü (ayarlar.adresTam), schema PostalAddress + hasMap, alt sayfa yan kartı, Gölbaşı sayfasında "Merkezimiz" paragrafı.
 - İşletme Profili (tygotokurtarma@gmail.com) açılır açılmaz askıya alındı. Adres satırı çift yazılmıştı, düzeltildi;
   hizmet bölgesi Ankara + Gölbaşı eklendi. Yeniden inceleme (itiraz) için kanıt belgeleri gerekiyor.
+- Profilde adres GİZLENDİ (hizmet bölgesi işletmesi: müşteri adrese gelmiyor). Sitede adres görünmeye devam ediyor.
+- Askı nedeni: "Aldatıcı içerik". İtiraz TEK SEFERLİK: vergi levhası / sicil / ruhsat / adrese fatura olmadan gönderme.
+  Müşteriden istenecekler: bu belgeler, plakalı ve TYG yazılı çekici fotoğrafları, resmi unvan, kuruluş yılı, enyakin girişi.
 
 ## Dizin kayıtları
 - enyakin.com: müşterinin kendi kaydı (2026-12-03 doğrulandı) → https://enyakin.com/27842/tyg-otomotiv.html
