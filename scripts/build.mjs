@@ -42,6 +42,8 @@ async function loadContent() {
       if (GENERIC_ADDR.test(saved.ayarlar?.adres || "") && !GENERIC_ADDR.test(base.ayarlar?.adres || "")) {
         for (const k of ["adres", "ilce", "postaKodu"]) ayarlar[k] = base.ayarlar[k];
       }
+      // Panelde boş bırakılan bağlantılar content.json'daki değeri silmesin (panel kaydı eski/boş olabilir)
+      for (const k of ["yorumLinki", "haritaLinki"]) if (!saved.ayarlar[k] && base.ayarlar[k]) ayarlar[k] = base.ayarlar[k];
       return {
         ...base, ...saved,
         ayarlar,
