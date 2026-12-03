@@ -141,7 +141,7 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
 ## Sıradaki fikirler (2 aylık bakım dönemleri)
 - Her dönem 1–2 yeni blog yazısı. Konu önerileri: kışın aracı çalıştırma, lastik patlayınca ne yapılır,
   otoyolda arıza, şehirlerarası araç taşıma nasıl yapılır.
-- Yeni semtler: Sincan Fatih, Keçiören merkez, Pursaklar, Gölbaşı İncek vb.
+- Yeni semtler: Sincan Fatih, Keçiören merkez, Pursaklar vb. (Gölbaşı semtleri 2026-12-03'te eklendi.)
 - Müşteriden istenecekler: Google İşletme Profili (en önemlisi) ve oradan yorum toplama, gerçek araç ve ekip fotoğrafları,
   kuruluş yılı, fiyat bilgisi (varsa), dizin kayıtları (Yandex, enyakin, armut, sahibinden).
 - Google İşletme Profili linki gelince panelde *Genel Ayarlar › Google İşletme Profili* alanına yazılmalı (schema'ya hasMap/sameAs olarak girer).
@@ -168,6 +168,21 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
 - Askıdaki İşletme Profili için yeni Gmail ile ikinci profil AÇILMAYACAK (askıdan kaçma = iki profil de kalıcı kapanma riski,
   itiraz hakkı yanar). Kullanıcıya önerilen: bugün çekici fotoğrafları, vergi kaydına çekici/yol yardım faaliyet kodu, sonra itiraz;
   bu arada Bing Places, Apple Business Connect, Yandex Haritalar, rehberler (aynı NAP).
+
+## Rakip analizi ve Gölbaşı sayfaları (2026-12-03, ikinci bilgisayar)
+- golbasiotokurtarma.com.tr sayfa içi SEO'da zayıf (H1 yok, ~265 kelime, schema yok) ama birebir alan adı, yaş ve
+  ~50 ince Gölbaşı mahalle/yol sayfasıyla üstte. Harita kutusunda isimleri anahtar kelimeli, 18–41 yorumlu rakipler var.
+- Bizim durum: "tyg oto kurtarma" 1. sıra; "gölbaşı oto kurtarma" ilk 50'de yok; "ankara oto kurtarma" ilk 10'da yok.
+- 12 yeni Gölbaşı sayfası yayında (toplam 29 semt, sitemap 70 URL): Şafak (merkezimiz, Gölbaşı Sanayi Sitesi), İncek, Kızılcaşar,
+  Taşpınar, Gölbaşı Bahçelievler (Çankaya Bahçelievler ile çakışmasın diye bu ad), Karşıyaka, Eymir, Mogan Gölü, Oğulbey,
+  Konya Yolu, Haymana Yolu, Ankara–Niğde Otoyolu. Gölbaşı ilçe sayfası genişletildi (~975 kelime, 6 SSS, komşular + Bala, Haymana).
+- seo.json'da yeni isteğe bağlı alanlar: semt ve ilçe kayıtlarında `metin` (ek paragraflar) ve `sss` (sayfaya ek SSS).
+  Semt başlıkları artık 60 karaktere sığdırılıyor.
+- Google'da dizine ekleme istendi: Şafak ve Gölbaşı ilçe sayfası (Gölbaşı'nda ilk denemede "Hata" çıktı, ikincisi kabul göründü).
+  Konya Yolu isteği doğrulanamadı. Kalanlar için sonraki günlerde URL denetimiyle istenebilir (günlük kota ~10);
+  IndexNow ve site haritası zaten bildiriyor.
+- Sıradaki adımlar: Gölbaşı'nda yeni mahalle sayfaları (Gaziosmanpaşa, Hacılar, Karagedik vb. — yalnızca doğrulanmış coğrafya),
+  İşletme Profili adı/telefonu düzeltilince schema name/alternateName güncellemesi, yorum toplama (/yorum).
 
 ## Teknik notlar
 - Windows'ta Git: `C:\Program Files\Git\cmd\git.exe`, Node: `C:\Program Files\nodejs` (araç kabuğunda PATH'te olmayabilir).
