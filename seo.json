@@ -350,18 +350,43 @@
       "de": "Gölbaşı'nda",
       "den": "Gölbaşı'ndan",
       "mahalleler": [
-        "İncek",
-        "Mogan Gölü çevresi",
+        "Şafak",
         "Bahçelievler",
-        "Karşıyaka"
+        "Karşıyaka",
+        "Gaziosmanpaşa",
+        "İncek",
+        "Kızılcaşar",
+        "Taşpınar",
+        "Oğulbey",
+        "Eymir"
       ],
       "yollar": [
         "Konya Yolu",
+        "Ankara–Niğde Otoyolu",
+        "Haymana Yolu",
         "Ankara Çevre Yolu"
       ],
       "komsular": [
         "Çankaya",
-        "Mamak"
+        "Mamak",
+        "Bala",
+        "Haymana"
+      ],
+      "not": "Gölbaşı bizim kendi ilçemiz. Ekiplerimiz ilçenin içinde olduğu için Gölbaşı merkezine, İncek ve Kızılcaşar tarafına, göl çevresine ve ilçeden geçen ana yollara hızlı ulaşabiliyoruz.",
+      "metin": [
+        "Gölbaşı Sanayi Sitesi merkezimizin hemen yanında. Aracınızı bulunduğu yerden alıp sanayideki servisinize, kaportacınıza ya da lastikçinize doğrudan teslim ediyoruz; servisten çıkan aracı da evinize götürüyoruz.",
+        "Mogan ve Eymir gölleri çevresinde hafta sonları trafik artar; göle gelen ziyaretçilerin aküsü bitebilir ya da lastiği patlayabilir. Bu tür durumlarda önce yerinde çözmeyi deniyoruz, olmazsa aracı taşıyoruz.",
+        "Kış aylarında Gölbaşı'nda sabahları buzlanma ve soğuk nedeniyle akü sorunları sık görülür. Aracınız çalışmıyorsa akü takviyesiyle başlıyor, gerekirse aracı servise çekiyoruz."
+      ],
+      "sss": [
+        {
+          "soru": "Gölbaşı'nda merkeziniz nerede?",
+          "cevap": "Merkezimiz Şafak Mahallesi'nde, Gölbaşı Sanayi Sitesi'nin yanında. Adresimiz sayfanın yan tarafında ve iletişim bölümünde yazıyor."
+        },
+        {
+          "soru": "Aracımı Gölbaşı Sanayi Sitesi'ne götürebilir misiniz?",
+          "cevap": "Evet. Aracınızı bulunduğu yerden alıp sanayi sitesindeki servisinize teslim ediyoruz."
+        }
       ]
     },
     "Polatlı": {
@@ -821,6 +846,247 @@
         "Siteler",
         "Ulus",
         "Kızılay"
+      ]
+    },
+    "Şafak": {
+      "ilce": "Gölbaşı",
+      "de": "Şafak Mahallesi'nde",
+      "den": "Şafak Mahallesi'nden",
+      "yollar": [
+        "Gölbaşı Sanayi Sitesi",
+        "Konya Yolu",
+        "Haymana Yolu"
+      ],
+      "not": "Merkezimiz Şafak Mahallesi'nde, Gölbaşı Sanayi Sitesi'nin hemen yanında. Bu yüzden Şafak ve çevresinde yolda kalan araçlara ilk ulaşan ekip çoğu zaman biz oluyoruz.",
+      "metin": [
+        "Sanayi sitesindeki servislere, kaportacılara ve lastikçilere araç taşıma işini sık yapıyoruz. Aracınızı evinizden ya da kaldığı yerden alıp Gölbaşı Sanayi Sitesi'ndeki ustanıza doğrudan teslim edebiliriz.",
+        "Servisten çıkan aracınızın eve ya da başka bir şehre götürülmesi gerekiyorsa onu da üstleniyoruz."
+      ],
+      "sss": [
+        {
+          "soru": "Aracımı Gölbaşı Sanayi Sitesi'ndeki servise götürebilir misiniz?",
+          "cevap": "Evet. Aracınızı bulunduğu yerden alıp sanayi sitesindeki servisinize teslim ediyoruz. Servis adını ve adresini aradığınızda söylemeniz yeterli."
+        }
+      ],
+      "yakin": [
+        "Gölbaşı Bahçelievler",
+        "Karşıyaka",
+        "Konya Yolu"
+      ]
+    },
+    "İncek": {
+      "ilce": "Gölbaşı",
+      "yollar": [
+        "İncek Bulvarı",
+        "Konya Yolu"
+      ],
+      "not": "İncek Bulvarı ve çevresindeki sitelerde aracı çalışmayan, aküsü biten ya da lastiği patlayan sürücülere 7/24 ulaşıyoruz.",
+      "metin": [
+        "Site otoparklarında ve kapalı garajlarda kalan araçları, alçak tavan durumuna göre uygun araçla çıkarıyoruz. Aradığınızda otoparkın giriş yüksekliğini söylerseniz doğru ekipmanla geliriz."
+      ],
+      "sss": [
+        {
+          "soru": "Kapalı otoparkta kalan aracımı çıkarabilir misiniz?",
+          "cevap": "Çoğu durumda evet. Otoparkın giriş yüksekliğini ve aracın durumunu sorup buna uygun ekipmanla geliyoruz; araç çalışmıyorsa önce akü takviyesi deniyoruz."
+        }
+      ],
+      "yakin": [
+        "Kızılcaşar",
+        "Taşpınar",
+        "Konya Yolu"
+      ]
+    },
+    "Kızılcaşar": {
+      "ilce": "Gölbaşı",
+      "yollar": [
+        "İncek Bulvarı",
+        "Konya Yolu"
+      ],
+      "not": "Kızılcaşar'daki yeni yerleşim alanlarında ve İncek Bulvarı bağlantısında yolda kalan araçlara hızlı ulaşıyoruz.",
+      "metin": [
+        "Sabah işe çıkarken aracınız çalışmadıysa önce akü takviyesi deniyoruz; çoğu zaman araç yerinde çalışır ve çekiciye gerek kalmaz. Çalışmazsa aracınızı istediğiniz servise taşıyoruz."
+      ],
+      "yakin": [
+        "İncek",
+        "Taşpınar",
+        "Konya Yolu"
+      ]
+    },
+    "Taşpınar": {
+      "ilce": "Gölbaşı",
+      "yollar": [
+        "İncek Bulvarı",
+        "Konya Yolu"
+      ],
+      "not": "Taşpınar ve İncek Bulvarı bağlantısında arıza yapan, kaza karışan ya da yolda kalan araçlara gece gündüz hizmet veriyoruz.",
+      "metin": [
+        "Yeni yapılaşmanın sürdüğü bölgelerde adres tarif etmek zor olabilir. WhatsApp'tan konumunuzu gönderirseniz ekibimiz sizi doğrudan bulur."
+      ],
+      "yakin": [
+        "Kızılcaşar",
+        "İncek",
+        "Konya Yolu"
+      ]
+    },
+    "Gölbaşı Bahçelievler": {
+      "ilce": "Gölbaşı",
+      "de": "Gölbaşı Bahçelievler'de",
+      "den": "Gölbaşı Bahçelievler'den",
+      "yollar": [
+        "Gölbaşı merkez",
+        "Konya Yolu"
+      ],
+      "not": "Gölbaşı Bahçelievler Mahallesi, merkezimize en yakın mahallelerden biri; ilçe merkezinde yolda kalan araçlara kısa sürede ulaşıyoruz.",
+      "metin": [
+        "Ankara'da Çankaya'da da bir Bahçelievler bulunuyor. Arayınca Gölbaşı Bahçelievler'de olduğunuzu söylerseniz ekibi doğru adrese hemen yönlendiririz."
+      ],
+      "yakin": [
+        "Şafak",
+        "Karşıyaka",
+        "Mogan Gölü"
+      ]
+    },
+    "Karşıyaka": {
+      "ilce": "Gölbaşı",
+      "de": "Gölbaşı Karşıyaka'da",
+      "den": "Gölbaşı Karşıyaka'dan",
+      "yollar": [
+        "Gölbaşı merkez",
+        "Haymana Yolu"
+      ],
+      "not": "Gölbaşı Karşıyaka Mahallesi'nde ve göl kıyısına inen yollarda yolda kalan sürücülere 7/24 çekici ve yol yardım hizmeti veriyoruz.",
+      "metin": [
+        "Hafta sonları göl çevresinde trafik yoğunlaşır. Aracınız arıza yaptıysa güvenli bir cebe çekip dörtlüleri yakın, konumunuzu bize iletin."
+      ],
+      "yakin": [
+        "Gölbaşı Bahçelievler",
+        "Mogan Gölü",
+        "Şafak"
+      ]
+    },
+    "Eymir": {
+      "ilce": "Gölbaşı",
+      "de": "Eymir'de",
+      "den": "Eymir'den",
+      "yollar": [
+        "Eymir Gölü çevresi",
+        "Konya Yolu"
+      ],
+      "not": "Eymir Gölü çevresinde ve göle çıkan yollarda aracı arızalanan, aküsü biten ya da lastiği patlayan ziyaretçilere ulaşıyoruz.",
+      "metin": [
+        "Göl çevresinde akşam saatlerinde aracınız çalışmazsa ışıklı ve güvenli bir alanda bekleyin. Konumunuzu WhatsApp'tan göndermeniz ekibin sizi bulmasını hızlandırır."
+      ],
+      "yakin": [
+        "Mogan Gölü",
+        "Oğulbey",
+        "Konya Yolu"
+      ]
+    },
+    "Mogan Gölü": {
+      "ilce": "Gölbaşı",
+      "de": "Mogan Gölü çevresinde",
+      "den": "Mogan Gölü çevresinden",
+      "yollar": [
+        "Haymana Yolu",
+        "Gölbaşı merkez"
+      ],
+      "not": "Mogan Gölü kıyısında, mesire alanlarında ve göl çevresindeki yollarda yolda kalan araçlara 7/24 hizmet veriyoruz.",
+      "metin": [
+        "Hafta sonu ve tatil günlerinde göl çevresine gelen ziyaretçilerin aküsü bitebilir, lastiği patlayabilir. Önce yerinde çözmeyi deniyoruz; olmazsa aracınızı istediğiniz servise taşıyoruz."
+      ],
+      "sss": [
+        {
+          "soru": "Mogan Gölü kıyısında aracım çamura saplandı, çıkarabilir misiniz?",
+          "cevap": "Aracın durumuna ve zemine göre değerlendiriyoruz. Aradığınızda fotoğraf ya da konum gönderirseniz uygun ekipmanla geliyoruz."
+        }
+      ],
+      "yakin": [
+        "Karşıyaka",
+        "Eymir",
+        "Haymana Yolu"
+      ]
+    },
+    "Oğulbey": {
+      "ilce": "Gölbaşı",
+      "yollar": [
+        "Ankara–Niğde Otoyolu",
+        "Konya Yolu"
+      ],
+      "not": "Oğulbey ve çevresinde aracı arızalanan ya da yolda kalan sürücülere gece gündüz çekici hizmeti veriyoruz.",
+      "metin": [
+        "Merkeze uzak, sakin bölgelerde gece yolda kalmak tedirgin edici olabilir. Arayın, ekibimiz yola çıktığında size haber verelim ve varış süresini söyleyelim."
+      ],
+      "yakin": [
+        "Eymir",
+        "Ankara–Niğde Otoyolu",
+        "Konya Yolu"
+      ]
+    },
+    "Konya Yolu": {
+      "ilce": "Gölbaşı",
+      "de": "Konya Yolu'nda",
+      "den": "Konya Yolu'ndan",
+      "yollar": [
+        "Gölbaşı kesimi",
+        "Ankara Çevre Yolu bağlantısı"
+      ],
+      "not": "Konya Yolu'nun Gölbaşı kesiminde arıza yapan, lastiği patlayan ya da kaza karışan araçlara ulaşıyoruz. Merkezimiz yola yakın olduğu için bu güzergâhta hızlı hareket edebiliyoruz.",
+      "metin": [
+        "Bu yolda trafik hızlı akar. Aracınız durursa emniyet şeridine çekin, dörtlüleri yakın, reflektörü koyun ve bariyerin arkasında bekleyin. Konumunuzu bildirirken hangi yöne gittiğinizi de söyleyin.",
+        "Aracınızı Gölbaşı'ndaki bir servise, Ankara içinde istediğiniz adrese ya da Konya istikametinde başka bir şehre taşıyabiliriz."
+      ],
+      "sss": [
+        {
+          "soru": "Konya Yolu'nda hangi yöne gittiğimi söylemem neden önemli?",
+          "cevap": "Yol ayrılmış şeritli olduğu için ekibin doğru yönden gelmesi gerekir. Yönünüzü ve yakındaki bir tabela ya da çıkışı söylerseniz sizi daha çabuk buluruz."
+        }
+      ],
+      "yakin": [
+        "Şafak",
+        "İncek",
+        "Ankara–Niğde Otoyolu"
+      ]
+    },
+    "Haymana Yolu": {
+      "ilce": "Gölbaşı",
+      "de": "Haymana Yolu'nda",
+      "den": "Haymana Yolu'ndan",
+      "yollar": [
+        "Gölbaşı çıkışı",
+        "Mogan Gölü çevresi"
+      ],
+      "not": "Gölbaşı'ndan Haymana istikametine giden yolda arıza yapan ya da yolda kalan araçlara 7/24 çekici gönderiyoruz.",
+      "metin": [
+        "Şehir dışına doğru ilerledikçe yol kenarında güvenli durma yeri azalır. Aracınızı mümkün olduğunca yolun dışına çekin, dörtlüleri yakın ve konumunuzu WhatsApp'tan gönderin."
+      ],
+      "yakin": [
+        "Mogan Gölü",
+        "Karşıyaka",
+        "Şafak"
+      ]
+    },
+    "Ankara–Niğde Otoyolu": {
+      "ilce": "Gölbaşı",
+      "de": "Ankara–Niğde Otoyolu'nda",
+      "den": "Ankara–Niğde Otoyolu'ndan",
+      "yollar": [
+        "Gölbaşı bağlantısı"
+      ],
+      "not": "Ankara–Niğde Otoyolu'nun Gölbaşı tarafında arıza yapan, yakıtı biten ya da kaza karışan araçlara çekici gönderiyoruz.",
+      "metin": [
+        "Otoyolda araç dışında beklemek tehlikelidir. Emniyet şeridine çekin, dörtlüleri yakın, reflektörü koyun ve yolcularla birlikte bariyerin arkasına geçin. Konumunuzu bildirirken gittiğiniz yönü ve en yakın kilometre tabelasını söyleyin.",
+        "Aracınızı otoyoldan alıp Ankara'da istediğiniz servise ya da başka bir şehre taşıyabiliriz."
+      ],
+      "sss": [
+        {
+          "soru": "Otoyolda aracım bozuldu, ne yapmalıyım?",
+          "cevap": "Emniyet şeridine çekin, dörtlüleri yakın, reflektörü koyun ve araçtan inip bariyerin arkasında bekleyin. Ardından bizi arayıp yönünüzü ve en yakın kilometre tabelasını söyleyin."
+        }
+      ],
+      "yakin": [
+        "Oğulbey",
+        "Konya Yolu",
+        "Eymir"
       ]
     }
   },

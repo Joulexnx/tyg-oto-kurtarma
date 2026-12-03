@@ -406,6 +406,7 @@ districts.forEach(({ name, d, path }, i) => {
       ? `${listTr(yollar)} üzerinde kalan araçlara da müdahale ediyoruz. Hızlı akan yollarda emniyet şeridine çekip dörtlüleri yakın ve ekibimizi bariyerin arkasında, güvenli bir yerde bekleyin.`
       : "",
     d.not || "",
+    ...(d.metin || []),
     `Fiyatı yola çıkmadan önce söylüyoruz, sonradan ek ücret çıkmaz. Aracınızı ${abl} istediğiniz servise, evinize ya da ${CITY} dışına taşıyabiliriz.`,
   ].filter(Boolean);
 
@@ -414,6 +415,7 @@ districts.forEach(({ name, d, path }, i) => {
     { soru: `${loc} gece de çekici hizmeti var mı?`, cevap: `Evet. ${loc} gece, hafta sonu ve resmi tatiller dahil 7/24 hizmet veriyoruz.` },
     { soru: `${loc} çekici ücreti ne kadar?`, cevap: "Ücret; aracın bulunduğu yer, götürüleceği adres ve araç tipine göre değişir. Fiyatı yola çıkmadan önce net olarak bildiriyoruz." },
     { soru: `Aracımı ${abl} başka bir şehre taşıyabilir misiniz?`, cevap: `Evet. ${abl} Türkiye'nin her yerine şehirlerarası araç taşıma yapıyoruz.` },
+    ...(d.sss || []),
   ];
 
   const neighbors = (d.komsular || []).map((n) => districtByName[n]).filter(Boolean);
@@ -570,8 +572,9 @@ semts.forEach(({ name, s, path, parent }, i) => {
     { soru: `${loc} en yakın çekici ne kadar sürede gelir?`, cevap: `Varış süresi trafiğe ve tam konumunuza göre değişir. Aradığınızda ${name} için net bir süre söylüyor, en yakın ekibimizi yönlendiriyoruz.` },
     { soru: `${loc} gece çekici bulabilir miyim?`, cevap: `Evet. ${loc} gece, hafta sonu ve bayramlar dahil 7/24 çekici ve yol yardım hizmeti veriyoruz.` },
     { soru: `${loc} çekici ücreti ne kadar?`, cevap: "Ücret mesafe, araç tipi ve aracın durumuna göre değişir. Fiyatı yola çıkmadan önce net olarak bildiriyoruz, sonradan ek ücret çıkmaz." },
+    ...(s.sss || []),
   ];
-  const title = `${name} Çekici 7/24 – En Yakın Oto Kurtarma | TYG`;
+  const title = fit(TITLE_MAX, `${name} Çekici 7/24 – En Yakın Oto Kurtarma | TYG`, `${name} Çekici 7/24 – Oto Kurtarma | TYG`, `${name} Çekici 7/24 | TYG`);
   const description = fit(DESC_MAX,
     `${name} çekici ve oto kurtarma: ${loc} 7/24 en yakın çekici, akü takviyesi, lastik değişimi ve yol yardım. ${parent.name} genelinde hızlı hizmet, fiyat yola çıkmadan bildirilir.`,
     `${name} çekici ve oto kurtarma: ${loc} 7/24 en yakın çekici, akü takviyesi, lastik değişimi ve yol yardım. Fiyat yola çıkmadan bildirilir.`,
@@ -590,6 +593,7 @@ semts.forEach(({ name, s, path, parent }, i) => {
           <h2>${esc(loc)} 7/24 çekici hizmeti</h2>
           <p>${esc(intros[i % intros.length])}</p>
           ${s.not ? `<p>${esc(s.not)}</p>` : ""}
+          ${(s.metin || []).map((p) => `<p>${esc(p)}</p>`).join("\n          ")}
           ${yollar.length ? `<p>${esc(listTr(yollar))} çevresinde kalan araçlara da müdahale ediyoruz. Ekibimizi beklerken dörtlüleri yakın ve mümkünse aracı yolun dışına, güvenli bir yere çekin.</p>` : ""}
           <p>${esc(name)}, <a href="${parent.path}">${esc(parent.name)} oto kurtarma</a> hizmet bölgemizin bir parçası; ${esc(pLoc)} her mahalleye hizmet veriyoruz. Aracınızı ${esc(abl)} istediğiniz servise, evinize ya da ${esc(CITY)} dışına taşıyabiliriz.</p>
           <h3>${esc(loc)} verdiğimiz hizmetler</h3>
