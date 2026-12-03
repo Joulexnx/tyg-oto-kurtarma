@@ -97,6 +97,12 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
 - Fontlar siteye gömüldü (assets/fonts, yalnızca latin + latin-ext; @font-face style.css başında). Google Fonts bağlantısı yok,
   CSP'den fonts.googleapis/gstatic çıkarıldı, fontlar 1 yıl önbellekli. Yeni ağırlık gerekirse aynı yöntemle eklenmeli.
 
+## Dizin kayıtları
+- enyakin.com: müşterinin kendi kaydı (2026-12-03 doğrulandı) → https://enyakin.com/27842/tyg-otomotiv.html
+  Ad "Tyg Otomotiv", Ankara / Gölbaşı, Çekici, 7/24. **Eksik:** telefon, web sitesi, adres, açıklama (arayan enyakin çağrı merkezine düşüyor).
+  Müşteri kaydı sahiplenip telefon 0546 512 06 14, site https://tygotokurtarma.com.tr ve İşletme Profili ile birebir aynı ad/adresi girmeli (NAP tutarlılığı).
+  Kayıt tamamlanınca schema sameAs listesine eklenebilir.
+
 ## Sıradaki fikirler (2 aylık bakım dönemleri)
 - Her dönem 1–2 yeni blog yazısı. Konu önerileri: kışın aracı çalıştırma, lastik patlayınca ne yapılır,
   otoyolda arıza, şehirlerarası araç taşıma nasıl yapılır.
