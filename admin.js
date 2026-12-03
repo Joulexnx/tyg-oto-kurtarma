@@ -51,6 +51,7 @@ const SECTIONS = [
       { path: "ayarlar.ilce", label: "İlçe", hint: "Örn: Yenimahalle" },
       { path: "ayarlar.postaKodu", label: "Posta kodu", hint: "Örn: 06370", pattern: /^$|^[0-9]{5}$/ },
       { path: "ayarlar.haritaLinki", label: "Google İşletme Profili / Haritalar linki", hint: "İsteğe bağlı. Google Haritalar'daki işletme sayfanızın linki.", wide: true, pattern: /^$|^https:\/\/\S+$/ },
+      { path: "ayarlar.instagram", label: "Instagram hesabı linki", hint: "Örn: https://www.instagram.com/hesapadi/ — Google'a site ve hesabın aynı işletme olduğunu bildirir.", wide: true, pattern: /^$|^https:\/\/\S+$/ },
       { path: "ayarlar.yorumLinki", label: "Google yorum yazma linki", hint: "İşletme Profili › 'Yorum iste' bağlantısı. sitenizin /yorum adresi buraya yönlenir (QR kart, WhatsApp mesajı için).", wide: true, pattern: /^$|^https:\/\/\S+$/ },
     ],
   },

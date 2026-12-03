@@ -43,7 +43,7 @@ async function loadContent() {
         for (const k of ["adres", "ilce", "postaKodu"]) ayarlar[k] = base.ayarlar[k];
       }
       // Panelde boş bırakılan bağlantılar content.json'daki değeri silmesin (panel kaydı eski/boş olabilir)
-      for (const k of ["yorumLinki", "haritaLinki"]) if (!saved.ayarlar[k] && base.ayarlar[k]) ayarlar[k] = base.ayarlar[k];
+      for (const k of ["yorumLinki", "haritaLinki", "instagram"]) if (!saved.ayarlar[k] && base.ayarlar[k]) ayarlar[k] = base.ayarlar[k];
       return {
         ...base, ...saved,
         ayarlar,
@@ -205,7 +205,10 @@ const business = () => {
       itemListElement: services.map((h) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: h.baslik, url: `${SITE}${h.path}` } })),
     },
   };
-  if (A.haritaLinki) { b.hasMap = A.haritaLinki; b.sameAs = [A.haritaLinki]; }
+  // sameAs: Google İşletme Profili + sosyal hesaplar → Google site, profil ve Instagram'ı aynı işletme olarak eşleştirir
+  const sameAs = [A.haritaLinki, A.instagram].filter((u) => /^https:\/\/\S+$/.test(u || ""));
+  if (sameAs.length) b.sameAs = sameAs;
+  if (A.haritaLinki) b.hasMap = A.haritaLinki;
   else if (street) b.hasMap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${FIRMA}, ${A.adresTam}`)}`;
   return b;
 };
@@ -254,6 +257,15 @@ const stripMarkers = (html) => html.replace(/<!--\/?[#@]\w+-->/g, "");
 /* ---------- Ana sayfa ---------- */
 home = fill(home, "footerServices", services.map((h) => `<li><a href="${h.path}">${esc(h.baslik)}</a></li>`).join(""));
 home = fill(home, "footerDistricts", districts.map((x) => `<a href="${x.path}">${esc(x.name)} Oto Kurtarma</a>`).join(" · "));
+{
+  const isUrl = (u) => /^https:\/\/\S+$/.test(u || "");
+  const links = [
+    isUrl(A.haritaLinki) && `<a href="${esc(A.haritaLinki)}" target="_blank" rel="noopener">Google'da biz</a>`,
+    isUrl(A.instagram) && `<a href="${esc(A.instagram)}" target="_blank" rel="noopener">Instagram</a>`,
+    isUrl(A.yorumLinki) && `<a href="/yorum">Bize yorum yazın</a>`,
+  ].filter(Boolean);
+  home = fill(home, "footerLinks", links.join(" · "));
+}
 home = applyContent(home);
 
 const HEADER = absolutize(block("header"));
