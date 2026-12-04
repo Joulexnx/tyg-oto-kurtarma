@@ -184,6 +184,20 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
 - Sıradaki adımlar: Gölbaşı'nda yeni mahalle sayfaları (Gaziosmanpaşa, Hacılar, Karagedik vb. — yalnızca doğrulanmış coğrafya),
   İşletme Profili adı/telefonu düzeltilince schema name/alternateName güncellemesi, yorum toplama (/yorum).
 
+## Gerçek fotoğraflar ve içerik (2026-12-04)
+- Müşterinin gönderdiği 13 fotoğraftan 8'i `assets/foto/<ad>-640|1200.webp` (4:3) olarak eklendi: merkez (dükkân + çekici + tabela),
+  gece-tir, kaza-audi, yol-kenari, iveco-yuklu, agir-cekici, agir-yuk, surucu. og-image.jpg artık merkez fotoğrafı.
+  Kullanılmayanlar: üzerinde başka firma adı olan kasalar (SAYHAN, ÖLMEZ VİNÇ) ve sahibinin portresi.
+  iveco-yuklu'da yandaki park halindeki aracın plakası kırpıldı, yol-kenari'nda müşteri aracının plakası bulanıklaştırıldı.
+- build.mjs: `PHOTOS` (alt metinler), `ROTATE`, `SERVICE_PHOTO`, `photo()`. İlçe ve semt sayfalarında 1 fotoğraf (merkez ilçesi ve
+  adresin mahallesi = merkez fotoğrafı), hizmet sayfalarında slug'a göre, blogda `foto` alanı varsa ilk bölümden sonra.
+  Ana sayfada "Sahadan" galerisi (#filo, 8 foto). Schema `image` artık dizi (og + 3 fotoğraf).
+- `not` paragrafı olmayan 8 ilçeye özgü metin eklendi (Mamak, Etimesgut, Altındağ, Kahramankazan, Elmadağ, Akyurt, Çubuk, Ayaş).
+- Yeni blog: oto-kurtarici-kac-ton (foto gece-tir, hizmet cekici). "Çekici ücreti" ve "kaza sonrası sigorta" yazıları yazıldı
+  ama yayınlanmadı: biri fiyat sayfasıyla çakışıyor, diğeri sigorta/kasko yasağına takılıyor.
+- Not: fotoğraflardaki "GÖNÜL İŞ" logolu kasalar ve tabela, aynı iş yerinin çekici kasası da ürettiğini gösteriyor (vergi kaydındaki
+  demir/çelik faaliyeti bununla açıklanabilir; eski profil itirazı gönderilecekse metinde kullanılabilir).
+
 ## Teknik notlar
 - Windows'ta Git: `C:\Program Files\Git\cmd\git.exe`, Node: `C:\Program Files\nodejs` (araç kabuğunda PATH'te olmayabilir).
 - Türkçe ek üretimi build.mjs'de; düzensiz isimler için seo.json'da `de` / `den` alanları kullanılıyor

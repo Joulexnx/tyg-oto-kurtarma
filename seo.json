@@ -268,7 +268,8 @@
         "Çankaya",
         "Altındağ",
         "Elmadağ"
-      ]
+      ],
+      "not": "Mamak'ın yokuşlu sokaklarında, özellikle kışın buzlanan rampalarda kalan araçları kayar kasa çekiciyle kaydırmadan alıyoruz. Samsun Yolu üzerinden Elmadağ yönüne giden sürücülere de hızla ulaşıyoruz."
     },
     "Etimesgut": {
       "mahalleler": [
@@ -288,7 +289,8 @@
         "Yenimahalle",
         "Sincan",
         "Çankaya"
-      ]
+      ],
+      "not": "Eryaman ve Elvankent'in kapalı otoparklı sitelerinde biten akü ve çalışmayan araçlar için yerinde akü takviyesi yapıyor, gerekirse aracı otoparktan çıkarıp servise taşıyoruz."
     },
     "Sincan": {
       "mahalleler": [
@@ -328,7 +330,8 @@
         "Mamak",
         "Çankaya",
         "Yenimahalle"
-      ]
+      ],
+      "not": "Ulus'un dar ve tek yönlü sokaklarında, Siteler'in yoğun ticari trafiğinde arızalanan araçları trafiği uzun süre kapatmadan, hızlıca yüklüyoruz."
     },
     "Pursaklar": {
       "mahalleler": [
@@ -413,7 +416,8 @@
         "Keçiören",
         "Yenimahalle",
         "Sincan"
-      ]
+      ],
+      "not": "Kahramankazan'daki sanayi bölgelerinde çalışan hafif ticari araçlar ve kamyonetler için de çekici hizmeti veriyoruz; ağır vasıta kurtarıcımızla kamyon taşıması da yapıyoruz."
     },
     "Elmadağ": {
       "mahalleler": [
@@ -426,7 +430,8 @@
       ],
       "komsular": [
         "Mamak"
-      ]
+      ],
+      "not": "Elmadağ'ın kışın kar ve buzlanma görülen yollarında, Samsun Yolu'nun Kırıkkale yönünde yolda kalan araçlara ulaşıyor, aracınızı Ankara'daki servisinize ya da evinize taşıyoruz."
     },
     "Akyurt": {
       "mahalleler": [
@@ -438,7 +443,8 @@
       "komsular": [
         "Pursaklar",
         "Çubuk"
-      ]
+      ],
+      "not": "Esenboğa Havalimanı'na giden ya da havalimanından dönen yolcuların araçları yolda kaldığında hızlı müdahale ediyor, aracı istediğiniz adrese bırakıyoruz."
     },
     "Çubuk": {
       "mahalleler": [
@@ -450,7 +456,8 @@
       "komsular": [
         "Pursaklar",
         "Akyurt"
-      ]
+      ],
+      "not": "Çubuk merkezin yanı sıra merkeze uzak köy ve yaylalarda kalan araçlar için de yola çıkıyoruz; aradığınızda bulunduğunuz yere göre varış süresini baştan söylüyoruz."
     },
     "Beypazarı": {
       "de": "Beypazarı'nda",
@@ -479,7 +486,8 @@
         "Beypazarı",
         "Güdül",
         "Polatlı"
-      ]
+      ],
+      "not": "Ankara–Beypazarı yolu üzerinde, Ayaş geçişinde kalan araçlara ulaşıyoruz; aracınızı Ayaş'tan Ankara'ya ya da İstanbul yönündeki istediğiniz adrese taşıyabiliriz."
     },
     "Bala": {
       "mahalleler": [
@@ -1576,6 +1584,53 @@
           "cevap": "Değerli eşyaları ve kişisel belgeleri araçta bırakmamanızı öneririz. Taşıma sırasında araç sabitlenir, ancak kabin içi eşyalar yer değiştirebilir."
         }
       ]
+    },
+    {
+      "slug": "oto-kurtarici-kac-ton",
+      "title": "Oto Kurtarıcı Kaç Ton? Çekici Türleri ve Kapasiteleri",
+      "description": "Kayar kasa çekici, ağır vasıta kurtarıcı ve çekici türleri: hangisi kaç ton taşır, hangi araç için hangi çekici gerekir? Doğru çekiciyi çağırma rehberi.",
+      "date": "2026-12-04",
+      "foto": "gece-tir",
+      "ozet": "Otomobilden tıra kadar hangi araç için hangi çekicinin gerektiğini anlattık.",
+      "bolumler": [
+        {
+          "baslik": "Çekicinin kapasitesi neden önemli?",
+          "paragraflar": [
+            "Her çekici her aracı taşıyamaz. Aracınızın ağırlığına uygun olmayan bir çekici hem tehlikelidir hem de yükleme sırasında araca zarar verebilir. Bu yüzden çekici çağırırken aracınızın tipini söylemeniz, doğru aracın gelmesini sağlar."
+          ]
+        },
+        {
+          "baslik": "Hafif kayar kasa çekici",
+          "paragraflar": [
+            "Şehir içinde en sık kullanılan çekici türüdür. Kamyonet şasisi üzerine kurulan kayar kasa platform, otomobil, SUV ve hafif ticari araçları taşır. Taşıyabildiği ağırlık şasiye göre değişmekle birlikte genellikle 2–3,5 ton aralığındaki araçlar için uygundur."
+          ]
+        },
+        {
+          "baslik": "Orta sınıf çekici",
+          "paragraflar": [
+            "Daha güçlü şasiye sahip çekiciler minibüs, panelvan, kamyonet ve küçük kamyonları taşıyabilir. Uzun şasili ya da yüklü ticari araçlar için bu sınıf tercih edilir."
+          ]
+        },
+        {
+          "baslik": "Ağır vasıta kurtarıcı",
+          "paragraflar": [
+            "Kamyon şasisi üzerine kurulan ağır vasıta kurtarıcılar; kamyon, tır çekicisi, otobüs ve iş makinesi gibi on tonların üzerindeki araçları taşır. Filomuzda bu tür kurtarıcılar da bulunuyor; kamyon ve tır çekicisi taşımalarını da yapıyoruz."
+          ]
+        },
+        {
+          "baslik": "Kayar kasa mı, askılı çekici mi?",
+          "paragraflar": [
+            "Kayar kasa çekicide araç tamamen platformun üzerinde taşınır; tekerlekler yere değmez, şanzıman ve aks yorulmaz. Otomatik vitesli, dört çeker ve elektrikli araçlarda özellikle önerilir. Askılı çekmede ise aracın bir aksı yerde kalır; bazı araçlar için uygun değildir."
+          ]
+        },
+        {
+          "baslik": "Hangi bilgileri vermelisiniz?",
+          "paragraflar": [
+            "Aracın markası ve modeli, yüklü olup olmadığı, sorunun ne olduğu ve aracın tam konumu. Bu bilgilerle size uygun çekiciyi yönlendirir, fiyatı ve varış süresini baştan söyleriz."
+          ]
+        }
+      ],
+      "hizmet": "cekici"
     }
   ]
 }

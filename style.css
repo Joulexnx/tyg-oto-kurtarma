@@ -694,6 +694,16 @@ h3 { font-size: 1.45rem; font-weight: 700; }
 .aside-card p { color: var(--muted); font-size: .95rem; margin-bottom: 16px; }
 .aside-card .aside-address { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: .9rem; }
 .aside-card .aside-address small { display: block; margin-bottom: 4px; }
+
+/* Gerçek fotoğraflar */
+.photo { margin: 28px 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); }
+.photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.gallery figure { position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); }
+.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s var(--ease); }
+.gallery figure:hover img { transform: scale(1.04); }
+.gallery figcaption { position: absolute; inset: auto 0 0 0; padding: 26px 14px 12px; font-size: .88rem; font-weight: 600; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .78)); }
+@media (max-width: 900px) { .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
 .aside-map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 3; background: var(--bg-3); }
 .aside-map iframe { width: 100%; height: 100%; border: 0; display: block; }
 

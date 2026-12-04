@@ -158,6 +158,24 @@ const ctaBand = (title) => `
 
 const linkCloud = (items) => `<ul class="link-cloud">${items.map(([href, text]) => `<li><a href="${href}">${esc(text)}</a></li>`).join("")}</ul>`;
 
+/* ---------- Gerçek fotoğraflar (assets/foto/<ad>-640|1200.webp, 4:3) ---------- */
+const PHOTOS = {
+  merkez: "TYG Oto Kurtarma merkezi ve kayar kasa çekicisi, Şafak Mahallesi, Gölbaşı",
+  "gece-tir": "TYG çekicisi gece tır çekicisini taşıyor",
+  "kaza-audi": "Kazalı otomobil TYG kayar kasa çekicisinin üzerinde",
+  "yol-kenari": "Yolda kalan otomobil TYG çekicisiyle taşınıyor",
+  "iveco-yuklu": "TYG çekicisi kamyoneti servise taşıyor",
+  "agir-cekici": "Ağır vasıta kurtarıcı kamyon taşıyor",
+  "agir-yuk": "Ağır vasıta çekiciye kamyon yükleniyor",
+  surucu: "TYG çekici şoförü arazi aracını taşıyor",
+};
+const ROTATE = ["yol-kenari", "kaza-audi", "iveco-yuklu", "gece-tir", "surucu", "agir-cekici", "agir-yuk"];
+const SERVICE_PHOTO = {
+  "cekici-hizmeti": "iveco-yuklu", "kaza-sonrasi-arac-kurtarma": "kaza-audi", "sehirlerarasi-arac-tasima": "gece-tir",
+  "lastik-degisimi": "yol-kenari", "aku-takviyesi": "surucu", "yakit-ve-anahtar-destegi": "yol-kenari",
+};
+const photo = (key, alt) => `<figure class="photo"><img src="/assets/foto/${key}-640.webp" srcset="/assets/foto/${key}-640.webp 640w, /assets/foto/${key}-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 720px" width="1200" height="900" loading="lazy" decoding="async" alt="${esc(alt)}"></figure>`;
+
 /* ---------- Yapılandırılmış veri ---------- */
 const businessId = `${SITE}/#isletme`;
 const business = () => {
@@ -171,7 +189,7 @@ const business = () => {
     url: `${SITE}/`,
     telephone: A.telefon,
     ...(A.eposta ? { email: A.eposta } : {}),
-    image: `${SITE}/assets/og-image.jpg`,
+    image: [`${SITE}/assets/og-image.jpg`, ...["merkez", "iveco-yuklu", "gece-tir"].map((k) => `${SITE}/assets/foto/${k}-1200.webp`)],
     logo: `${SITE}/assets/logo.webp`,
     priceRange: "₺₺",
     currenciesAccepted: "TRY",
@@ -418,6 +436,7 @@ districts.forEach(({ name, d, path }, i) => {
     ...(d.sss || []),
   ];
 
+  const districtPhoto = A.ilce === name ? "merkez" : ROTATE[i % ROTATE.length];
   const neighbors = (d.komsular || []).map((n) => districtByName[n]).filter(Boolean);
   const others = neighbors.length ? neighbors : districts.filter((x) => x.name !== name).slice(0, 6);
   const title = fit(TITLE_MAX, `${name} Oto Kurtarma & Çekici 7/24 – En Yakın Çekici | TYG`, `${name} Oto Kurtarma & Çekici 7/24 | TYG`);
@@ -437,6 +456,7 @@ districts.forEach(({ name, d, path }, i) => {
         <article class="prose">
           <h2>${esc(loc)} 7/24 çekici ve yol yardım</h2>
           ${paras.map((p) => `<p>${esc(p)}</p>`).join("\n          ")}
+          ${photo(districtPhoto, `${name} oto kurtarma: ${PHOTOS[districtPhoto]}`)}
           <h3>${esc(loc)} verdiğimiz hizmetler</h3>
           <ul class="check-list">${services.map((h) => `<li><a href="${h.path}">${esc(name)} ${esc(lower(h.baslik))}</a></li>`).join("")}</ul>
           ${childSemts.length ? `<h3>${esc(name)} semtlerinde çekici</h3>
@@ -509,6 +529,7 @@ services.forEach((h) => {
         <article class="prose">
           <h2>${esc(h.baslik)} nasıl yapılır?</h2>
           ${(s.metin || [h.aciklama]).map((p) => `<p>${esc(p)}</p>`).join("\n          ")}
+          ${SERVICE_PHOTO[s.slug] ? photo(SERVICE_PHOTO[s.slug], `${h.baslik}: ${PHOTOS[SERVICE_PHOTO[s.slug]]}`) : ""}
           ${s.maddeler?.length ? `<h3>Neler yapıyoruz?</h3>
           <ul class="check-list">${s.maddeler.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
           <h3>Hizmet verdiğimiz ilçeler</h3>
@@ -596,6 +617,7 @@ semts.forEach(({ name, s, path, parent }, i) => {
           ${(s.metin || []).map((p) => `<p>${esc(p)}</p>`).join("\n          ")}
           ${yollar.length ? `<p>${esc(listTr(yollar))} çevresinde kalan araçlara da müdahale ediyoruz. Ekibimizi beklerken dörtlüleri yakın ve mümkünse aracı yolun dışına, güvenli bir yere çekin.</p>` : ""}
           <p>${esc(name)}, <a href="${parent.path}">${esc(parent.name)} oto kurtarma</a> hizmet bölgemizin bir parçası; ${esc(pLoc)} her mahalleye hizmet veriyoruz. Aracınızı ${esc(abl)} istediğiniz servise, evinize ya da ${esc(CITY)} dışına taşıyabiliriz.</p>
+          ${(() => { const k = (A.adres || "").includes(name) && A.ilce === parent.name ? "merkez" : ROTATE[(i + 3) % ROTATE.length]; return photo(k, `${name} çekici: ${PHOTOS[k]}`); })()}
           <h3>${esc(loc)} verdiğimiz hizmetler</h3>
           <ul class="check-list">${services.map((h) => `<li><a href="${h.path}">${esc(h.baslik)}</a></li>`).join("")}</ul>
           <p>Ücretin nasıl belirlendiğini <a href="${FIYAT_PATH}">Ankara çekici fiyatları</a> sayfamızda anlattık.</p>
@@ -723,9 +745,9 @@ ${ctaBand("Yolda mı kaldınız? Hemen arayın")}`;
     <section class="section">
       <div class="container page-grid">
         <article class="prose">
-          ${(p.bolumler || []).map((b) => `<h2>${esc(b.baslik)}</h2>
+          ${(p.bolumler || []).map((b, j) => `<h2>${esc(b.baslik)}</h2>
           ${(b.paragraflar || []).map((t) => `<p>${esc(t)}</p>`).join("\n          ")}
-          ${b.maddeler?.length ? `<ul class="check-list">${b.maddeler.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}`).join("\n          ")}
+          ${b.maddeler?.length ? `<ul class="check-list">${b.maddeler.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}${j === 0 && PHOTOS[p.foto] ? `\n          ${photo(p.foto, PHOTOS[p.foto])}` : ""}`).join("\n          ")}
           <h3>İlgili hizmetler</h3>
           ${linkCloud([...related, [FIYAT_PATH, `${CITY} çekici fiyatları`]])}
           ${others.length ? `<h3>Diğer yazılar</h3>
@@ -755,7 +777,7 @@ ${ctaBand(`${CITY}'da yolda mı kaldınız?`)}`;
             datePublished: p.date,
             dateModified: p.guncelleme || p.date,
             inLanguage: "tr-TR",
-            image: `${SITE}/assets/og-image.jpg`,
+            image: PHOTOS[p.foto] ? `${SITE}/assets/foto/${p.foto}-1200.webp` : `${SITE}/assets/og-image.jpg`,
             mainEntityOfPage: `${SITE}${p.path}`,
             author: { "@id": businessId },
             publisher: { "@id": businessId },
