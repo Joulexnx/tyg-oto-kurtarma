@@ -199,7 +199,9 @@ function sendLocation(btn) {
   const noLocMsg = "Merhaba, yolda kaldım, yardım istiyorum. Konumumu buradan paylaşacağım.";
   // WhatsApp aynı sekmede açılır: telefonda doğrudan uygulama açılır, pop-up engeline takılmaz
   const openWhatsApp = (text) => { window.location.href = waUrl(text); };
-  const fail = (msg) => {
+  const where = whereOf(btn);
+  const fail = (msg, result = "basarisiz") => {
+    track("location_share", { result, link_location: where });
     setLocating(false);
     showToast(msg, 6000);
     setTimeout(() => openWhatsApp(noLocMsg), 1800);
@@ -218,6 +220,7 @@ function sendLocation(btn) {
         `Merhaba, yolda kaldım, yardım istiyorum.\n` +
         `Konumum: https://www.google.com/maps?q=${lat},${lng}`;
       setLocating(false);
+      track("location_share", { result: "gonderildi", link_location: where });
       openWhatsApp(msg);
     },
     (err) => {
@@ -455,11 +458,97 @@ function initForm() {
       `Telefon: ${phone}\n` +
       `Hizmet: ${f.service.value}\n` +
       (f.message.value.trim() ? `Mesaj: ${f.message.value.trim()}` : "");
+    track("generate_lead", { method: "whatsapp_form", service: f.service.value, link_location: "iletisim_formu" });
     window.open(waUrl(msg), "_blank");
     $("#formNote").textContent = "Teşekkürler! Talebiniz WhatsApp üzerinden iletiliyor.";
     form.reset();
   });
 }
+
+/* ---------- Google Tag Manager (yalnızca çerez onayından sonra yüklenir) ----------
+   GA4 etiketi GTM içinde kurulur. Sitenin gönderdiği olaylar (GTM'de "Özel etkinlik" tetikleyicisiyle yakalanır):
+   phone_click, whatsapp_click, location_share, generate_lead — hepsinde link_location parametresi var. */
+const GTM_ID = "GTM-NN7QTTFM";
+const CONSENT_KEY = "tyg_cerez";
+window.dataLayer = window.dataLayer || [];
+let gtmLoaded = false;
+
+function loadGTM() {
+  if (gtmLoaded || !/^GTM-[A-Z0-9]+$/.test(GTM_ID)) return;
+  gtmLoaded = true;
+  window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+  document.head.appendChild(s);
+}
+
+function track(event, params = {}) {
+  if (gtmLoaded) window.dataLayer.push({ event, ...params });
+}
+
+// Tıklamanın sayfanın neresinden geldiği (link_location)
+function whereOf(el) {
+  if (el.dataset.track) return el.dataset.track;
+  if (el.closest(".floating")) return "sabit_buton";
+  if (el.closest(".action-bar")) return "alt_cubuk";
+  if (el.closest(".nav")) return "menu";
+  if (el.closest(".footer")) return "alt_bilgi";
+  if (el.closest(".cta-band")) return "acil_bant";
+  if (el.closest(".aside-card")) return "yan_kart";
+  if (el.closest(".page-hero, .hero")) return "ust_bolum";
+  return el.closest("section[id]")?.id || location.pathname;
+}
+
+function showConsent() {
+  let box = $("#consent");
+  if (!box) {
+    box = document.createElement("div");
+    box.className = "consent";
+    box.id = "consent";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-label", "Çerez tercihi");
+    box.innerHTML = `<p>Sitemizi geliştirmek için ziyaret istatistikleri tutan analiz çerezleri (Google Analytics) kullanmak istiyoruz. Onay vermezseniz bu çerezler yüklenmez.</p>
+      <div class="consent-actions">
+        <button type="button" class="btn btn-ghost" data-consent="hayir">Reddet</button>
+        <button type="button" class="btn btn-primary" data-consent="evet">Kabul Et</button>
+      </div>`;
+    document.body.appendChild(box);
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-consent]");
+      if (!b) return;
+      store.set(CONSENT_KEY, b.dataset.consent);
+      box.hidden = true;
+      if (b.dataset.consent === "evet") loadGTM();
+      else if (gtmLoaded) location.reload(); // onay geri alındıysa yüklenmiş etiketi temizlemek için
+    });
+  }
+  box.hidden = false;
+}
+
+function initConsent() {
+  const choice = store.get(CONSENT_KEY);
+  if (choice === "evet") loadGTM();
+  else if (choice !== "hayir") showConsent();
+  // Alt bilgide "Çerez tercihleri" bağlantısı: kullanıcı kararını her zaman değiştirebilir
+  const bottom = $(".footer-bottom") || $(".footer");
+  if (bottom && !$("[data-cookie-settings]")) {
+    const a = document.createElement("button");
+    a.type = "button";
+    a.className = "cookie-link";
+    a.dataset.cookieSettings = "";
+    a.textContent = "Çerez tercihleri";
+    a.addEventListener("click", showConsent);
+    bottom.appendChild(a);
+  }
+}
+
+document.addEventListener("click", (e) => {
+  const phone = e.target.closest("[data-phone-link]");
+  if (phone) track("phone_click", { link_location: whereOf(phone) });
+  const wa = e.target.closest("[data-wa-link]");
+  if (wa) track("whatsapp_click", { link_location: whereOf(wa) });
+});
 
 /* ---------- Başlat ---------- */
 (async function start() {
@@ -481,6 +570,7 @@ function initForm() {
     initForm();
   }
   $$("[data-send-location]").forEach((b) => b.addEventListener("click", () => sendLocation(b)));
+  initConsent();
 
   // Yükleme ekranı (yalnızca ana sayfa): logo yüklenince (en geç 1,5 sn) kalkar; giriş animasyonları ondan sonra başlar.
   // Google'ın hız ölçümünü (LCP) olumsuz etkilememesi için kısa tutulur.

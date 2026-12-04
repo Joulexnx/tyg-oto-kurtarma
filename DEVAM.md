@@ -90,7 +90,7 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
 - Loader logosuna alt metin eklendi. Hizmet/blog "Detaylı bilgi" linklerine aria-label eklendi.
 - Raporda "LocalBusiness yok" maddesi yanlış alarm: AutomotiveBusiness ve EmergencyService, LocalBusiness'ın alt türleri.
   Rapor aracının bu alt türleri tanıması gerekiyor. Sokak adresi İşletme Profili açılınca panelden girilecek.
-- Bilerek yapılmayanlar: sosyal medya linkleri (hesap yok), Google Analytics (daha önce bilerek kaldırıldı).
+- Bilerek yapılmayanlar: sosyal medya linkleri (hesap yok). Google Analytics 2026-12-02 kaldırılmıştı, 2026-12-04 GTM ile geri eklendi (aşağıda).
 - PageSpeed (öncesi: mobil 92 / erişilebilirlik 97, masaüstü 99/100):
   logo-560.webp (38 KB) loader/header/footer'da; hero metni opaklık animasyonsuz (LCP), içerik aynıysa yeniden yazılmıyor,
   WhatsApp butonu #0f8040 (kontrast), kullanılmayan google.com preconnect kaldırıldı, ETA çubuğu transform ile animasyonlu.
@@ -197,6 +197,16 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
   ama yayınlanmadı: biri fiyat sayfasıyla çakışıyor, diğeri sigorta/kasko yasağına takılıyor.
 - Not: fotoğraflardaki "GÖNÜL İŞ" logolu kasalar ve tabela, aynı iş yerinin çekici kasası da ürettiğini gösteriyor (vergi kaydındaki
   demir/çelik faaliyeti bununla açıklanabilir; eski profil itirazı gönderilecekse metinde kullanılabilir).
+
+## Google Tag Manager / GA4 (2026-12-04)
+- GTM kapsayıcısı GTM-NN7QTTFM, içinde GA4 etiketi G-NKLRCHCNCZ (kullanıcı verdi; ölçüm verisi geldiği doğrulandı).
+- script.js: GTM yalnızca çerez onayından ("Kabul Et") sonra yüklenir (KVKK). Tercih localStorage `tyg_cerez` (evet/hayir).
+  Banner JS ile oluşturulur (#consent); alt bilgide "Çerez tercihleri" düğmesi kararı değiştirmeyi sağlar. Kimlik `GTM_ID` sabitinde.
+- dataLayer olayları (GTM'de "Özel etkinlik" tetikleyicisi + GA4 etkinlik etiketiyle GA4'e gönderilmeli):
+  phone_click, whatsapp_click (link_location), location_share (result, link_location), generate_lead (method, service).
+  GA4'te phone_click ve whatsapp_click "önemli etkinlik" (dönüşüm) olarak işaretlenmeli.
+- netlify.toml CSP: script-src/frame-src googletagmanager.com, connect-src google-analytics.com + analytics.google.com eklendi.
+- Not: onay vermeyen ziyaretçiler ölçülmez; GA4 sayıları gerçek trafikten düşük görünür.
 
 ## Teknik notlar
 - Windows'ta Git: `C:\Program Files\Git\cmd\git.exe`, Node: `C:\Program Files\nodejs` (araç kabuğunda PATH'te olmayabilir).
