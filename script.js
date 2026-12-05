@@ -106,8 +106,13 @@ function render() {
           <a href="${servicePath(h)}" class="service-more" aria-label="${esc(h.baslik)} hakkında detaylı bilgi">Detaylı bilgi →</a>
         </article>`)
       .join("");
-    $("#footerServices").innerHTML = C.hizmetler.map((h) => `<li><a href="${servicePath(h)}">${esc(h.baslik)}</a></li>`).join("");
-    $("#fService").innerHTML = [...C.hizmetler.map((h) => h.baslik), "Diğer"]
+    // Kiralama (iş makinesi) sayfaları panelde değil, build'in ürettiği sayfa haritasından gelir
+    const rentals = Array.isArray(PAGES.kiralama) ? PAGES.kiralama : []; // [[başlık, adres], ...]
+    $("#footerServices").innerHTML = [
+      ...C.hizmetler.map((h) => [h.baslik, servicePath(h)]),
+      ...rentals,
+    ].map(([t, href]) => `<li><a href="${esc(href)}">${esc(t)}</a></li>`).join("");
+    $("#fService").innerHTML = [...C.hizmetler.map((h) => h.baslik), ...rentals.map(([t]) => t), "Diğer"]
       .map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
   }
 

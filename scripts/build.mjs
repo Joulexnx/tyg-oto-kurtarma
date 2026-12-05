@@ -91,6 +91,8 @@ for (const s of services) {
   if (seenPaths.has(s.path)) { s.path = `/hizmetler/${slugify(s.baslik)}/`; s.seo = {}; }
   seenPaths.add(s.path);
 }
+// Operatörlü iş makinesi kiralama (yol yardımdan ayrı bölüm; içerik seo.json › kiralama)
+const rentals = (seo.kiralama || []).map((r) => ({ ...r, path: `/${r.slug}/` }));
 const districts = (C.bolgeler?.ilceler || []).map((name) => ({
   name,
   d: seo.ilceler?.[name] || {},
@@ -120,6 +122,8 @@ const ICONS = {
   vinc: '<path d="M6 40h36M12 40V12l24 6M12 12l10 28M36 18v10"/><circle cx="36" cy="31" r="3"/>',
   motosiklet: '<circle cx="11" cy="32" r="7"/><circle cx="37" cy="32" r="7"/><path d="M11 32l9-12h8l9 12M24 20l-3-6h-5"/>',
   servis: '<path d="M30 6a8 8 0 0 0-7 11L7 33a4 4 0 0 0 6 6l16-16a8 8 0 0 0 11-7l-5 3-4-1-1-4z"/>',
+  forklift: '<path d="M4 36V24h12l4-8h6v20M4 36h26"/><path d="M18 24 40 12M40 12v8M37 20h9"/><circle cx="10" cy="38" r="4"/><circle cx="26" cy="38" r="4"/>',
+  platform: '<path d="M10 4v8M38 4v8M10 4h28M8 12h32"/><path d="M12 14l24 9M36 14 12 23M12 23l24 9M36 23 12 32"/><path d="M8 32h32v6H8z"/><circle cx="14" cy="42" r="3"/><circle cx="34" cy="42" r="3"/>',
 };
 const PHONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
 const PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
@@ -144,17 +148,25 @@ const actions = () => `
             <button type="button" class="btn btn-ghost btn-lg" data-send-location>${PIN_SVG}<span>Konumumu Gönder</span></button>
           </div>`;
 
-const ctaBand = (title) => `
+const ctaBand = (title, sub = "Gece gündüz, bayram tatil demeden 7/24 bir telefon uzağınızdayız.") => `
     <section class="cta-band">
       <div class="cta-stripes" aria-hidden="true"></div>
       <div class="container cta-inner">
         <div>
           <h2>${esc(title)}</h2>
-          <p>Gece gündüz, bayram tatil demeden 7/24 bir telefon uzağınızdayız.</p>
+          <p>${esc(sub)}</p>
         </div>
         <a href="tel:${esc(A.telefon)}" class="btn btn-dark btn-lg" data-phone-link>${PHONE_SVG}<span data-phone-text>${esc(A.telefonGorunen)}</span></a>
       </div>
     </section>`;
+
+// Kiralama kartlarının yanındaki "hangi makine?" kartı
+const rentalCta = () => `
+          <article class="service-card rental-cta reveal" style="--d:.16s">
+            <h3>Hangi makine işinize uygun?</h3>
+            <p>Yapılacak işi, yüksekliği ve yükü anlatın; uygun makineyi ve fiyatı baştan söyleyelim. Makine operatörüyle birlikte gelir.</p>
+            <a href="tel:${esc(A.telefon)}" class="btn btn-primary" data-phone-link>${PHONE_SVG}<span data-phone-text>${esc(A.telefonGorunen)}</span></a>
+          </article>`;
 
 const linkCloud = (items) => `<ul class="link-cloud">${items.map(([href, text]) => `<li><a href="${href}">${esc(text)}</a></li>`).join("")}</ul>`;
 
@@ -194,7 +206,7 @@ const business = () => {
     priceRange: "₺₺",
     currenciesAccepted: "TRY",
     paymentAccepted: "Nakit, Kredi Kartı, Havale/EFT",
-    knowsAbout: services.map((h) => h.baslik),
+    knowsAbout: [...services, ...rentals].map((h) => h.baslik),
     contactPoint: {
       "@type": "ContactPoint",
       telephone: A.telefon,
@@ -219,8 +231,8 @@ const business = () => {
     },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Oto kurtarma ve yol yardım hizmetleri",
-      itemListElement: services.map((h) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: h.baslik, url: `${SITE}${h.path}` } })),
+      name: rentals.length ? "Oto kurtarma, yol yardım ve operatörlü iş makinesi kiralama" : "Oto kurtarma ve yol yardım hizmetleri",
+      itemListElement: [...services, ...rentals].map((h) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: h.baslik, url: `${SITE}${h.path}` } })),
     },
   };
   // sameAs: Google İşletme Profili + sosyal hesaplar → Google site, profil ve Instagram'ı aynı işletme olarak eşleştirir
@@ -273,7 +285,7 @@ const absolutize = (html) =>
 const stripMarkers = (html) => html.replace(/<!--\/?[#@]\w+-->/g, "");
 
 /* ---------- Ana sayfa ---------- */
-home = fill(home, "footerServices", services.map((h) => `<li><a href="${h.path}">${esc(h.baslik)}</a></li>`).join(""));
+home = fill(home, "footerServices", [...services, ...rentals].map((h) => `<li><a href="${h.path}">${esc(h.baslik)}</a></li>`).join(""));
 home = fill(home, "footerDistricts", districts.map((x) => `<a href="${x.path}">${esc(x.name)} Oto Kurtarma</a>`).join(" · "));
 {
   const isUrl = (u) => /^https:\/\/\S+$/.test(u || "");
@@ -297,7 +309,8 @@ if (C.istatistikler?.length) {
     `<div class="stat reveal" style="--d:${i * 0.1}s"><strong data-count="${Number(s.sayi) || 0}">0</strong><span class="plus">${esc(s.ek)}</span><p>${esc(s.etiket)}</p></div>`).join(""));
 }
 home = fill(home, "servicesGrid", serviceCards(services));
-home = fill(home, "fService", [...services.map((h) => h.baslik), "Diğer"].map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join(""));
+home = fill(home, "rentalGrid", serviceCards(rentals) + rentalCta());
+home = fill(home, "fService", [...services.map((h) => h.baslik), ...rentals.map((h) => h.baslik), "Diğer"].map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join(""));
 if (C.yorumlar?.length) {
   home = fill(home, "slides", C.yorumlar.map((y) => {
     const initials = String(y.isim || "?").split(/\s+/).map((p) => p[0] || "").join("").slice(0, 2).toLocaleUpperCase("tr");
@@ -317,7 +330,11 @@ home = fill(home, "districtList",
 home = fill(home, "districtPages", districts.map((x) => `<a href="${x.path}">${esc(x.name)}</a>`).join(", "));
 home = fill(home, "semtPages", semts.map((x) => `<a href="${x.path}">${esc(x.name)} çekici</a>`).join(", "));
 
-const pageMap = { hizmet: Object.fromEntries(services.map((h) => [h.baslik, h.path])), ilceler: districts.map((x) => x.name) };
+const pageMap = {
+  hizmet: Object.fromEntries(services.map((h) => [h.baslik, h.path])),
+  kiralama: rentals.map((h) => [h.baslik, h.path]),
+  ilceler: districts.map((x) => x.name),
+};
 home = fill(home, "schema",
   schemaTag([
     { "@type": "WebSite", "@id": `${SITE}/#site`, url: `${SITE}/`, name: FIRMA, inLanguage: "tr-TR", publisher: { "@id": businessId } },
@@ -569,6 +586,78 @@ ${ctaBand(`${h.baslik} için hemen arayın`)}`;
           serviceType: h.baslik,
           description,
           url: `${SITE}${h.path}`,
+          provider: { "@id": businessId },
+          areaServed: { "@type": "City", name: CITY },
+        },
+        faqSchema(faq),
+      ],
+    }),
+  });
+});
+
+/* ---------- Kiralama sayfaları (operatörlü iş makinesi) ---------- */
+rentals.forEach((r) => {
+  const h1Text = r.h1 || `${CITY} ${r.baslik}`;
+  const baseTitle = r.title || `${CITY} ${r.baslik}`;
+  const shortTitle = baseTitle.split(" – ")[0];
+  const title = fit(TITLE_MAX, `${baseTitle} | TYG`, `${shortTitle} | ${FIRMA}`, `${shortTitle} | TYG`);
+  const description = r.description || `${CITY} ${lower(r.baslik)}: ${r.aciklama}`;
+  const crumbs = [["Ana Sayfa", "/"], ["İş Makinesi Kiralama", "/#kiralama"], [r.baslik, r.path]];
+  const faq = r.sss || [];
+  const others = rentals.filter((x) => x !== r);
+  // Kapasite bilgisi seo.json › kiralama › ozellikler: [{ "etiket": "Kaldırma yüksekliği", "deger": "17 m" }]
+  const specs = (r.ozellikler || []).filter((o) => o?.etiket && o?.deger);
+
+  const body = `${pageHero({
+      crumbs,
+      badge: `${CITY} · Operatörlü Kiralama`,
+      h1: esc(h1Text).replace(new RegExp(`^(${esc(CITY)}) `), `$1 <span class="text-accent">`) + (h1Text.startsWith(`${CITY} `) ? "</span>" : ""),
+      lead: r.giris || r.aciklama,
+    })}
+    <section class="section">
+      <div class="container page-grid">
+        <article class="prose">
+          <h2>${esc(r.baslik)} nedir, nerede kullanılır?</h2>
+          ${(r.metin || [r.aciklama]).map((p) => `<p>${esc(p)}</p>`).join("\n          ")}
+          ${r.maddeler?.length ? `<h3>Neler yapıyoruz?</h3>
+          <ul class="check-list">${r.maddeler.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
+          ${specs.length ? `<h3>Makine bilgileri</h3>
+          <table class="spec-table"><tbody>${specs.map((o) => `<tr><th scope="row">${esc(o.etiket)}</th><td>${esc(o.deger)}</td></tr>`).join("")}</tbody></table>` : ""}
+          <h3>Hizmet verdiğimiz ilçeler</h3>
+          <p>${esc(CITY)}'nın tüm ilçelerinde operatörlü ${esc(lower(r.baslik))} hizmeti veriyoruz:</p>
+          ${linkCloud(districts.map((x) => [x.path, x.name]))}
+        </article>
+${asideCard("")}
+      </div>
+    </section>
+    ${faq.length ? `<section class="section section-alt">
+      <div class="container narrow">
+        <div class="section-head reveal"><span class="eyebrow">Sıkça Sorulan Sorular</span><h2>${esc(r.baslik)} <span class="text-accent">soruları</span></h2></div>
+        <div class="faq">${faqItems(faq)}
+        </div>
+      </div>
+    </section>` : ""}
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">Diğer Hizmetler</span><h2>Diğer <span class="text-accent">hizmetlerimiz</span></h2></div>
+        <div class="services">${serviceCards([...others, ...services].slice(0, 3))}
+        </div>
+      </div>
+    </section>
+${ctaBand(`${r.baslik} için hemen arayın`, "İşi anlatın, uygun makineyi ve net fiyatı baştan söyleyelim.")}`;
+
+  pages.push({
+    path: r.path,
+    html: page({
+      path: r.path, title, description, body,
+      schema: [
+        breadcrumb(crumbs.filter(([, p]) => !p.includes("#"))),
+        {
+          "@type": "Service",
+          name: r.baslik,
+          serviceType: r.baslik,
+          description,
+          url: `${SITE}${r.path}`,
           provider: { "@id": businessId },
           areaServed: { "@type": "City", name: CITY },
         },

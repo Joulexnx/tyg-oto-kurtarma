@@ -208,6 +208,15 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
 - netlify.toml CSP: script-src/frame-src googletagmanager.com, connect-src google-analytics.com + analytics.google.com eklendi.
 - Not: onay vermeyen ziyaretçiler ölçülmez; GA4 sayıları gerçek trafikten düşük görünür.
 
+## İş makinesi kiralama (2026-12-05)
+- Müşteri operatörlü **teleskopik forklift** ve **makaslı platform** kiralıyor. Ana sayfada ayrı bölüm (`#kiralama`, menüde "Kiralama"),
+  iki sayfa: `/teleskopik-forklift-kiralama/`, `/makasli-platform-kiralama/`. Footer ve form listesinde de var.
+- İçerik `seo.json › kiralama` (panelde yok). Kapasite bilgisi müşteriden gelince her makinenin `ozellikler` alanına
+  `[{ "etiket": "Kaldırma yüksekliği", "deger": "17 m" }]` biçiminde yazılır; sayfada "Makine bilgileri" tablosu çıkar.
+- Fotoğraf yok (müşterinin gönderdiği görsellerden biri PAFTAR katalog fotoğrafı → telif riski). Kendi makinelerinin
+  fotoğrafı gelince `assets/foto/` + sayfaya eklenecek.
+- Menüye 8. bağlantı eklenince 870–1100 px'te taşıyordu: mobil menü eşiği 860 → 1100 px yapıldı.
+
 ## Teknik notlar
 - Windows'ta Git: `C:\Program Files\Git\cmd\git.exe`, Node: `C:\Program Files\nodejs` (araç kabuğunda PATH'te olmayabilir).
 - Türkçe ek üretimi build.mjs'de; düzensiz isimler için seo.json'da `de` / `den` alanları kullanılıyor

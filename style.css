@@ -111,7 +111,7 @@ h3 { font-size: 1.45rem; font-weight: 700; }
 
 .nav-links { display: flex; gap: 28px; margin-left: auto; }
 .nav-links a {
-  font-weight: 500; font-size: .95rem; color: var(--muted); position: relative; padding: 6px 0;
+  font-weight: 500; font-size: .95rem; color: var(--muted); position: relative; padding: 6px 0; white-space: nowrap;
   transition: color .2s;
 }
 .nav-links a::after {
@@ -556,7 +556,7 @@ h3 { font-size: 1.45rem; font-weight: 700; }
   .why-visual { order: 2; }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
   .burger { display: block; }
   .nav-cta { display: none; }
   .nav-links {
@@ -753,3 +753,12 @@ h3 { font-size: 1.45rem; font-weight: 700; }
   .page-hero h1 { font-size: clamp(2rem, 9.6vw, 2.6rem); }
   .check-list { grid-template-columns: 1fr; }
 }
+
+/* İş makinesi kiralama (ana sayfa bölümü + kiralama sayfaları) */
+.rental-section { position: relative; border-top: 1px solid var(--line); }
+.rental-cta { display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  background: linear-gradient(160deg, rgba(232, 35, 43, .16), var(--bg-2) 70%); border-color: rgba(232, 35, 43, .35); }
+.rental-cta .btn { align-self: flex-start; margin-top: 16px; }
+.spec-table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; }
+.spec-table th, .spec-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.spec-table th { color: var(--muted); font-weight: 600; width: 50%; }

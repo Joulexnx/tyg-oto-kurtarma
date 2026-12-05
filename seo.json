@@ -1632,5 +1632,87 @@
       ],
       "hizmet": "cekici"
     }
+  ],
+  "kiralama": [
+    {
+      "ikon": "forklift",
+      "slug": "teleskopik-forklift-kiralama",
+      "baslik": "Teleskopik Forklift Kiralama",
+      "aciklama": "Şantiye, depo ve tarım işlerinde yükü yükseğe kaldırmak ve taşımak için operatörlü teleskopik forklift kiralıyoruz.",
+      "title": "Ankara Teleskopik Forklift Kiralama – Operatörlü",
+      "description": "Ankara'da operatörlü teleskopik forklift kiralama. Şantiye, depo ve tarım işlerinde yük kaldırma, istifleme ve yükseğe malzeme taşıma. Fiyat için arayın.",
+      "h1": "Ankara Teleskopik Forklift Kiralama",
+      "giris": "Uzayan bomu sayesinde yükü hem yükseğe hem ileriye taşıyabilen teleskopik forklifti operatörümüzle birlikte iş yerinize gönderiyoruz.",
+      "metin": [
+        "Teleskopik forklift (telehandler), klasik forkliftin ulaşamadığı yükseklik ve mesafelere yük taşımak için kullanılır. Bomu öne doğru uzadığı için yükü bir engelin üzerinden aşırarak iskeleye, çatıya ya da üst kata bırakabilir.",
+        "Büyük arazi lastikleri sayesinde düz olmayan şantiye zemininde de çalışabilir. Bu yüzden inşaat, prefabrik ve çelik montaj, depo ve tarım işlerinde sık tercih edilir.",
+        "Kiralamayı operatörlü yapıyoruz: makineyi bizim operatörümüz kullanır. Siz işi ve kaldırılacak yükü tarif edersiniz, gerisini biz planlarız. Fiyatı işin süresine ve konumuna göre baştan bildiriyoruz."
+      ],
+      "maddeler": [
+        "Operatörlü kiralama",
+        "Palet, briket, demir ve inşaat malzemesi kaldırma",
+        "Yükü yükseğe ve ileriye uzatarak bırakma",
+        "Ankara genelinde iş yerinize hizmet"
+      ],
+      "ozellikler": [],
+      "sss": [
+        {
+          "soru": "Teleskopik forklift ile normal forklift arasındaki fark nedir?",
+          "cevap": "Normal forklift yükü dikey olarak kaldırır ve düz zeminde çalışır. Teleskopik forkliftin bomu öne doğru uzar; yükü daha yükseğe ve ileriye bırakabilir, şantiye gibi engebeli zeminlerde de çalışabilir."
+        },
+        {
+          "soru": "Operatör de geliyor mu?",
+          "cevap": "Evet. Teleskopik forkliftimizi operatörüyle birlikte kiralıyoruz; makineyi kullanmanız ya da ayrıca operatör bulmanız gerekmez."
+        },
+        {
+          "soru": "Teleskopik forklift kiralama fiyatı nasıl belirlenir?",
+          "cevap": "Fiyat; çalışma süresine, iş yerinin konumuna ve yapılacak işe göre değişir. Aradığınızda işi dinleyip net fiyatı baştan bildiriyoruz."
+        },
+        {
+          "soru": "Makine benim işime uygun mu?",
+          "cevap": "Kaldırılacak yükün ağırlığını ve ne kadar yükseğe çıkacağını söylemeniz yeterli. İşinize uygun olup olmadığını aradığınızda net olarak söylüyoruz."
+        }
+      ]
+    },
+    {
+      "ikon": "platform",
+      "slug": "makasli-platform-kiralama",
+      "baslik": "Makaslı Platform Kiralama",
+      "aciklama": "Tavan, cephe, aydınlatma ve montaj gibi yüksekte yapılan işler için operatörlü makaslı platform kiralıyoruz.",
+      "title": "Ankara Makaslı Platform Kiralama – Operatörlü",
+      "description": "Ankara'da operatörlü makaslı platform kiralama. Tavan, boya, aydınlatma, tesisat ve montaj gibi yüksekte çalışma işleri için platform. Fiyat için arayın.",
+      "h1": "Ankara Makaslı Platform Kiralama",
+      "giris": "Merdiven ya da iskele kurmadan yüksekte çalışabilmeniz için makaslı platformu operatörümüzle birlikte iş yerinize getiriyoruz.",
+      "metin": [
+        "Makaslı platform (makaslı personel yükseltici), çapraz makas kolları sayesinde dikey olarak yükselen, etrafı korkuluklu bir çalışma sepetidir. Üzerindeki kişiler malzemeleriyle birlikte yüksekte rahatça çalışabilir.",
+        "Geniş çalışma alanı sunduğu için tavan işleri, boya ve sıva, aydınlatma ve elektrik tesisatı, havalandırma montajı, tabela işleri ile fabrika ve depo bakımında sık kullanılır.",
+        "İskele kurup sökmeye göre çok daha hızlıdır; iş bitince platform bir sonraki noktaya kısa sürede geçer. Kiralamayı operatörlü yapıyoruz, fiyatı işin süresine ve konumuna göre baştan bildiriyoruz."
+      ],
+      "maddeler": [
+        "Operatörlü kiralama",
+        "Tavan, boya, aydınlatma ve tesisat işleri",
+        "Fabrika, depo ve mağaza içi bakım ve montaj",
+        "Ankara genelinde iş yerinize hizmet"
+      ],
+      "ozellikler": [],
+      "sss": [
+        {
+          "soru": "Makaslı platform nerelerde kullanılır?",
+          "cevap": "Tavan ve duvar işleri, boya, aydınlatma, elektrik ve havalandırma montajı, tabela işleri, fabrika ve depo bakımı gibi yüksekte yapılan işlerde kullanılır."
+        },
+        {
+          "soru": "Operatör de geliyor mu?",
+          "cevap": "Evet. Makaslı platformu operatörüyle birlikte kiralıyoruz; makineyi kullanmanız gerekmez."
+        },
+        {
+          "soru": "Makaslı platform kiralama fiyatı nasıl belirlenir?",
+          "cevap": "Fiyat; çalışma süresine, iş yerinin konumuna ve yapılacak işe göre değişir. Aradığınızda işi dinleyip net fiyatı baştan bildiriyoruz."
+        },
+        {
+          "soru": "Platform çalışacağım yüksekliğe çıkar mı?",
+          "cevap": "Çalışacağınız yüksekliği ve zemini söylemeniz yeterli. Makinemizin işinize uygun olup olmadığını aradığınızda net olarak söylüyoruz."
+        }
+      ]
+    }
   ]
 }
