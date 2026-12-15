@@ -217,6 +217,16 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
   fotoğrafı gelince `assets/foto/` + sayfaya eklenecek.
 - Menüye 8. bağlantı eklenince 870–1100 px'te taşıyordu: mobil menü eşiği 860 → 1100 px yapıldı.
 
+## Durum ve bekleyen işler (2026-12-15)
+- Yeni İşletme Profili onaylı: "Gölbaşı TYG Oto Kurtarma", 5,0 puan / 32 yorum, 7/24, tel. doğru, adres "Şafak, 860. Sk. No:5".
+  Site adresi de "860. Sk." yapıldı (önceden "Cad."). Ad içinde "Gölbaşı" → Google ad kuralı riski; karar müşteride.
+- Search Console (2–13 Ara): 458 gösterim, 18 tıklama, ort. sıra 19,9; 48 sayfa dizinde, 26 "Keşfedildi – dizine eklenmedi" (yeni site, normal).
+  Site haritası 13 Ara okundu, 73 URL. Kiralama sayfaları için 15 Ara "Dizine eklenmesini iste" yapıldı.
+- "gölbaşı oto kurtarma" harita ilk 3'te değiliz (rakipler 18/47/24 yorum).
+- **DURAKLATILDI, sonra devam:** rehber kayıtları. Sıra: Bing Places (Google profilinden içe aktar; hangi Google hesabıyla
+  girileceğini kullanıcı söyleyecek — profilin sahibi başka bir Gmail), sonra Yandex İşletme, Apple Business Connect, enyakin
+  ("Tyg Otomotiv" kaydı). Hesap açma/şifre/doğrulama kodu kullanıcıda; her form göndermeden önce kullanıcıya gösterilecek.
+
 ## Teknik notlar
 - Windows'ta Git: `C:\Program Files\Git\cmd\git.exe`, Node: `C:\Program Files\nodejs` (araç kabuğunda PATH'te olmayabilir).
 - Türkçe ek üretimi build.mjs'de; düzensiz isimler için seo.json'da `de` / `den` alanları kullanılıyor
