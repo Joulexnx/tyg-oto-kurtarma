@@ -98,7 +98,7 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
   CSP'den fonts.googleapis/gstatic çıkarıldı, fontlar 1 yıl önbellekli. Yeni ağırlık gerekirse aynı yöntemle eklenmeli.
 
 ## Adres ve İşletme Profili (2026-12-03)
-- Adres: 860. Cad. No:5, Şafak, 06830 Gölbaşı/Ankara (vergi kaydındaki resmi iş yeri adresi; önceki "867. Sk." yanlıştı). content.json'da; panel kaydında hâlâ eski "Ankara, Türkiye" var,
+- Adres: 860. Sk. No:5, Şafak, 06830 Gölbaşı/Ankara (2026-12-15: İşletme Profili "860. Sk." gösterdiği için "Cad." → "Sk." yapıldı, kullanıcı onayıyla; önceki "867. Sk." yanlıştı). content.json'da; panel kaydında hâlâ eski "Ankara, Türkiye" var,
   build bu genel değeri görünce content.json'daki adresi kullanır. Panelden adres girilirse panel değeri geçerli olur.
   Sitede: iletişim bölümü (ayarlar.adresTam), schema PostalAddress + hasMap, alt sayfa yan kartı, Gölbaşı sayfasında "Merkezimiz" paragrafı.
 - İşletme Profili (tygotokurtarma@gmail.com, müşterinin Chrome profili) açılır açılmaz askıya alındı. Askı nedeni: "Aldatıcı içerik".
@@ -117,7 +117,7 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
 - Kullanıcı faaliyet kodunu eklettirmeden göndermek istiyor. Karar: kodsuz olur, AMA şunlar gelmeden gönderme:
   - Çekici ruhsatı (aynı kişi adına, cinsi çekici) + varsa K yetki belgesi
   - Çekici fotoğrafları: "TYG Oto Kurtarma" yazısı + 0546 512 06 14 görünür, plaka görünür, biri iş yeri önünde
-- Belgeler gelince: itiraz metnini yaz → kullanıcıya göster → onayıyla gönder. İtirazda adres 860. Cad. No:5 (vergi kaydıyla aynı).
+- Belgeler gelince: itiraz metnini yaz → kullanıcıya göster → onayıyla gönder. İtirazda adres 860. Sk. No:5 (İşletme Profili ile aynı).
   Metinde açıklanacak: işletme şahıs işletmesi, "TYG" sahibinin baş harfleri, çekici hizmeti hizmet bölgesinde veriliyor.
 
 ### YENİ İşletme Profili (2026-12-03, kullanıcı başka bir Gmail ile açtı — öneriye rağmen)
