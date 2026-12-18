@@ -232,3 +232,11 @@ Build sonrası kontrol: `dist` içindeki HTML'lerde "sigorta" ve "kasko" sayıs�
 - Türkçe ek üretimi build.mjs'de; düzensiz isimler için seo.json'da `de` / `den` alanları kullanılıyor
   (ör. Gölbaşı'nda, Çayyolu'nda).
 - `slugify` hem build.mjs hem script.js'de var; ikisi aynı kalmalı.
+
+## Gölbaşı odaklı ana sayfa (2026-12-18)
+- Ana sayfa artık "Gölbaşı oto kurtarma"yı hedefliyor: title/description/og, H1 üstünde "Gölbaşı Oto Kurtarma ve Çekici" satırı (.h1-kicker), hizmetlerden önce #golbasi bölümü (metin: seo.json › anasayfa.golbasi; 13 Gölbaşı sayfasına bağlantı).
+- Gölbaşı ilçe sayfası ana sayfayla çakışmasın diye başlığı "Gölbaşı Çekici 7/24 – İncek, Oğulbey, Eymir, Şafak | TYG" (seo.json › ilceler.Gölbaşı.title; ilçe sayfalarında `d.title` varsa o kullanılır).
+- Hero rozet/açıklama panelden geliyor (Netlify Blobs). content.json güncellendi ama canlıda panel kaydı geçerli: panelde "Giriş Bölümü" › rozet "Gölbaşı · Ankara · 7/24 Acil Yol Yardım", açıklama Gölbaşı'nı içerecek şekilde güncellenmeli.
+- Kiralama sayfaları güçlendirildi (bolumler, ek SSS, 54 ilçe/semt sayfasından bağlantı) + blog "teleskopik-forklift-mi-makasli-platform-mi". Blog yazısı `hizmet` alanı artık dizi olabilir.
+- 18 Aralık: ana sayfa, Gölbaşı sayfası, yeni blog ve iki kiralama sayfası için dizine ekleme istendi. Makaslı platform ve forklift dizinde görünüyor.
+- Ölçüm (16 Aralık verisi): 555 gösterim, 27 tıklama, ort. sıra 19,2. Haritalar "gölbaşı oto kurtarma": 5. sıra. Takip: 2–3 hafta sonra "gölbaşı oto kurtarma" sıralamasını ve ana sayfa sorgularını karşılaştır.
