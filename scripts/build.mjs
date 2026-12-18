@@ -334,6 +334,12 @@ home = fill(home, "districtList",
   `<button type="button" class="district" data-all="1">Tüm ${esc(CITY)}</button>` +
   districts.map((x) => `<button type="button" class="district">${esc(x.name)}</button>`).join(""));
 home = fill(home, "districtPages", districts.map((x) => `<a href="${x.path}">${esc(x.name)}</a>`).join(", "));
+{ // Ana sayfa Gölbaşı bölümü (seo.json › anasayfa.golbasi)
+  const g = districtByName["Gölbaşı"];
+  home = fill(home, "golbasiText", (seo.anasayfa?.golbasi || []).map((p) => `<p>${esc(p)}</p>`).join(""));
+  home = fill(home, "golbasiLinks", [...(g ? [`<a href="${g.path}">Gölbaşı çekici</a>`] : []),
+    ...semts.filter((x) => x.parent.name === "Gölbaşı").map((x) => `<a href="${x.path}">${esc(x.name)} çekici</a>`)].join(", "));
+}
 home = fill(home, "semtPages", semts.map((x) => `<a href="${x.path}">${esc(x.name)} çekici</a>`).join(", "));
 
 const pageMap = {
@@ -462,7 +468,7 @@ districts.forEach(({ name, d, path }, i) => {
   const districtPhoto = A.ilce === name ? "merkez" : ROTATE[i % ROTATE.length];
   const neighbors = (d.komsular || []).map((n) => districtByName[n]).filter(Boolean);
   const others = neighbors.length ? neighbors : districts.filter((x) => x.name !== name).slice(0, 6);
-  const title = fit(TITLE_MAX, `${name} Oto Kurtarma & Çekici 7/24 – En Yakın Çekici | TYG`, `${name} Oto Kurtarma & Çekici 7/24 | TYG`);
+  const title = d.title || fit(TITLE_MAX, `${name} Oto Kurtarma & Çekici 7/24 – En Yakın Çekici | TYG`, `${name} Oto Kurtarma & Çekici 7/24 | TYG`);
   const childSemts = semts.filter((x) => x.parent.name === name);
   const description = fit(DESC_MAX, ...[3, 2, 1, 0].map((n) =>
     `${name} oto kurtarma ve çekici: ${mahalleler.length && n ? `${mahalleler.slice(0, n).join(", ")} ve ` : ""}tüm ${name} genelinde 7/24 yol yardım, akü takviyesi, lastik değişimi. Fiyat yola çıkmadan bildirilir.`));

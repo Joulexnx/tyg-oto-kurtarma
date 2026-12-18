@@ -762,3 +762,8 @@ h3 { font-size: 1.45rem; font-weight: 700; }
 .spec-table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; }
 .spec-table th, .spec-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
 .spec-table th { color: var(--muted); font-weight: 600; width: 50%; }
+
+/* Ana başlık üstündeki anahtar kelime satırı (Gölbaşı) */
+.hero h1 .h1-kicker { display: block; font-size: clamp(1rem, 1.9vw, 1.35rem); letter-spacing: 2px; color: var(--accent, #e63946); margin-bottom: 10px; }
+.golbasi-text p { margin-bottom: 14px; }
+.golbasi-section .district-pages { margin-top: 8px; }

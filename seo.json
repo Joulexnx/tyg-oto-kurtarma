@@ -1,6 +1,13 @@
 {
   "_not": "SEO içerikleri. Bu dosyayı müşteri paneli değil, SEO bakımı düzenler. siteUrl alan adı değişince güncellenir (ya da Netlify'da SITE_URL ortam değişkeni verilir).",
   "siteUrl": "https://tygotokurtarma.com.tr",
+  "anasayfa": {
+    "golbasi": [
+      "TYG Oto Kurtarma, Gölbaşı Şafak Mahallesi'nde, Gölbaşı Sanayi Sitesi'nin hemen yanında bulunan bir oto kurtarma ve çekici firmasıdır. Ekibimiz ilçenin içinde olduğu için Gölbaşı merkezine, İncek ve Kızılcaşar tarafına, Mogan ve Eymir gölleri çevresine ve Konya Yolu üzerine kısa sürede ulaşır.",
+      "Gölbaşı'nda yolda kaldığınızda, aküsü biten ya da kaza yapan aracınızı bulunduğu yerden alıp sanayideki servisinize, evinize ya da istediğiniz adrese götürüyoruz. Akü takviyesi ve lastik değişimi gibi işleri mümkünse yerinde çözüyoruz.",
+      "Gece, hafta sonu ve bayramlar dahil 7/24 çalışıyoruz. Ücreti yola çıkmadan önce söylüyoruz; Gölbaşı dışında Ankara'nın tüm ilçelerine ve şehirlerarası araç taşımaya da hizmet veriyoruz."
+    ]
+  },
   "hizmetler": {
     "cekici": {
       "slug": "cekici-hizmeti",
@@ -390,7 +397,8 @@
           "soru": "Aracımı Gölbaşı Sanayi Sitesi'ne götürebilir misiniz?",
           "cevap": "Evet. Aracınızı bulunduğu yerden alıp sanayi sitesindeki servisinize teslim ediyoruz."
         }
-      ]
+      ],
+      "title": "Gölbaşı Çekici 7/24 – İncek, Oğulbey, Eymir, Şafak | TYG"
     },
     "Polatlı": {
       "mahalleler": [
