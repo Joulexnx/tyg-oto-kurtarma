@@ -887,7 +887,10 @@
       "yakin": [
         "Gölbaşı Bahçelievler",
         "Karşıyaka",
-        "Konya Yolu"
+        "Konya Yolu",
+        "Gölbaşı Gaziosmanpaşa",
+        "Seğmenler",
+        "Örencik"
       ]
     },
     "İncek": {
@@ -909,7 +912,8 @@
       "yakin": [
         "Kızılcaşar",
         "Taşpınar",
-        "Konya Yolu"
+        "Konya Yolu",
+        "Tulumtaş"
       ]
     },
     "Kızılcaşar": {
@@ -1019,7 +1023,8 @@
       "yakin": [
         "Karşıyaka",
         "Eymir",
-        "Haymana Yolu"
+        "Haymana Yolu",
+        "Hacıhasan"
       ]
     },
     "Oğulbey": {
@@ -1035,7 +1040,9 @@
       "yakin": [
         "Eymir",
         "Ankara–Niğde Otoyolu",
-        "Konya Yolu"
+        "Konya Yolu",
+        "Gölbek",
+        "Karagedik"
       ]
     },
     "Konya Yolu": {
@@ -1103,6 +1110,183 @@
         "Oğulbey",
         "Konya Yolu",
         "Eymir"
+      ]
+    },
+    "Gölbaşı Gaziosmanpaşa": {
+      "ilce": "Gölbaşı",
+      "de": "Gölbaşı Gaziosmanpaşa'da",
+      "den": "Gölbaşı Gaziosmanpaşa'dan",
+      "yollar": [
+        "Gölbaşı merkez"
+      ],
+      "not": "Gaziosmanpaşa, Gölbaşı'nın merkez mahallelerinden biri. Merkezimiz Şafak Mahallesi'nde olduğu için ilçe merkezindeki bu mahalleye kısa sürede ulaşıyoruz.",
+      "metin": [
+        "Ankara'da Çankaya'da da bir Gaziosmanpaşa bulunuyor. Aradığınızda Gölbaşı Gaziosmanpaşa'da olduğunuzu söylerseniz ekibi doğru adrese hemen yönlendiririz.",
+        "Evin önünde çalışmayan, aküsü biten ya da lastiği inen aracınız için önce yerinde çözüm deniyoruz. Olmazsa aracınızı Gölbaşı Sanayi Sitesi'ndeki ustanıza ya da istediğiniz servise taşıyoruz."
+      ],
+      "sss": [
+        {
+          "soru": "Çankaya Gaziosmanpaşa'ya da geliyor musunuz?",
+          "cevap": "Evet. Çankaya dahil Ankara'nın tüm ilçelerine hizmet veriyoruz; aradığınızda hangi Gaziosmanpaşa'da olduğunuzu söylemeniz yeterli."
+        }
+      ],
+      "yakin": [
+        "Şafak",
+        "Gölbaşı Bahçelievler",
+        "Seğmenler"
+      ]
+    },
+    "Seğmenler": {
+      "ilce": "Gölbaşı",
+      "de": "Gölbaşı Seğmenler'de",
+      "den": "Gölbaşı Seğmenler'den",
+      "yollar": [
+        "Gölbaşı merkez"
+      ],
+      "not": "Seğmenler Mahallesi, Gölbaşı'nın merkez mahallelerinden. İlçe merkezindeki sokaklarda ve site otoparklarında kalan araçlara 7/24 ulaşıyoruz.",
+      "metin": [
+        "Site otoparklarında ya da dar sokaklarda kalan araçlar için kayar kasa çekiciyle geliyoruz. Aracın park ettiği yeri ve kapalı otopark ise giriş yüksekliğini söylerseniz uygun ekipmanla çıkarız.",
+        "Aracınızı Gölbaşı içinde bir servise götürmemiz gerekiyorsa merkeze yakınlığımız sayesinde işi kısa sürede tamamlıyoruz."
+      ],
+      "yakin": [
+        "Gölbaşı Gaziosmanpaşa",
+        "Şafak",
+        "Örencik"
+      ]
+    },
+    "Örencik": {
+      "ilce": "Gölbaşı",
+      "de": "Gölbaşı Örencik'te",
+      "den": "Gölbaşı Örencik'ten",
+      "yollar": [
+        "Gölbaşı merkez"
+      ],
+      "not": "Örencik, Gölbaşı'nın merkez mahallelerinden biri ve ilçenin en eski yerleşimlerinden. Mahallede yolda kalan, aracı çalışmayan sürücülere gece gündüz hizmet veriyoruz.",
+      "metin": [
+        "Sabah işe çıkarken aracınız çalışmadıysa önce akü takviyesi deniyoruz; çoğu zaman araç yerinde çalışır ve çekiciye gerek kalmaz.",
+        "Çalışmayan aracınızı Gölbaşı Sanayi Sitesi'ne, yetkili servise ya da Ankara'da istediğiniz adrese taşıyabiliriz."
+      ],
+      "yakin": [
+        "Seğmenler",
+        "Şafak",
+        "Gölbaşı Bahçelievler"
+      ]
+    },
+    "Tulumtaş": {
+      "ilce": "Gölbaşı",
+      "de": "Tulumtaş'ta",
+      "den": "Tulumtaş'tan",
+      "yollar": [
+        "İncek Bulvarı"
+      ],
+      "not": "Tulumtaş, İncek bölgesinde İncek, Kızılcaşar ve Taşpınar ile birlikte anılan Gölbaşı mahallelerinden. Bu bölgedeki sitelerde ve yeni yollarda kalan araçlara 7/24 ulaşıyoruz.",
+      "metin": [
+        "Yapılaşmanın sürdüğü bölgelerde sokak adı tarif etmek zor olabilir. WhatsApp'tan konumunuzu göndermeniz ekibimizin sizi doğrudan bulmasını sağlar.",
+        "Site otoparkında ya da garajda kalan aracınız için giriş yüksekliğini söylemeniz yeterli; uygun ekipmanla gelip aracı güvenle çıkarıyoruz."
+      ],
+      "yakin": [
+        "İncek",
+        "Kızılcaşar",
+        "Taşpınar"
+      ]
+    },
+    "Hacıhasan": {
+      "ilce": "Gölbaşı",
+      "de": "Hacıhasan'da",
+      "den": "Hacıhasan'dan",
+      "yollar": [
+        "Mogan Gölü çevresi"
+      ],
+      "not": "Hacıhasan Mahallesi, Mogan Gölü çevresindeki Gölbaşı mahallelerinden. Göl çevresinde ve mahalleye çıkan yollarda yolda kalan araçlara çekici gönderiyoruz.",
+      "metin": [
+        "Hafta sonları göl çevresine gelen ziyaretçilerin aküsü bitebilir ya da lastiği patlayabilir. Önce yerinde çözmeyi deniyoruz; olmazsa aracınızı istediğiniz servise taşıyoruz.",
+        "Toprak ya da stabilize yolda saplanan araçlar için zemini ve aracın durumunu aradığınızda anlatın; buna uygun ekipmanla geliyoruz."
+      ],
+      "sss": [
+        {
+          "soru": "Toprak yolda saplanan aracımı çıkarabilir misiniz?",
+          "cevap": "Zeminin durumuna ve aracın konumuna göre değerlendiriyoruz. Konum ve mümkünse fotoğraf gönderirseniz uygun ekipmanla geliyoruz."
+        }
+      ],
+      "yakin": [
+        "Mogan Gölü",
+        "Karşıyaka",
+        "Haymana Yolu"
+      ]
+    },
+    "Gölbek": {
+      "ilce": "Gölbaşı",
+      "de": "Gölbek'te",
+      "den": "Gölbek'ten",
+      "yollar": [],
+      "not": "Gölbek, Gölbaşı ilçesine bağlı kırsal mahallelerden. Merkeze uzak mahallelerde de yolda kalan, aracı çalışmayan sürücülere çekici gönderiyoruz.",
+      "metin": [
+        "Kırsal mahallelerde varış süresi şehir içine göre biraz daha uzun olabilir. Aradığınızda bulunduğunuz yere göre net bir süre söylüyor, ekibimiz yola çıkınca size haber veriyoruz.",
+        "Aracınızı Gölbaşı Sanayi Sitesi'ne, Ankara içinde bir servise ya da evinize taşıyabiliriz."
+      ],
+      "yakin": [
+        "Şafak",
+        "Oğulbey"
+      ]
+    },
+    "Karagedik": {
+      "ilce": "Gölbaşı",
+      "de": "Karagedik'te",
+      "den": "Karagedik'ten",
+      "yollar": [],
+      "not": "Karagedik, Gölbaşı'na bağlı kırsal mahallelerden. Mahallede ve mahalleye çıkan yollarda arızalanan araçlara 7/24 hizmet veriyoruz.",
+      "metin": [
+        "Köy yollarında adres tarif etmek zor olabilir; WhatsApp'tan konumunuzu göndermeniz ekibimizin sizi doğrudan bulmasını sağlar.",
+        "Gece yolda kaldıysanız aracınızı mümkün olduğunca yolun kenarına alın, dörtlüleri yakın ve ekibimizi araçta, kapılar kilitli bekleyin."
+      ],
+      "yakin": [
+        "Şafak",
+        "Oğulbey"
+      ]
+    },
+    "Yurtbeyi": {
+      "ilce": "Gölbaşı",
+      "de": "Yurtbeyi'nde",
+      "den": "Yurtbeyi'nden",
+      "yollar": [],
+      "not": "Yurtbeyi, Gölbaşı ilçesine bağlı mahallelerden. Merkezimizden yola çıkan ekibimiz Yurtbeyi'nde yolda kalan araçlara gece gündüz ulaşır.",
+      "metin": [
+        "Aracınız çalışmıyorsa önce sorunu telefonda dinliyoruz; akü ya da lastik kaynaklıysa yerinde çözüm için uygun ekipmanla geliyoruz.",
+        "Aracın taşınması gerekiyorsa ücreti yola çıkmadan söylüyor, aracınızı istediğiniz servise götürüyoruz."
+      ],
+      "yakin": [
+        "Şafak",
+        "Oğulbey"
+      ]
+    },
+    "Ahiboz": {
+      "ilce": "Gölbaşı",
+      "de": "Ahiboz'da",
+      "den": "Ahiboz'dan",
+      "yollar": [],
+      "not": "Ahiboz, Gölbaşı'na bağlı mahallelerden. Mahallede ve çevre yollarda arızalanan, aküsü biten ya da kaza yapan araçlara çekici gönderiyoruz.",
+      "metin": [
+        "Hafif ticari araç, kamyonet ya da otomobil fark etmeksizin aracınızın tipini aradığınızda söyleyin; uygun çekiciyle geliyoruz.",
+        "Aracınızı Gölbaşı Sanayi Sitesi'ne ya da Ankara'da istediğiniz servise taşıyabiliriz; fiyatı yola çıkmadan bildiriyoruz."
+      ],
+      "yakin": [
+        "Şafak",
+        "Oğulbey"
+      ]
+    },
+    "Hacılar": {
+      "ilce": "Gölbaşı",
+      "de": "Gölbaşı Hacılar'da",
+      "den": "Gölbaşı Hacılar'dan",
+      "yollar": [],
+      "not": "Hacılar, Gölbaşı ilçesine bağlı mahallelerden. Mahallede yolda kalan, aracı çalışmayan ya da lastiği patlayan sürücülere 7/24 hizmet veriyoruz.",
+      "metin": [
+        "Ankara'nın başka ilçelerinde de Hacılar adlı yerleşimler var. Aradığınızda Gölbaşı Hacılar'da olduğunuzu söylerseniz ekibi doğru adrese yönlendiririz.",
+        "Kış aylarında soğuk sabahlarda akü sorunları sık görülür. Aracınız çalışmıyorsa akü takviyesiyle başlıyor, gerekirse aracı servise çekiyoruz."
+      ],
+      "yakin": [
+        "Şafak",
+        "Oğulbey"
       ]
     }
   },
