@@ -107,8 +107,9 @@ const semtByName = Object.fromEntries(semts.map((x) => [x.name, x]));
 const FIYAT_PATH = "/ankara-cekici-fiyatlari/";
 const posts = (seo.blog || []).map((b) => ({ ...b, path: `/blog/${b.slug}/` }))
   .sort((a, b) => b.date.localeCompare(a.date)); // en yeni yazı önce
-// Yazının "hizmet" alanı (content.json ikon adı) hizmet sayfasıyla karşılıklı bağlantı kurar
-const postsFor = (h) => posts.filter((p) => p.hizmet === h.ikon);
+// Yazının "hizmet" alanı (ikon adı ya da ikon adları listesi) hizmet/kiralama sayfasıyla karşılıklı bağlantı kurar
+const postTags = (p) => [].concat(p.hizmet || []);
+const postsFor = (h) => posts.filter((p) => postTags(p).includes(h.ikon));
 
 /* ---------- Ortak parçalar ---------- */
 const ICONS = {
@@ -167,6 +168,11 @@ const rentalCta = () => `
             <p>Yapılacak işi, yüksekliği ve yükü anlatın; uygun makineyi ve fiyatı baştan söyleyelim. Makine operatörüyle birlikte gelir.</p>
             <a href="tel:${esc(A.telefon)}" class="btn btn-primary" data-phone-link>${PHONE_SVG}<span data-phone-text>${esc(A.telefonGorunen)}</span></a>
           </article>`;
+
+// İlçe/semt sayfalarından kiralama sayfalarına bağlantı (iç bağlantı gücü)
+const rentalLine = (loc) => rentals.length
+  ? `<p>${esc(loc)} şantiye, depo ve yüksekte çalışma işleri için operatörlü ${rentals.map((r) => `<a href="${r.path}">${esc(lower(r.baslik))}</a>`).join(" ve ")} hizmetimiz de var.</p>`
+  : "";
 
 const linkCloud = (items) => `<ul class="link-cloud">${items.map(([href, text]) => `<li><a href="${href}">${esc(text)}</a></li>`).join("")}</ul>`;
 
@@ -476,6 +482,7 @@ districts.forEach(({ name, d, path }, i) => {
           ${photo(districtPhoto, `${name} oto kurtarma: ${PHOTOS[districtPhoto]}`)}
           <h3>${esc(loc)} verdiğimiz hizmetler</h3>
           <ul class="check-list">${services.map((h) => `<li><a href="${h.path}">${esc(name)} ${esc(lower(h.baslik))}</a></li>`).join("")}</ul>
+          ${rentalLine(loc)}
           ${childSemts.length ? `<h3>${esc(name)} semtlerinde çekici</h3>
           ${linkCloud(childSemts.map((x) => [x.path, `${x.name} çekici`]))}` : ""}
           <p>Ücretin nasıl belirlendiğini <a href="${FIYAT_PATH}">Ankara çekici fiyatları</a> sayfamızda anlattık.</p>
@@ -621,11 +628,17 @@ rentals.forEach((r) => {
           ${(r.metin || [r.aciklama]).map((p) => `<p>${esc(p)}</p>`).join("\n          ")}
           ${r.maddeler?.length ? `<h3>Neler yapıyoruz?</h3>
           <ul class="check-list">${r.maddeler.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
+          ${(r.bolumler || []).map((b) => `<h2>${esc(b.baslik)}</h2>
+          ${(b.paragraflar || []).map((t) => `<p>${esc(t)}</p>`).join("\n          ")}
+          ${b.maddeler?.length ? `<ul class="check-list">${b.maddeler.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}`).join("\n          ")}
+          ${others.length ? `<p>Yüksekte çalışma ya da yük kaldırma işiniz için <a href="${others[0].path}">${esc(lower(others[0].baslik))}</a> hizmetimize de göz atabilirsiniz.</p>` : ""}
           ${specs.length ? `<h3>Makine bilgileri</h3>
           <table class="spec-table"><tbody>${specs.map((o) => `<tr><th scope="row">${esc(o.etiket)}</th><td>${esc(o.deger)}</td></tr>`).join("")}</tbody></table>` : ""}
           <h3>Hizmet verdiğimiz ilçeler</h3>
           <p>${esc(CITY)}'nın tüm ilçelerinde operatörlü ${esc(lower(r.baslik))} hizmeti veriyoruz:</p>
           ${linkCloud(districts.map((x) => [x.path, x.name]))}
+          ${postsFor(r).length ? `<h3>İlgili yazılar</h3>
+          ${linkCloud(postsFor(r).map((x) => [x.path, x.title]))}` : ""}
         </article>
 ${asideCard("")}
       </div>
@@ -709,6 +722,7 @@ semts.forEach(({ name, s, path, parent }, i) => {
           ${(() => { const k = (A.adres || "").includes(name) && A.ilce === parent.name ? "merkez" : ROTATE[(i + 3) % ROTATE.length]; return photo(k, `${name} çekici: ${PHOTOS[k]}`); })()}
           <h3>${esc(loc)} verdiğimiz hizmetler</h3>
           <ul class="check-list">${services.map((h) => `<li><a href="${h.path}">${esc(h.baslik)}</a></li>`).join("")}</ul>
+          ${rentalLine(loc)}
           <p>Ücretin nasıl belirlendiğini <a href="${FIYAT_PATH}">Ankara çekici fiyatları</a> sayfamızda anlattık.</p>
         </article>
 ${asideCard(`${name}, ${parent.name}, ${CITY}`)}
@@ -828,8 +842,8 @@ ${ctaBand("Yolda mı kaldınız? Hemen arayın")}`;
   posts.forEach((p) => {
     const crumbs = [["Ana Sayfa", "/"], ["Blog", "/blog/"], [p.title, p.path]];
     const others = posts.filter((x) => x !== p);
-    const main = services.find((h) => h.ikon === p.hizmet);
-    const related = [...(main ? [main] : []), ...services.filter((h) => h !== main)].map((h) => [h.path, h.baslik]);
+    const mains = [...services, ...rentals].filter((h) => postTags(p).includes(h.ikon));
+    const related = [...mains, ...services.filter((h) => !mains.includes(h))].map((h) => [h.path, h.baslik]);
     const body = `${pageHero({ crumbs, badge: fmtDate(p.date), h1: esc(p.title), lead: p.description })}
     <section class="section">
       <div class="container page-grid">
@@ -838,7 +852,7 @@ ${ctaBand("Yolda mı kaldınız? Hemen arayın")}`;
           ${(b.paragraflar || []).map((t) => `<p>${esc(t)}</p>`).join("\n          ")}
           ${b.maddeler?.length ? `<ul class="check-list">${b.maddeler.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}${j === 0 && PHOTOS[p.foto] ? `\n          ${photo(p.foto, PHOTOS[p.foto])}` : ""}`).join("\n          ")}
           <h3>İlgili hizmetler</h3>
-          ${linkCloud([...related, [FIYAT_PATH, `${CITY} çekici fiyatları`]])}
+          ${linkCloud([...related, ...(mains.some((h) => rentals.includes(h)) ? [] : [[FIYAT_PATH, `${CITY} çekici fiyatları`]])])}
           ${others.length ? `<h3>Diğer yazılar</h3>
           ${linkCloud(others.map((x) => [x.path, x.title]))}` : ""}
         </article>

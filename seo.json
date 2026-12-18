@@ -1631,6 +1631,82 @@
         }
       ],
       "hizmet": "cekici"
+    },
+    {
+      "slug": "teleskopik-forklift-mi-makasli-platform-mi",
+      "hizmet": [
+        "forklift",
+        "platform"
+      ],
+      "title": "Teleskopik Forklift mi, Makaslı Platform mı?",
+      "description": "Teleskopik forklift ile makaslı platform arasındaki fark ve hangi işte hangisinin seçilmesi gerektiği. Operatörlü makine kiralamadan önce sorulacak sorular.",
+      "date": "2026-12-18",
+      "ozet": "Yük mü kaldıracaksınız, yüksekte mi çalışacaksınız? Doğru makineyi seçmek için kısa rehber.",
+      "bolumler": [
+        {
+          "baslik": "Kısaca fark ne?",
+          "paragraflar": [
+            "Teleskopik forklift yük kaldırmak ve taşımak için yapılmıştır: çatalıyla paleti alır, uzayan bomu sayesinde yükü yükseğe ve ileriye bırakır.",
+            "Makaslı platform ise insanları ve el aletlerini yükseğe çıkarmak için yapılmıştır: etrafı korkuluklu sepet dikey olarak yükselir, çalışan kişi yukarıda işini yapar.",
+            "Yani ilk soru şudur: yukarı çıkacak olan yük mü, yoksa insan mı?"
+          ]
+        },
+        {
+          "baslik": "Teleskopik forklift ne zaman doğru seçim?",
+          "paragraflar": [
+            "Yükün yer değiştirmesi gereken işlerde teleskopik forklift seçilir:"
+          ],
+          "maddeler": [
+            "Paletli malzemeyi şantiyede üst katlara ya da iskeleye çıkarmak",
+            "Yükü bir engelin üzerinden aşırarak bırakmak",
+            "Engebeli şantiye zemininde yük taşımak",
+            "Depo ve açık alanda istifleme, yükleme ve boşaltma"
+          ]
+        },
+        {
+          "baslik": "Makaslı platform ne zaman doğru seçim?",
+          "paragraflar": [
+            "Bir ya da birkaç kişinin yüksekte çalışması gereken işlerde makaslı platform seçilir:"
+          ],
+          "maddeler": [
+            "Tavan, boya ve sıva işleri",
+            "Aydınlatma, elektrik ve havalandırma montajı",
+            "Tabela ve cephe işleri",
+            "Fabrika ve depolarda yüksekte bakım"
+          ]
+        },
+        {
+          "baslik": "Kiralamadan önce sorulacak sorular",
+          "paragraflar": [
+            "Aşağıdaki soruların cevabını bilmek hem doğru makineyi seçmenizi hem de net fiyat almanızı sağlar:"
+          ],
+          "maddeler": [
+            "Yukarı çıkacak olan yük mü, insan mı?",
+            "Ne kadar yükseğe çıkılacak?",
+            "Yük ne kadar ağır?",
+            "Zemin düz ve sağlam mı, yoksa şantiye zemini mi?",
+            "İş iç mekânda mı, dış mekânda mı?",
+            "İş ne kadar sürecek?"
+          ]
+        },
+        {
+          "baslik": "Operatörlü kiralamanın kolaylığı",
+          "paragraflar": [
+            "Operatörlü kiralamada makineyi kullanacak kişiyi ayrıca bulmanız gerekmez; makineyi tanıyan operatör işi sizin tarifinize göre yapar. Siz yalnızca işi ve iş yerini anlatırsınız.",
+            "Ankara'da teleskopik forklift ve makaslı platformu operatörüyle birlikte kiralıyoruz. Hangisinin işinize uygun olduğundan emin değilseniz arayın, birlikte karar verelim."
+          ]
+        }
+      ],
+      "sss": [
+        {
+          "soru": "Teleskopik forklift ile insan yükseğe çıkarılabilir mi?",
+          "cevap": "Teleskopik forklift yük taşımak için tasarlanmıştır; yüksekte insanların çalışacağı işler için makaslı platform gibi personel yükselticiler kullanılmalıdır."
+        },
+        {
+          "soru": "Hangi makineyi seçeceğimi bilmiyorum, ne yapmalıyım?",
+          "cevap": "Yapılacak işi, yüksekliği ve iş yerini aradığınızda anlatmanız yeterli; işinize uygun makineyi ve fiyatı baştan söylüyoruz."
+        }
+      ]
     }
   ],
   "kiralama": [
@@ -1671,6 +1747,61 @@
         {
           "soru": "Makine benim işime uygun mu?",
           "cevap": "Kaldırılacak yükün ağırlığını ve ne kadar yükseğe çıkacağını söylemeniz yeterli. İşinize uygun olup olmadığını aradığınızda net olarak söylüyoruz."
+        },
+        {
+          "soru": "Şantiye zemini bozuksa teleskopik forklift çalışabilir mi?",
+          "cevap": "Teleskopik forklift büyük arazi lastikleri sayesinde şantiye zemininde çalışabilir. Çok yumuşak, çamurlu ya da eğimli bir zemin varsa aradığınızda belirtin; uygun olup olmadığını önceden söyleriz."
+        },
+        {
+          "soru": "Kısa süreli bir iş için de kiralanabilir mi?",
+          "cevap": "İşin ne kadar süreceğini ve hangi gün yapılacağını aradığınızda söyleyin; uygunluk durumunu ve fiyatı hemen bildiriyoruz."
+        }
+      ],
+      "bolumler": [
+        {
+          "baslik": "Teleskopik forklift hangi işlerde kullanılır?",
+          "paragraflar": [
+            "Yükün hem yükseğe hem de ileriye taşınması gereken her işte teleskopik forklift zaman kazandırır. En sık kullanıldığı işler şunlardır:"
+          ],
+          "maddeler": [
+            "Şantiyede palet hâlinde tuğla, briket ve çimento taşıma",
+            "Demir, profil ve kalıp malzemesini üst katlara ya da iskeleye çıkarma",
+            "Çatı ve cephe işleri için malzemeyi yükseğe bırakma",
+            "Prefabrik, çelik yapı ve sera montajında parça kaldırma",
+            "Depo ve açık alanlarda istifleme, yükleme ve boşaltma",
+            "Tarımda balya, çuval ve palet taşıma"
+          ]
+        },
+        {
+          "baslik": "Kiralama nasıl işliyor?",
+          "paragraflar": [
+            "Operatörlü kiralamada makineyi kullanacak kişiyi ayrıca bulmanız gerekmez. Süreç dört adımdan oluşur:"
+          ],
+          "maddeler": [
+            "Arayıp işi, kaldırılacak yükü ya da çalışılacak yüksekliği ve iş yerinin adresini anlatırsınız",
+            "Makinenin işinize uygun olup olmadığını ve fiyatı baştan söyleriz",
+            "Belirlenen gün ve saatte makine operatörüyle birlikte iş yerinizde olur",
+            "Operatörümüz işi sizin tarifinize göre tamamlar"
+          ]
+        },
+        {
+          "baslik": "Fiyatı neler belirler?",
+          "paragraflar": [
+            "Teleskopik forklift kiralama fiyatı sabit bir tarifeyle değil, işin kendisine göre belirlenir. Aradığınızda şu bilgileri sorarız ve fiyatı baştan söyleriz:"
+          ],
+          "maddeler": [
+            "Makinenin ne kadar süre çalışacağı",
+            "İş yerinin konumu ve ulaşım mesafesi",
+            "Kaldırılacak yükün ağırlığı ve ne kadar yükseğe çıkacağı",
+            "Zeminin ve çalışma alanının durumu"
+          ]
+        },
+        {
+          "baslik": "İş yerinde nelere dikkat edilmeli?",
+          "paragraflar": [
+            "Makinenin çalışacağı alanın ve oraya giden yolun açık olması işi hızlandırır. Zeminin makineyi taşıyacak sağlamlıkta olması ve yükün bırakılacağı noktanın önceden belirlenmesi gerekir.",
+            "Kaldırma yapılacak yerin yakınında elektrik hattı, ağaç ya da çıkıntı gibi engeller varsa bunu arama sırasında söyleyin. Operatörümüz kaldırma planını buna göre yapar."
+          ]
         }
       ]
     },
@@ -1711,6 +1842,67 @@
         {
           "soru": "Platform çalışacağım yüksekliğe çıkar mı?",
           "cevap": "Çalışacağınız yüksekliği ve zemini söylemeniz yeterli. Makinemizin işinize uygun olup olmadığını aradığınızda net olarak söylüyoruz."
+        },
+        {
+          "soru": "Makaslı platform iç mekânda kullanılabilir mi?",
+          "cevap": "Kapı genişliğini, zemini ve tavan yüksekliğini aradığınızda söyleyin; makinemizin iç mekân işinize uygun olup olmadığını net olarak bildiriyoruz."
+        },
+        {
+          "soru": "Eğimli zeminde çalışır mı?",
+          "cevap": "Makaslı platformlar düz ve sağlam zeminde çalışacak şekilde tasarlanır. Eğimli ya da bozuk bir zemin varsa aradığınızda belirtin, uygun çözümü birlikte konuşalım."
+        }
+      ],
+      "bolumler": [
+        {
+          "baslik": "Makaslı platform hangi işlerde kullanılır?",
+          "paragraflar": [
+            "Bir ya da birkaç kişinin malzemeleriyle birlikte yüksekte çalışması gereken işlerde makaslı platform en pratik çözümdür:"
+          ],
+          "maddeler": [
+            "Tavan boyası, sıva ve asma tavan işleri",
+            "Aydınlatma, elektrik tesisatı ve kablo tavası montajı",
+            "Havalandırma ve klima kanalı montajı",
+            "Tabela, reklam panosu ve cephe işleri",
+            "Fabrika, depo ve mağazalarda yüksekte bakım ve onarım",
+            "Raf sistemleri ve çelik yapılarda montaj"
+          ]
+        },
+        {
+          "baslik": "Makaslı platform mu, iskele mi?",
+          "paragraflar": [
+            "İskele kurmak ve sökmek zaman alır; iş bir noktadan diğerine geçtikçe iskelenin de taşınması gerekir. Makaslı platform ise kısa sürede yükselir ve iş bittiğinde bir sonraki noktaya kolayca geçer. Geniş sepeti sayesinde çalışan kişi malzemesini de yanında tutabilir.",
+            "Aylarca sürecek, binanın tamamını saran cephe işlerinde iskele daha uygun olabilir. Belirli noktalarda yapılan tavan, montaj ve bakım işlerinde ise makaslı platform hem zaman hem işçilik kazandırır."
+          ]
+        },
+        {
+          "baslik": "Kiralama nasıl işliyor?",
+          "paragraflar": [
+            "Makaslı platformu operatörüyle birlikte kiralıyoruz. Süreç dört adımdan oluşur:"
+          ],
+          "maddeler": [
+            "Arayıp işi, kaldırılacak yükü ya da çalışılacak yüksekliği ve iş yerinin adresini anlatırsınız",
+            "Makinenin işinize uygun olup olmadığını ve fiyatı baştan söyleriz",
+            "Belirlenen gün ve saatte makine operatörüyle birlikte iş yerinizde olur",
+            "Operatörümüz işi sizin tarifinize göre tamamlar"
+          ]
+        },
+        {
+          "baslik": "Fiyatı ve uygunluğu neler belirler?",
+          "paragraflar": [
+            "Fiyatı işin kendisine göre belirliyoruz. Aradığınızda şu bilgileri sorarız:"
+          ],
+          "maddeler": [
+            "Çalışılacak yükseklik",
+            "İşin ne kadar süreceği",
+            "İş yerinin konumu",
+            "Zeminin durumu; iç mekânda kapı genişliği ve tavan yüksekliği"
+          ]
+        },
+        {
+          "baslik": "Çalışma alanı için bilinmesi gerekenler",
+          "paragraflar": [
+            "Makaslı platformlar düz ve sağlam zeminde çalışacak şekilde tasarlanır. İç mekânda çalışılacaksa makinenin geçeceği kapının genişliğini ve tavan yüksekliğini, dış mekânda ise zeminin eğimini arama sırasında söylemeniz yeterli; makinemizin işinize uygun olup olmadığını önceden net olarak bildiriyoruz."
+          ]
         }
       ]
     }
